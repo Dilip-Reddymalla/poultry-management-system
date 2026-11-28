@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/use-auth.js";
 import { AttendanceAvatar } from "../attendance/AttendanceAvatar.js";
 import { CameraIcon, CalendarIcon, ShedIcon } from "../../components/icons.js";
+import { TodayOverview } from "./TodayOverview.js";
 import "./FieldHome.css";
 
 /**
@@ -69,6 +70,8 @@ export function FieldHome(): React.ReactElement {
           </Link>
         ))}
       </div>
+
+      <TodayOverview />
     </div>
   );
 }

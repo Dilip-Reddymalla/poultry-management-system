@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { fetchAttendance } from "../../api/attendance.api.js";
 import type { Attendance } from "../../api/types.js";
+import { useAuth } from "../../auth/use-auth.js";
 import { useResource } from "../../hooks/useResource.js";
 import { formatDate, formatNumber, todayInputValue } from "../../lib/display.js";
 import { Panel } from "../../components/ui.js";
@@ -17,7 +18,9 @@ import "./TodayOverview.css";
  */
 export function TodayOverview(): React.ReactElement {
   const { t } = useTranslation();
+  const { can } = useAuth();
   const date = todayInputValue();
+  const canApprove = can("attendance:approve");
 
   const resource = useResource(
     "dashboard-today-attendance",
@@ -58,9 +61,11 @@ export function TodayOverview(): React.ReactElement {
           <Link className="button button--ghost" to="/attendance">
             {t("dashboard.today.viewList")}
           </Link>
-          <Link className="button button--ghost" to="/attendance/approvals">
-            {t("dashboard.today.viewApprovals")}
-          </Link>
+          {canApprove ? (
+            <Link className="button button--ghost" to="/attendance/approvals">
+              {t("dashboard.today.viewApprovals")}
+            </Link>
+          ) : null}
         </div>
       }
     >
@@ -78,18 +83,20 @@ export function TodayOverview(): React.ReactElement {
             <Stat label={t("dashboard.today.halfDay")} value={totals.halfDay} tone="clay" />
             <Stat label={t("dashboard.today.leave")} value={totals.leave} tone="ink" />
             <Stat label={t("dashboard.today.recorded")} value={totals.recorded} tone="ink" />
-            <Stat
-              label={t("dashboard.today.pendingApprovals")}
-              value={totals.pending}
-              tone={totals.pending > 0 ? "clay" : "moss"}
-              {...(totals.pendingLocation > 0
-                ? {
-                    hint: t("dashboard.today.pendingLocation", {
-                      count: totals.pendingLocation,
-                    }),
-                  }
-                : {})}
-            />
+            {canApprove ? (
+              <Stat
+                label={t("dashboard.today.pendingApprovals")}
+                value={totals.pending}
+                tone={totals.pending > 0 ? "clay" : "moss"}
+                {...(totals.pendingLocation > 0
+                  ? {
+                      hint: t("dashboard.today.pendingLocation", {
+                        count: totals.pendingLocation,
+                      }),
+                    }
+                  : {})}
+              />
+            ) : null}
           </div>
           {totals.recorded === 0 ? (
             <div className="today-overview__empty">

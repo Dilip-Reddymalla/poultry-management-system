@@ -2,6 +2,8 @@ import { useState, useMemo, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/use-auth.js";
+import { ApiError } from "../../api/client.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import {
   fetchAttendance,
   fetchFarms,
@@ -239,8 +241,11 @@ export function AttendanceApprovalsPage(): React.ReactElement {
         next.delete(id);
         return next;
       });
-    } catch (err: any) {
-      notify("error", err?.message || t("attendance.toast.approveFailed"));
+    } catch (err: unknown) {
+      notify(
+        "error",
+        err instanceof ApiError ? friendlyErrorMessage(err, t) : t("attendance.toast.approveFailed"),
+      );
     } finally {
       setApprovingId(null);
     }
@@ -270,8 +275,11 @@ export function AttendanceApprovalsPage(): React.ReactElement {
       setSelectedIds(new Set());
       attendanceResource.reload();
       overviewResource.reload();
-    } catch (err: any) {
-      notify("error", err?.message || t("attendance.toast.approveAllFailed"));
+    } catch (err: unknown) {
+      notify(
+        "error",
+        err instanceof ApiError ? friendlyErrorMessage(err, t) : t("attendance.toast.approveAllFailed"),
+      );
     } finally {
       setBulkApproving(false);
     }

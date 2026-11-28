@@ -70,12 +70,6 @@ export const changePasswordSchema = z.object({
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 
-export const updateLanguageSchema = z.object({
-  preferredLanguage: z.enum(["en", "te", "hi"]),
-});
-
-export type UpdateLanguageInput = z.infer<typeof updateLanguageSchema>;
-
 export const resetPasswordSchema = z.object({
   phone: z.string().trim().min(1, "Phone number is required"),
   otp: z

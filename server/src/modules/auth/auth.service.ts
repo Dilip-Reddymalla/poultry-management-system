@@ -83,7 +83,6 @@ const sessionUserSelect = {
   email: true,
   isActive: true,
   mustSetPassword: true,
-  preferredLanguage: true,
   employee: {
     select: {
       id: true,
@@ -162,7 +161,6 @@ function toSafeUser(user: SessionUserRecord): SafeUser {
     email: user.email,
     isSystemAdmin: false,
     mustSetPassword: user.mustSetPassword,
-    preferredLanguage: user.preferredLanguage ?? null,
     scope: {
       level,
       companyId: user.employee.farm.companyId,
@@ -554,29 +552,6 @@ export async function getCurrentUser(userId: string): Promise<SafeUser> {
   }
 
   return toSafeUser(user);
-}
-
-/**
- * Save the user's UI language preference. Only the three supported codes are
- * accepted (validated by zod); the value is echoed back in the SafeUser so the
- * client can confirm its saved choice.
- */
-export async function updatePreferredLanguage(
-  userId: string,
-  preferredLanguage: "en" | "te" | "hi",
-): Promise<SafeUser> {
-  if (isSystemAdminId(userId)) {
-    // System Admin has no DB row; nothing to persist. The client still keeps the
-    // preference locally.
-    return buildSystemAdminSafeUser();
-  }
-
-  await prisma.user.update({
-    where: { id: userId },
-    data: { preferredLanguage },
-  });
-
-  return getCurrentUser(userId);
 }
 
 // First-login password setup. The account signed in by OTP (so requireAuth

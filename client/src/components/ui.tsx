@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { ApiError } from "../api/client.js";
 import type { Pagination as PaginationMeta } from "../api/types.js";
+import { friendlyErrorMessage } from "../lib/friendly-error.js";
 import { statusLabel, statusTone, type StatusTone } from "../lib/display.js";
 import {
   EmptyCrateIcon,
@@ -252,13 +253,15 @@ export function FormAlert({
 }: {
   error: ApiError | null;
 }): React.ReactElement | null {
+  const { t } = useTranslation();
+
   if (!error) {
     return null;
   }
 
   return (
     <div className="alert alert--error" role="alert">
-      <p className="alert__title">{error.message}</p>
+      <p className="alert__title">{friendlyErrorMessage(error, t)}</p>
       {error.formErrors.length > 0 ? (
         <ul className="alert__list">
           {error.formErrors.map((message) => (

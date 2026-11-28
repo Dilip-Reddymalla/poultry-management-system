@@ -2,6 +2,8 @@ import { useState, useMemo, useCallback } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/use-auth.js";
+import { ApiError } from "../../api/client.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import {
   fetchAttendance,
   fetchSheds,
@@ -583,8 +585,11 @@ export function AttendanceDashboardPage(): React.ReactElement {
       await approveAttendance(recordId);
       notify("success", t("attendance.toast.approved"));
       attendanceResource.reload();
-    } catch (err: any) {
-      notify("error", err?.message || t("attendance.toast.approveFailed"));
+    } catch (err: unknown) {
+      notify(
+        "error",
+        err instanceof ApiError ? friendlyErrorMessage(err, t) : t("attendance.toast.approveFailed"),
+      );
     } finally {
       setApprovingId(null);
     }
@@ -606,8 +611,11 @@ export function AttendanceDashboardPage(): React.ReactElement {
         const res = await bulkApproveAttendance(pending.map((r) => r.id));
         notify("success", t("attendance.toast.approveAllSuccess", { count: res.approvedCount }));
         attendanceResource.reload();
-      } catch (err: any) {
-        notify("error", err?.message || t("attendance.toast.approveAllFailed"));
+      } catch (err: unknown) {
+        notify(
+          "error",
+          err instanceof ApiError ? friendlyErrorMessage(err, t) : t("attendance.toast.approveAllFailed"),
+        );
       } finally {
         setBulkApproving(false);
       }
@@ -622,8 +630,11 @@ export function AttendanceDashboardPage(): React.ReactElement {
       const res = await bulkApproveAttendance(ipPending.map((r) => r.id));
       notify("success", t("attendance.toast.approveIpSuccess", { count: res.approvedCount }));
       attendanceResource.reload();
-    } catch (err: any) {
-      notify("error", err?.message || t("attendance.toast.approveIpFailed"));
+    } catch (err: unknown) {
+      notify(
+        "error",
+        err instanceof ApiError ? friendlyErrorMessage(err, t) : t("attendance.toast.approveIpFailed"),
+      );
     } finally {
       setBulkApproving(false);
     }

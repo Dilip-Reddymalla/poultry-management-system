@@ -29,6 +29,8 @@ export type FieldErrors = Record<string, string[]>;
 export class ApiError extends Error {
   /** HTTP status, or 0 when the request never reached the server. */
   readonly status: number;
+  /** Stable machine-readable code from the server (S1), when present. */
+  readonly code?: string;
   /** Per-field messages from Zod validation, keyed by field name. */
   readonly fieldErrors: FieldErrors;
   /** Validation messages that belong to the form as a whole. */
@@ -39,12 +41,16 @@ export class ApiError extends Error {
     message: string,
     fieldErrors: FieldErrors = {},
     formErrors: string[] = [],
+    code?: string,
   ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.fieldErrors = fieldErrors;
     this.formErrors = formErrors;
+    if (code !== undefined) {
+      this.code = code;
+    }
   }
 
   /** True when the user is signed in but lacks the required permission. */
@@ -165,6 +171,7 @@ interface ErrorEnvelope {
   message?: unknown;
   errors?: unknown;
   formErrors?: unknown;
+  code?: unknown;
 }
 
 function readFieldErrors(errors: unknown): FieldErrors {
@@ -250,6 +257,8 @@ export async function apiRequest<T>(
         ? envelope.message
         : (FALLBACK_MESSAGES[response.status] ?? "Something went wrong.");
 
+    const code = typeof envelope.code === "string" ? envelope.code : undefined;
+
     if (
       response.status === 401 &&
       !options.keepSessionOnUnauthorized &&
@@ -276,6 +285,7 @@ export async function apiRequest<T>(
       message,
       readFieldErrors(envelope.errors),
       readFormErrors(envelope.formErrors),
+      code,
     );
   }
 

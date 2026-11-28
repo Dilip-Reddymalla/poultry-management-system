@@ -16,7 +16,6 @@ import {
 } from "../../utils/refresh-cookie.js";
 import {
   getCurrentUser,
-  updatePreferredLanguage,
   login,
   loginWithFace,
   loginWithPhone,
@@ -43,7 +42,6 @@ import {
   setPasswordSchema,
   changePasswordSchema,
   resetPasswordSchema,
-  updateLanguageSchema,
 } from "./auth.schema.js";
 
 export async function loginController(
@@ -161,26 +159,11 @@ export async function getCurrentUserController(
   });
 }
 
-export async function updateLanguageController(
+export async function updateCurrentUserPhotoController(
   req: Request,
   res: Response,
 ): Promise<void> {
   const authReq = req as AuthenticatedRequest;
-  const { preferredLanguage } = updateLanguageSchema.parse(req.body);
-
-  const user = await updatePreferredLanguage(authReq.userId, preferredLanguage);
-
-  res.status(200).json({
-    success: true,
-    message: "Language updated",
-    user,
-  });
-}
-
-export async function updateCurrentUserPhotoController(
-  req: Request,
-  res: Response,
-): Promise<void> {  const authReq = req as AuthenticatedRequest;
   const file = req.file;
 
   if (!file) {

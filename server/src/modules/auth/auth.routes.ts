@@ -7,7 +7,6 @@ import {
   phoneLoginController,
   getCurrentUserController,
   updateCurrentUserPhotoController,
-  updateLanguageController,
   logoutController,
   requestOtpController,
   verifyOtpController,
@@ -37,7 +36,6 @@ router.post("/phone/login", authEndpointRateLimiter, phoneLoginController);
 router.post("/refresh", tokenRefreshRateLimiter, refreshTokenController);
 router.get("/me", requireAuth, getCurrentUserController);
 router.patch("/me/photo", requireAuth, uploadPhoto, updateCurrentUserPhotoController);
-router.patch("/language", requireAuth, updateLanguageController);
 router.post("/logout", logoutController);
 router.post("/logout-all", requireAuth, logoutAllController);
 router.get("/sessions", requireAuth, listSessionsController);

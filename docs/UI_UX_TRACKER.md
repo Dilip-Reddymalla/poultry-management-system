@@ -42,7 +42,7 @@ Legend: [x] done · [~] in progress · [ ] pending · ⏸ blocked/needs input
 
 ## Server (after UI)
 - [-] S1/S2 stable error codes + field/rule codes (DONE, tests green)
-- [ ] S3 preferredLanguage on User (+ migration)
+- [ ] S3 preferredLanguage on User — REMOVED per user instruction (language saved locally only)
 - [ ] S4 PIN login
 - [ ] S5 SMS gateway ⏸ needs provider
 - [ ] S6 "my shed today" endpoint

@@ -69,7 +69,24 @@
     "somethingWentWrong": "Something went wrong.",
     "workerNotFound": "Worker not found.",
     "farmNotFound": "Farm not found.",
-    "shedNotFound": "Shed not found."
+    "shedNotFound": "Shed not found.",
+    "generic": "Something went wrong. Please try again.",
+    "offline": "No internet. Your changes are saved and will send when you are online.",
+    "sessionEnded": "Your session has ended. Please sign in again to continue.",
+    "forbidden": "You do not have permission to do that. Ask a manager if you need access.",
+    "notFound": "That record no longer exists. It may have been removed.",
+    "conflict": "This has already been done. Check the record and try again.",
+    "tooManyAttempts": "Too many attempts. Please wait a moment and try again.",
+    "serverProblem": "The server ran into a problem. Please try again.",
+    "code": {
+      "SHED_MISMATCH": "This shed is not part of this person's farm. Pick a shed from their farm.",
+      "ALREADY_APPROVED": "This attendance is already approved. No action needed.",
+      "EMPLOYEE_NOT_FOUND": "This employee is not on record. Check the name and try again.",
+      "WORKER_NOT_FOUND": "This worker is not on record. Check the name and try again.",
+      "SHED_NOT_FOUND": "This shed is not on record. Check the number and try again.",
+      "ATTENDANCE_NOT_FOUND": "This attendance record no longer exists.",
+      "RECORD_FOR_INACTIVE_PERSON": "Cannot record attendance for an inactive person. Contact a manager."
+    }
   },
   "offline": {
     "notice": "No connection. Records will not load or refresh, and changes cannot be saved until the network returns.",

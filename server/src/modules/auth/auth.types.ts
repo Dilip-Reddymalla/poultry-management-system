@@ -22,8 +22,6 @@ export interface SafeUser {
   // Backend-enforced first-login state. While true the session may only reach
   // /auth/me, /auth/logout and /auth/set-password; every business endpoint 403s.
   mustSetPassword: boolean;
-  // Saved UI language (en | te | hi); used to localize notifications.
-  preferredLanguage?: string | null;
   scope: SafeUserScope;
   company?: {
     id: string;

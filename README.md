@@ -170,6 +170,24 @@ cd ../server && npm run typecheck
 
 ---
 
+## 🗣️ Multilingual Audio & Accessible UX
+
+- **Multilingual voice prompts** in Telugu, Hindi, Marathi, Bengali, Odia, and
+  English, independent of the UI text language. Pre-generated audio clips ship
+  under `client/public/voice/<lang>/<key>.opus` (42 fixed phrases + counts per
+  language), cached by the service worker for offline playback. Source of truth:
+  `voice/phrases.json`; batch generators: `voice/colab_batch_tts.py`,
+  `voice/mms_batch_tts.py`.
+- **Floating voice-language control** on every screen (draggable, remembers
+  position) and a switcher on login/profile.
+- **Face-first login** — Face is the primary sign-in option.
+- **Photo-card verification** for face-attendance results (auto-confirms the best
+  match).
+- **Optional self-hosted TTS** for on-demand speech: `GET /api/v1/tts?text=…&lang=…`
+  proxies to `HOSTED_TTS_URL`. See `docs/TTS_DEPLOYMENT_PLAN.md`.
+
+---
+
 ## 📜 License & Acknowledgments
 
 Engineered as an enterprise poultry infrastructure and biometric showcase project.

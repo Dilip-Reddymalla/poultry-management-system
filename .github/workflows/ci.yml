@@ -131,6 +131,12 @@ jobs:
     defaults:
       run:
         working-directory: server/face-ai
+    env:
+      # Face-AI ONNX weights are intentionally NOT committed (see
+      # server/face-ai/.gitignore). They are downloaded at boot by
+      # app/models/download.py from this release base URL. Publish the assets
+      # once with:  bash scripts/publish-models.sh models-v1
+      MODELS_DOWNLOAD_BASE_URL: https://github.com/Dilip-Reddymalla/poultry-management-system/releases/download/models-v1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

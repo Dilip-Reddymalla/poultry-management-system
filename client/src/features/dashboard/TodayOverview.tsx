@@ -70,33 +70,36 @@ export function TodayOverview(): React.ReactElement {
         </div>
       ) : resource.error ? (
         <div className="panel__pad muted">{t("dashboard.today.unavailable")}</div>
-      ) : totals.recorded === 0 ? (
-        <div className="panel__pad">
-          <p className="muted">{t("dashboard.today.noneYet")}</p>
-          <Link className="button button--primary" to="/attendance/face">
-            {t("dashboard.today.recordFirst")}
-          </Link>
-        </div>
       ) : (
-        <div className="today-overview__grid">
-          <Stat label={t("dashboard.today.present")} value={totals.present} tone="moss" />
-          <Stat label={t("dashboard.today.absent")} value={totals.absent} tone="rust" />
-          <Stat label={t("dashboard.today.halfDay")} value={totals.halfDay} tone="clay" />
-          <Stat label={t("dashboard.today.leave")} value={totals.leave} tone="ink" />
-          <Stat label={t("dashboard.today.recorded")} value={totals.recorded} tone="ink" />
-          <Stat
-            label={t("dashboard.today.pendingApprovals")}
-            value={totals.pending}
-            tone={totals.pending > 0 ? "clay" : "moss"}
-            {...(totals.pendingLocation > 0
-              ? {
-                  hint: t("dashboard.today.pendingLocation", {
-                    count: totals.pendingLocation,
-                  }),
-                }
-              : {})}
-          />
-        </div>
+        <>
+          <div className="today-overview__grid">
+            <Stat label={t("dashboard.today.present")} value={totals.present} tone="moss" />
+            <Stat label={t("dashboard.today.absent")} value={totals.absent} tone="rust" />
+            <Stat label={t("dashboard.today.halfDay")} value={totals.halfDay} tone="clay" />
+            <Stat label={t("dashboard.today.leave")} value={totals.leave} tone="ink" />
+            <Stat label={t("dashboard.today.recorded")} value={totals.recorded} tone="ink" />
+            <Stat
+              label={t("dashboard.today.pendingApprovals")}
+              value={totals.pending}
+              tone={totals.pending > 0 ? "clay" : "moss"}
+              {...(totals.pendingLocation > 0
+                ? {
+                    hint: t("dashboard.today.pendingLocation", {
+                      count: totals.pendingLocation,
+                    }),
+                  }
+                : {})}
+            />
+          </div>
+          {totals.recorded === 0 ? (
+            <div className="today-overview__empty">
+              <p className="muted">{t("dashboard.today.noneYet")}</p>
+              <Link className="button button--primary" to="/attendance/face">
+                {t("dashboard.today.recordFirst")}
+              </Link>
+            </div>
+          ) : null}
+        </>
       )}
     </Panel>
   );

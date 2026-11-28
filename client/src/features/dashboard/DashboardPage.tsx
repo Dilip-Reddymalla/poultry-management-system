@@ -21,6 +21,7 @@ import { formatNumber } from "../../lib/display.js";
 import { AttendanceAvatar } from "../attendance/AttendanceAvatar.js";
 import { FirstRunGuide } from "./FirstRunGuide.js";
 import { FieldHome } from "./FieldHome.js";
+import { TodayOverview } from "./TodayOverview.js";
 import "./DashboardPage.css";
 
 function Kpi({
@@ -181,6 +182,9 @@ export function DashboardPage(): React.ReactElement {
           </Button>
         </section>
       ) : null}
+
+      {/* Live operational strip: today's attendance + pending approvals. */}
+      <TodayOverview />
 
       {!canViewEmployees && !canViewFarms && !canViewSheds ? (
         <Panel>

@@ -266,6 +266,22 @@
         "title": "No sheds recorded",
         "description": "Sheds appear here as soon as they are added to a farm."
       }
+    },
+    "today": {
+      "eyebrow": "Today",
+      "title": "Today at a glance — {{date}}",
+      "viewList": "View list",
+      "viewApprovals": "Approvals",
+      "unavailable": "Could not load today's attendance.",
+      "noneYet": "No attendance recorded yet for today.",
+      "recordFirst": "Record first attendance",
+      "present": "Present",
+      "absent": "Absent",
+      "halfDay": "Half day",
+      "leave": "Leave",
+      "recorded": "Total recorded",
+      "pendingApprovals": "Pending approvals",
+      "pendingLocation": "including {{count}} needing location check"
     }
   },
   "workers": {

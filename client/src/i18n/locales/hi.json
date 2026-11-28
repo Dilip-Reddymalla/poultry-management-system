@@ -266,6 +266,22 @@
         "title": "कोई शेड रिकॉर्ड नहीं है",
         "description": "फार्म में शेड जोड़ते ही यहाँ दिखाई देगा।"
       }
+    },
+    "today": {
+      "eyebrow": "आज",
+      "title": "आज एक नज़र में — {{date}}",
+      "viewList": "सूची देखें",
+      "viewApprovals": "मंजूरी",
+      "unavailable": "आज की हाजिरी लोड नहीं हो सकी।",
+      "noneYet": "आज के लिए अभी कोई हाजिरी दर्ज नहीं हुई।",
+      "recordFirst": "पहली हाजिरी दर्ज करें",
+      "present": "मौजूद",
+      "absent": "अनुपस्थित",
+      "halfDay": "आधा दिन",
+      "leave": "छुट्टी",
+      "recorded": "कुल दर्ज",
+      "pendingApprovals": "लंबित मंजूरी",
+      "pendingLocation": "जिसमें {{count}} को लोकेशन जाँच की ज़रूरत है"
     }
   },
   "workers": {

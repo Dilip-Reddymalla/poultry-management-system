@@ -1,4 +1,5 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { FrameProcessResult } from "../../../api/face-attendance.api.js";
 import { styles } from "./face-attendance.styles.js";
 
@@ -15,6 +16,7 @@ export function FaceAttendanceFeedback({
   submitResult,
   onNavigateToManual,
 }: FaceAttendanceFeedbackProps): React.ReactElement {
+  const { t } = useTranslation();
   const liveFaces = result?.faces.filter((f) => f.status === "LIVE") ?? [];
 
   return (
@@ -33,19 +35,19 @@ export function FaceAttendanceFeedback({
             <div style={{ fontSize: 28, fontWeight: 700, color: "#6366f1" }}>
               {result.faceCount}
             </div>
-            <div style={{ fontSize: 13, color: "#6b7280" }}>Faces Detected</div>
+            <div style={{ fontSize: 13, color: "#6b7280" }}>{t("attendance.face.feedback.facesDetected")}</div>
           </div>
           <div style={{ ...styles.card, flex: 1, minWidth: 140, textAlign: "center", marginBottom: 0 }}>
             <div style={{ fontSize: 28, fontWeight: 700, color: "#10b981" }}>
               {liveFaces.length}
             </div>
-            <div style={{ fontSize: 13, color: "#6b7280" }}>Live Faces</div>
+            <div style={{ fontSize: 13, color: "#6b7280" }}>{t("attendance.face.feedback.liveFaces")}</div>
           </div>
           <div style={{ ...styles.card, flex: 1, minWidth: 140, textAlign: "center", marginBottom: 0 }}>
             <div style={{ fontSize: 28, fontWeight: 700, color: "#f59e0b" }}>
               {result.processTimeMs.toFixed(0)}ms
             </div>
-            <div style={{ fontSize: 13, color: "#6b7280" }}>Process Time</div>
+            <div style={{ fontSize: 13, color: "#6b7280" }}>{t("attendance.face.feedback.processTime")}</div>
           </div>
         </div>
       )}
@@ -82,7 +84,7 @@ export function FaceAttendanceFeedback({
                 }}
                 onClick={onNavigateToManual}
               >
-                📋 Open Manual Attendance &rarr;
+                {t("attendance.face.feedback.openManual")}
               </button>
             )}
         </div>
@@ -103,10 +105,10 @@ export function FaceAttendanceFeedback({
             ✅
           </span>
           <div>
-            <strong style={{ fontSize: 18 }}>{submitResult.markedCount} Marked</strong>
+            <strong style={{ fontSize: 18 }}>{t("attendance.face.feedback.marked", { count: submitResult.markedCount })}</strong>
             {submitResult.duplicateCount > 0 && (
               <p style={{ margin: "2px 0 0", fontSize: 13 }}>
-                {submitResult.duplicateCount} already recorded
+                {t("attendance.face.feedback.alreadyRecorded", { count: submitResult.duplicateCount })}
               </p>
             )}
           </div>
@@ -126,10 +128,10 @@ export function FaceAttendanceFeedback({
         >
           <div style={{ fontSize: 32, marginBottom: 8 }}>🔍</div>
           <div style={{ fontWeight: 700, color: "#92400e", fontSize: 16 }}>
-            No Faces Detected in Image
+            {t("attendance.face.feedback.noFacesTitle")}
           </div>
           <div style={{ color: "#b45309", fontSize: 14, marginTop: 6, maxWidth: 600, margin: "6px auto 0" }}>
-            We could not detect any faces in this photo. Please capture a clearer, front-facing photo with adequate lighting and visible faces.
+            {t("attendance.face.feedback.noFacesBody")}
           </div>
         </div>
       )}
@@ -147,10 +149,10 @@ export function FaceAttendanceFeedback({
         >
           <div style={{ fontSize: 32, marginBottom: 8 }}>⚠️</div>
           <div style={{ fontWeight: 700, color: "#991b1b", fontSize: 16 }}>
-            Faces Detected but Cannot Be Verified
+            {t("attendance.face.feedback.cannotVerifyTitle")}
           </div>
           <div style={{ color: "#b91c1c", fontSize: 14, marginTop: 6, maxWidth: 600, margin: "6px auto 0" }}>
-            The detected face(s) did not meet the sharpness or quality requirements. Please take a cleaner, well-lit image with personnel looking directly at the camera.
+            {t("attendance.face.feedback.cannotVerifyBody")}
           </div>
         </div>
       )}

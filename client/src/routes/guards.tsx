@@ -74,7 +74,7 @@ export function RequirePasswordPending(): React.ReactElement {
 
 /**
  * 403 is different from 401: the user is signed in, they simply cannot use this
- * screen. Say so instead of bouncing them to sign-in.
+ *  screen. Say so instead of bouncing them to sign-in.
  */
 export function RequirePermission({
   permission,
@@ -98,4 +98,31 @@ export function RequirePermission({
   }
 
   return <>{children}</>;
+}
+
+/**
+ * Admin-only screens (audit logs, analytics, the Face AI sandbox) are for
+ * System Admins and company-level executives. Field roles get a clear "not
+ * available" state rather than a forbidden/redirect loop.
+ */
+export function AdminOnlyRoute(): React.ReactElement {
+  const { user } = useAuth();
+
+  const isAdmin = Boolean(
+    user?.isSystemAdmin || user?.scope.level === "COMPANY",
+  );
+
+  if (!isAdmin) {
+    return (
+      <div className="stack">
+        <PageHeader title="Not available to your role" />
+        <EmptyState
+          title="This screen is for administrators"
+          description="Ask a manager if you need access to this information."
+        />
+      </div>
+    );
+  }
+
+  return <Outlet />;
 }

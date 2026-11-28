@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/use-auth.js";
 import {
   fetchAttendance,
@@ -25,6 +26,7 @@ import {
 } from "../../components/ui.js";
 import { AttendanceAvatar } from "./AttendanceAvatar.js";
 import { SnapshotPreviewModal } from "./SnapshotPreviewModal.js";
+import { ConfirmDialog } from "../../components/Dialog.js";
 import type { SnapshotPreviewData } from "./attendance-dashboard-types.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { useAutoSelectFarm } from "../../lib/farm-selection.js";
@@ -40,6 +42,7 @@ type SourceFilter =
 export function AttendanceApprovalsPage(): React.ReactElement {
   const { user } = useAuth();
   const { notify } = useToast();
+  const { t } = useTranslation();
   const isMobile = useIsMobile();
 
   const [params, setParams] = useSearchParams();
@@ -90,6 +93,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [approvingId, setApprovingId] = useState<string | null>(null);
   const [bulkApproving, setBulkApproving] = useState(false);
+  const [confirmingBulk, setConfirmingBulk] = useState<
+    "selected" | "all" | null
+  >(null);
   const [inspectingRecord, setInspectingRecord] = useState<Attendance | null>(
     null,
   );
@@ -218,7 +224,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
     setApprovingId(id);
     try {
       await approveAttendance(id);
-      notify("success", "Attendance record approved successfully.");
+      notify("success", t("attendance.toast.approved"));
       attendanceResource.reload();
       overviewResource.reload();
       if (inspectingRecord?.id === id) {
@@ -234,7 +240,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
         return next;
       });
     } catch (err: any) {
-      notify("error", err?.message || "Failed to approve.");
+      notify("error", err?.message || t("attendance.toast.approveFailed"));
     } finally {
       setApprovingId(null);
     }
@@ -242,50 +248,30 @@ export function AttendanceApprovalsPage(): React.ReactElement {
 
   // Bulk Approve Selected
   const handleBulkApproveSelected = async () => {
-    const ids = Array.from(selectedIds);
-    if (ids.length === 0) return;
-    if (
-      !window.confirm(
-        `Are you sure you want to approve ${ids.length} attendance record(s)?`,
-      )
-    )
-      return;
-
-    setBulkApproving(true);
-    try {
-      const res = await bulkApproveAttendance(ids);
-      notify("success", `Approved ${res.approvedCount} record(s).`);
-      setSelectedIds(new Set());
-      attendanceResource.reload();
-      overviewResource.reload();
-    } catch (err: any) {
-      notify("error", err?.message || "Failed to approve.");
-    } finally {
-      setBulkApproving(false);
-    }
+    setConfirmingBulk("selected");
+    if (selectedIds.size === 0) return;
   };
 
   // Bulk Approve All Pending
   const handleBulkApproveAll = async () => {
+    setConfirmingBulk("all");
     if (pendingRecords.length === 0) return;
-    if (
-      !window.confirm(
-        `Approve ALL ${pendingRecords.length} pending record(s) for ${date || "all sessions"}?`,
-      )
-    )
-      return;
+  };
 
+  const approveBulk = async (mode: "selected" | "all") => {
+    const ids =
+      mode === "selected" ? Array.from(selectedIds) : pendingRecords.map((r) => r.id);
+    if (ids.length === 0) return;
+    setConfirmingBulk(null);
     setBulkApproving(true);
     try {
-      const res = await bulkApproveAttendance(
-        pendingRecords.map((r) => r.id),
-      );
-      notify("success", `Approved ${res.approvedCount} record(s).`);
+      const res = await bulkApproveAttendance(ids);
+      notify("success", t("attendance.toast.approveAllSuccess", { count: res.approvedCount }));
       setSelectedIds(new Set());
       attendanceResource.reload();
       overviewResource.reload();
     } catch (err: any) {
-      notify("error", err?.message || "Failed to approve.");
+      notify("error", err?.message || t("attendance.toast.approveAllFailed"));
     } finally {
       setBulkApproving(false);
     }
@@ -376,7 +362,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
   };
 
   return (
-    <div className="stack" style={{ gap: isMobile ? "0.85rem" : "1.25rem" }}>
+    <>
+      <div className="stack" style={{ gap: isMobile ? "0.85rem" : "1.25rem" }}>
       <PageHeader title="Attendance Approvals" />
 
       {/* KPI Insight Metric Cards */}
@@ -1717,5 +1704,25 @@ export function AttendanceApprovalsPage(): React.ReactElement {
         </div>
       )}
     </div>
+
+    {confirmingBulk ? (
+      <ConfirmDialog
+        title={t("attendance.confirm.approveAllTitle")}
+        description={t("attendance.confirm.approveAllBody", {
+          count:
+            confirmingBulk === "selected"
+              ? selectedIds.size
+              : pendingRecords.length,
+          date: date || t("common.allDates"),
+        })}
+        confirmLabel={t("attendance.confirm.approve")}
+        busy={bulkApproving}
+        onConfirm={() => {
+          void approveBulk(confirmingBulk);
+        }}
+        onClose={() => setConfirmingBulk(null)}
+      />
+    ) : null}
+    </>
   );
 }

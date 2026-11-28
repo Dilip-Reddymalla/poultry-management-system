@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Dialog } from "../../components/Dialog.js";
 import { Button } from "../../components/ui.js";
 import { Lock, Search, Shield, Sparkles } from "lucide-react";
@@ -13,6 +14,7 @@ export function RolePermissionsModal({
   role,
   onClose,
 }: RolePermissionsModalProps): React.ReactElement | null {
+  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [activeModule, setActiveModule] = useState<string>("ALL");
 
@@ -71,20 +73,20 @@ export function RolePermissionsModal({
               </h3>
               {role.isCompulsory ? (
                 <span className="role-tag-badge role-tag-badge--accent">
-                  <Lock size={11} /> Compulsory Apex
+                  <Lock size={11} /> {t("companies.permissions.compulsoryApex")}
                 </span>
               ) : role.isCustom ? (
                 <span className="role-tag-badge role-tag-badge--custom">
-                  <Sparkles size={11} /> Custom Role
+                  <Sparkles size={11} /> {t("companies.permissions.customRole")}
                 </span>
               ) : (
                 <span className="role-tag-badge role-tag-badge--standard">
-                  <Shield size={11} /> Standard System Role
+                  <Shield size={11} /> {t("companies.permissions.standardSystemRole")}
                 </span>
               )}
 
               <span className="role-tag-badge role-tag-badge--scope">
-                {role.scopeLevel === "COMPANY" ? "🏢 Company Level" : "🚜 Farm Level"}
+                {role.scopeLevel === "COMPANY" ? t("companies.permissions.companyLevel") : t("companies.permissions.farmLevel")}
               </span>
             </div>
 
@@ -96,9 +98,9 @@ export function RolePermissionsModal({
           </div>
 
           <div style={{ textAlign: "right", alignSelf: "flex-start", flexShrink: 0 }}>
-            <span style={{ fontSize: "0.75rem", color: "var(--ink-muted, #64748b)", display: "block" }}>Granted Access</span>
+            <span style={{ fontSize: "0.75rem", color: "var(--ink-muted, #64748b)", display: "block" }}>{t("companies.permissions.grantedAccess")}</span>
             <span style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--color-primary, #0284c7)" }}>
-              {permissions.length} <span style={{ fontSize: "0.85rem", fontWeight: 500 }}>permissions</span>
+              {permissions.length} <span style={{ fontSize: "0.85rem", fontWeight: 500 }}>{t("companies.permissions.permissionsWord")}</span>
             </span>
           </div>
         </div>
@@ -118,7 +120,7 @@ export function RolePermissionsModal({
             />
             <input
               type="text"
-              placeholder="Search permissions by keyword or action..."
+              placeholder={t("companies.permissions.searchPlaceholder")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="roles-search-input"
@@ -133,7 +135,7 @@ export function RolePermissionsModal({
                 className={`role-chip-filter ${activeModule === "ALL" ? "role-chip-filter--active" : ""}`}
                 onClick={() => setActiveModule("ALL")}
               >
-                All Modules ({permissions.length})
+                {t("companies.permissions.allModules", { count: permissions.length })}
               </button>
               {categories.map((cat) => (
                 <button
@@ -163,8 +165,8 @@ export function RolePermissionsModal({
           {filteredPermissions.length === 0 ? (
             <div style={{ textAlign: "center", padding: "2rem", color: "var(--ink-muted, #64748b)", fontSize: "0.9rem" }}>
               {permissions.length === 0
-                ? "This role does not have any permissions assigned."
-                : "No matching permissions found."}
+                ? t("companies.permissions.emptyPermissions")
+                : t("companies.permissions.noMatching")}
             </div>
           ) : (
             filteredPermissions.map((perm) => (
@@ -211,7 +213,7 @@ export function RolePermissionsModal({
         {/* Footer */}
         <div style={{ display: "flex", justifyContent: "flex-end", paddingTop: "0.5rem", borderTop: "1px solid var(--line, #e2e8f0)" }}>
           <Button variant="secondary" onClick={onClose}>
-            Close
+            {t("common.close")}
           </Button>
         </div>
       </div>

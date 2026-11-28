@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import { createShed, fetchFarms, updateShed } from "../../api/resources.js";
@@ -33,6 +34,7 @@ export function ShedFormDialog({
   onClose,
   onSaved,
 }: ShedFormDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const editing = shed !== null;
 
   // A shed cannot move between farms, so the farm is only asked for on create.
@@ -78,11 +80,11 @@ export function ShedFormDialog({
 
   return (
     <Dialog
-      title={editing ? "Edit shed" : "Add shed"}
+      title={editing ? t("sheds.form.editTitle") : t("sheds.form.addTitle")}
       description={
         editing
-          ? "The farm is fixed and status is set from the shed page."
-          : "New sheds start as available."
+          ? t("sheds.form.editDescription")
+          : t("sheds.form.addDescription")
       }
       onClose={onClose}
     >
@@ -92,12 +94,12 @@ export function ShedFormDialog({
 
         {editing ? null : farms.loading ? (
           <p className="field__hint">
-            <Spinner label="Loading farms" /> Loading farms…
+            <Spinner label={t("sheds.form.loadingFarms")} /> {t("sheds.form.loadingFarms")}
           </p>
         ) : (
           <SelectField
             id="shed-farm"
-            label="Farm"
+            label={t("common.farm")}
             required
             value={farmId}
             errors={error?.fieldErrors.farmId}
@@ -105,7 +107,7 @@ export function ShedFormDialog({
               setFarmId(event.target.value);
             }}
           >
-            <option value="">Select a farm</option>
+            <option value="">{t("sheds.form.selectFarm")}</option>
             {(farms.data ?? []).map((farm) => (
               <option key={farm.id} value={farm.id}>
                 {farm.code} — {farm.name}
@@ -116,10 +118,10 @@ export function ShedFormDialog({
 
         <TextField
           id="shed-number"
-          label="Shed number"
+          label={t("sheds.detail.shedNumber")}
           required
           value={number}
-          hint="How the shed is labelled on the farm, for example 4 or S-04."
+          hint={t("sheds.form.numberHint")}
           errors={error?.fieldErrors.number}
           onChange={(event) => {
             setNumber(event.target.value);
@@ -128,7 +130,7 @@ export function ShedFormDialog({
 
         <TextField
           id="shed-capacity"
-          label="Bird capacity"
+          label={t("sheds.detail.birdCapacity")}
           type="number"
           inputMode="numeric"
           min={0}
@@ -144,10 +146,10 @@ export function ShedFormDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            {editing ? "Save changes" : "Add shed"}
+            {editing ? t("sheds.form.saveChanges") : t("sheds.form.addTitle")}
           </Button>
         </div>
       </form>

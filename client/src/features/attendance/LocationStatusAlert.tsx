@@ -1,5 +1,6 @@
 import type React from "react";
 import { Button, Spinner } from "../../components/ui.js";
+import { useTranslation } from "react-i18next";
 import type { LocationSource } from "../../hooks/useGeolocation.js";
 
 interface LocationStatusAlertProps {
@@ -29,6 +30,7 @@ export function LocationStatusAlert({
   onRetry,
   onUseFallback,
 }: LocationStatusAlertProps): React.ReactElement | null {
+  const { t } = useTranslation();
   const hasValidLocation = Boolean(
     latitude !== null && longitude !== null && (latitude !== 0 || longitude !== 0),
   );
@@ -49,8 +51,8 @@ export function LocationStatusAlert({
           marginBottom: 12,
         }}
       >
-        <Spinner label="Acquiring GPS location" />
-        <span>Detecting GPS location (high-accuracy satellite &amp; network fix)…</span>
+        <Spinner label={t("attendance.location.acquiringGps")} />
+        <span>{t("attendance.location.detectingGps")}</span>
       </div>
     );
   }
@@ -76,12 +78,12 @@ export function LocationStatusAlert({
       >
         <div style={{ flex: 1, minWidth: 220 }}>
           <span>
-            🌐 <strong>IP Fallback Active:</strong> Coordinates inferred from network IP{" "}
+            🌐 <strong>{t("attendance.location.ipFallbackActive")}</strong> {t("attendance.location.inferredFromNetworkIp")}{" "}
             {ipAddress ? `(${ipAddress})` : ""}
-            {accuracy ? ` (±${Math.round(accuracy > 1000 ? accuracy / 1000 : accuracy)}${accuracy > 1000 ? "km" : "m"})` : ""}.
+            {accuracy ? ` (±${Math.round(accuracy > 1000 ? accuracy / 1000 : accuracy)}${accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m")})` : ""}.
           </span>
           <span style={{ display: "block", fontSize: 11, color: "#b45309", marginTop: 2 }}>
-            Record will be submitted for Incharge / Super Incharge approval.
+            {t("attendance.location.willSubmitApproval")}
           </span>
         </div>
         {onRetry && (
@@ -98,7 +100,7 @@ export function LocationStatusAlert({
             }}
             onClick={onRetry}
           >
-            🔄 Retry GPS
+            {t("attendance.location.retryGps")}
           </Button>
         )}
       </div>
@@ -124,7 +126,7 @@ export function LocationStatusAlert({
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <strong>⚠️ GPS Location Not Acquired</strong>
+            <strong>{t("attendance.location.gpsNotAcquired")}</strong>
             {error && <span style={{ display: "block", fontSize: 12, marginTop: 2 }}>{error}</span>}
           </div>
           {onRetry && (
@@ -141,7 +143,7 @@ export function LocationStatusAlert({
               }}
               onClick={onRetry}
             >
-              🔄 Retry GPS
+              {t("attendance.location.retryGps")}
             </Button>
           )}
         </div>
@@ -158,7 +160,7 @@ export function LocationStatusAlert({
             }}
           >
             <div style={{ flex: 1, fontSize: 12, color: "#92400e" }}>
-              <strong>Can't get GPS?</strong> Use IP-based location instead. This record will require Incharge/Super Incharge approval.
+              <strong>{t("attendance.location.cantGetGps")}</strong> {t("attendance.location.useIpInstead")}
             </div>
             <Button
               type="button"
@@ -175,7 +177,7 @@ export function LocationStatusAlert({
               }}
               onClick={onUseFallback}
             >
-              🌐 Use IP Fallback
+              {t("attendance.location.useIpFallback")}
             </Button>
           </div>
         )}
@@ -187,10 +189,10 @@ export function LocationStatusAlert({
   if (hasValidLocation && latitude !== null && longitude !== null) {
     const isExact = locationSource === "GPS_EXACT";
     const label = isExact
-      ? "GPS Verified"
+      ? t("attendance.location.gpsVerified")
       : locationSource === "CACHED_GPS"
-        ? "Cached GPS Fix"
-        : "Network/Wi-Fi Fix";
+        ? t("attendance.location.cachedGps")
+        : t("attendance.location.networkFix");
 
     return (
       <div
@@ -224,7 +226,7 @@ export function LocationStatusAlert({
             }}
             onClick={onRetry}
           >
-            Refresh
+            {t("attendance.location.refresh")}
           </button>
         )}
       </div>

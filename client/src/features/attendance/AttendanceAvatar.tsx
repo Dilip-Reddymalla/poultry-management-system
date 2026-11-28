@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { usePhotoViewer } from "../../components/PhotoViewer.js";
 
 export function AttendanceAvatar({
@@ -16,6 +17,7 @@ export function AttendanceAvatar({
   onPreview?: (() => void) | undefined;
   noPreview?: boolean | undefined;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const { open } = usePhotoViewer();
   const [imgError, setImgError] = useState(false);
   const initials = name
@@ -50,7 +52,7 @@ export function AttendanceAvatar({
             open({ src: photoUrl, name });
           }
         }}
-        title={canOpen ? `Click to view ${name}'s photo` : name}
+        title={canOpen ? t("attendance.avatar.clickToViewPhoto", { name }) : name}
         style={{
           width: `${size}px`,
           height: `${size}px`,

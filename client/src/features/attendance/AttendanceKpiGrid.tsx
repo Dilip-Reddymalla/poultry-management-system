@@ -1,6 +1,7 @@
 import type { Shift } from "../../api/types.js";
 import { SHIFT_CONFIG, type AttendanceMetrics } from "./attendance-dashboard-types.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
+import { useTranslation } from "react-i18next";
 
 export function AttendanceKpiGrid({
   metrics,
@@ -25,6 +26,7 @@ export function AttendanceKpiGrid({
   onResetShift: () => void;
   isMobile?: boolean;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const resolvedIsMobile = useIsMobile();
   const isMobile = isMobileProp ?? resolvedIsMobile;
 
@@ -48,8 +50,8 @@ export function AttendanceKpiGrid({
           >
             <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
               <span>{SHIFT_CONFIG[dashboardShift].icon}</span>
-              <strong>{SHIFT_CONFIG[dashboardShift].label} Shift</strong>
-              <span className="muted">({scopedRecordsCount} records)</span>
+              <strong>{t("attendance.kpi.shiftLabel", { shift: SHIFT_CONFIG[dashboardShift].label })}</strong>
+              <span className="muted">{t("attendance.kpi.recordsCount", { count: scopedRecordsCount })}</span>
             </div>
             <button
               type="button"
@@ -57,7 +59,7 @@ export function AttendanceKpiGrid({
               style={{ fontSize: "0.75rem", padding: "0.15rem 0.4rem", minHeight: "22px" }}
               onClick={onResetShift}
             >
-              Reset ✕
+              {t("attendance.kpi.reset")}
             </button>
           </div>
         )}
@@ -88,7 +90,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>Rate</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.rate")}</span>
               <span style={{ fontSize: "0.9rem" }}>📈</span>
             </div>
             <div style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--moss)", lineHeight: 1.1 }}>
@@ -104,7 +106,7 @@ export function AttendanceKpiGrid({
               />
             </div>
             <span className="muted" style={{ fontSize: "0.68rem" }}>
-              {metrics.totalPresent + metrics.halfDayCount}/{dashboardShift ? metrics.totalMarked : (totalActiveWorkforce || metrics.totalMarked)} marked
+              {t("attendance.kpi.marked", { present: metrics.totalPresent + metrics.halfDayCount, total: dashboardShift ? metrics.totalMarked : (totalActiveWorkforce || metrics.totalMarked) })}
             </span>
           </div>
 
@@ -123,7 +125,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>Present</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.presentTitle")}</span>
               <span style={{ fontSize: "0.9rem" }}>🟢</span>
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.3rem" }}>
@@ -156,7 +158,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>Absences</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.absencesTitle")}</span>
               <span style={{ fontSize: "0.9rem" }}>🔴</span>
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.3rem" }}>
@@ -170,7 +172,7 @@ export function AttendanceKpiGrid({
               )}
             </div>
             <span className="muted" style={{ fontSize: "0.68rem" }}>
-              {metrics.absentCount + metrics.leaveCount} unplanned
+              {t("attendance.kpi.unplanned", { count: metrics.absentCount + metrics.leaveCount })}
             </span>
           </div>
 
@@ -189,14 +191,14 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>Face AI</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.faceAiTitle")}</span>
               <span style={{ fontSize: "0.9rem" }}>📸</span>
             </div>
             <div style={{ fontSize: "1.4rem", fontWeight: 700, color: "#1f4d8f", lineHeight: 1.1 }}>
               {metrics.faceAiCount}
             </div>
             <span className="muted" style={{ fontSize: "0.68rem" }}>
-              {metrics.avgConfidence ? `${metrics.avgConfidence}% avg match` : "Manual / GPS"}
+              {metrics.avgConfidence ? t("attendance.kpi.avgMatch", { value: metrics.avgConfidence }) : t("attendance.kpi.manualGps")}
             </span>
           </div>
 
@@ -215,7 +217,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>Pending</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.pendingTitle")}</span>
               <span style={{ fontSize: "0.9rem" }}>✍️</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -230,12 +232,12 @@ export function AttendanceKpiGrid({
                   onClick={onApproveAllPending}
                   disabled={bulkApproving}
                 >
-                  {bulkApproving ? "..." : "Approve"}
+                  {bulkApproving ? "..." : t("attendance.kpi.approve")}
                 </button>
               )}
             </div>
             <span className="muted" style={{ fontSize: "0.68rem" }}>
-              {metrics.pendingApprovalCount === 0 ? "All signed off" : "Awaiting review"}
+              {metrics.pendingApprovalCount === 0 ? t("attendance.kpi.allSignedOff") : t("attendance.kpi.awaitingReview")}
             </span>
           </div>
 
@@ -255,7 +257,7 @@ export function AttendanceKpiGrid({
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="eyebrow" style={{ fontSize: "0.68rem" }}>IP Fallback</span>
+                <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.ipFallbackTitle")}</span>
                 <span style={{ fontSize: "0.9rem" }}>🌐</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -270,12 +272,12 @@ export function AttendanceKpiGrid({
                     onClick={onApproveIpFallbackPending}
                     disabled={bulkApproving}
                   >
-                    {bulkApproving ? "..." : "Approve"}
+                    {bulkApproving ? "..." : t("attendance.kpi.approve")}
                   </button>
                 )}
               </div>
               <span className="muted" style={{ fontSize: "0.68rem" }}>
-                {metrics.pendingIpFallbackCount === 0 ? "All IP approved" : `${metrics.pendingIpFallbackCount} pending review`}
+                {metrics.pendingIpFallbackCount === 0 ? t("attendance.kpi.allIpApproved") : t("attendance.kpi.pendingReview", { count: metrics.pendingIpFallbackCount })}
               </span>
             </div>
           )}
@@ -304,8 +306,8 @@ export function AttendanceKpiGrid({
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
             <span style={{ fontSize: "1.2rem" }}>{SHIFT_CONFIG[dashboardShift].icon}</span>
             <span>
-              Viewing <strong>{SHIFT_CONFIG[dashboardShift].label} Shift</strong> ({SHIFT_CONFIG[dashboardShift].timeRange}) —{" "}
-              <strong>{scopedRecordsCount}</strong> records marked
+              {t("attendance.kpi.viewingShift", { shift: SHIFT_CONFIG[dashboardShift].label })} ({SHIFT_CONFIG[dashboardShift].timeRange}) —{" "}
+              <strong>{scopedRecordsCount}</strong> {t("attendance.kpi.recordsMarked", { count: scopedRecordsCount })}
             </span>
           </div>
           <button
@@ -314,7 +316,7 @@ export function AttendanceKpiGrid({
             style={{ fontSize: "0.8rem", padding: "0.2rem 0.6rem" }}
             onClick={onResetShift}
           >
-            Show All Shifts ✕
+            {t("attendance.kpi.showAllShifts")}
           </button>
         </div>
       )}
@@ -341,7 +343,7 @@ export function AttendanceKpiGrid({
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>
-              {dashboardShift ? `${SHIFT_CONFIG[dashboardShift].label} Attendance` : "Attendance Rate"}
+              {dashboardShift ? t("attendance.kpi.shiftAttendance", { shift: SHIFT_CONFIG[dashboardShift].label }) : t("attendance.kpi.attendanceRate")}
             </span>
             <span style={{ fontSize: "1.1rem" }}>📈</span>
           </div>
@@ -350,7 +352,7 @@ export function AttendanceKpiGrid({
               {metrics.attendanceRate}%
             </span>
             <span className="muted" style={{ fontSize: "0.8rem" }}>
-              {dashboardShift ? "shift turnout" : "of active workforce"}
+              {dashboardShift ? t("attendance.kpi.shiftTurnout") : t("attendance.kpi.ofActiveWorkforce")}
             </span>
           </div>
           {/* Progress bar */}
@@ -365,7 +367,10 @@ export function AttendanceKpiGrid({
             />
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
-            <strong>{metrics.totalPresent + metrics.halfDayCount}</strong> / {dashboardShift ? metrics.totalMarked : (totalActiveWorkforce || metrics.totalMarked)} workers marked
+            {t("attendance.kpi.workersMarked", {
+              present: metrics.totalPresent + metrics.halfDayCount,
+              total: dashboardShift ? metrics.totalMarked : (totalActiveWorkforce || metrics.totalMarked),
+            })}
           </div>
         </div>
 
@@ -383,7 +388,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>Present On Duty</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.presentOnDuty")}</span>
             <span style={{ fontSize: "1.1rem" }}>🟢</span>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
@@ -392,13 +397,13 @@ export function AttendanceKpiGrid({
             </span>
             {metrics.halfDayCount > 0 && (
               <span style={{ fontSize: "0.85rem", color: "var(--clay)", fontWeight: 600 }}>
-                +{metrics.halfDayCount} Half-day
+                {t("attendance.kpi.halfDay", { count: metrics.halfDayCount })}
               </span>
             )}
           </div>
           <div style={{ display: "flex", gap: "0.75rem", fontSize: "0.78rem", color: "var(--ink-soft)" }}>
-            <span>👔 Employees: <strong>{metrics.presentEmployees}</strong></span>
-            <span>🚜 Workers: <strong>{metrics.presentWorkers}</strong></span>
+            <span>👔 {t("attendance.kpi.employees")}: <strong>{metrics.presentEmployees}</strong></span>
+            <span>🚜 {t("attendance.kpi.workers")}: <strong>{metrics.presentWorkers}</strong></span>
           </div>
         </div>
 
@@ -416,22 +421,22 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>Absences & Leaves</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.absencesAndLeaves")}</span>
             <span style={{ fontSize: "1.1rem" }}>🔴</span>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem" }}>
             <span style={{ fontSize: "2rem", fontWeight: 700, color: "var(--rust)", lineHeight: 1 }}>
               {metrics.absentCount}
             </span>
-            <span className="muted" style={{ fontSize: "0.85rem" }}>Absent</span>
+            <span className="muted" style={{ fontSize: "0.85rem" }}>{t("attendance.kpi.absent")}</span>
             {metrics.leaveCount > 0 && (
               <span style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--clay)" }}>
-                · {metrics.leaveCount} On Leave
+                {t("attendance.kpi.onLeave", { count: metrics.leaveCount })}
               </span>
             )}
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
-            Total unplanned variance: <strong>{metrics.absentCount + metrics.leaveCount}</strong>
+            {t("attendance.kpi.totalUnplannedVariance", { count: metrics.absentCount + metrics.leaveCount })}
           </div>
         </div>
 
@@ -449,7 +454,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>Face AI Verification</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.faceAiVerification")}</span>
             <span style={{ fontSize: "1.1rem" }}>📸</span>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
@@ -462,9 +467,9 @@ export function AttendanceKpiGrid({
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
             {metrics.avgConfidence ? (
-              <span>Avg Confidence: <strong style={{ color: "var(--moss)" }}>{metrics.avgConfidence}% match</strong></span>
+              <span>{t("attendance.kpi.avgConfidence", { value: metrics.avgConfidence })}</span>
             ) : (
-              <span>Manual / GPS fallback used</span>
+              <span>{t("attendance.kpi.manualGpsFallback")}</span>
             )}
           </div>
         </div>
@@ -483,7 +488,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>Manager Approvals</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.managerApprovals")}</span>
             <span style={{ fontSize: "1.1rem" }}>✍️</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -491,7 +496,7 @@ export function AttendanceKpiGrid({
               <span style={{ fontSize: "2rem", fontWeight: 700, color: metrics.pendingApprovalCount > 0 ? "var(--clay)" : "var(--moss)", lineHeight: 1 }}>
                 {metrics.pendingApprovalCount}
               </span>
-              <span className="muted" style={{ fontSize: "0.85rem" }}>Pending</span>
+              <span className="muted" style={{ fontSize: "0.85rem" }}>{t("attendance.kpi.pending")}</span>
             </div>
             {metrics.pendingApprovalCount > 0 && canApprove && (
               <button
@@ -501,12 +506,12 @@ export function AttendanceKpiGrid({
                 onClick={onApproveAllPending}
                 disabled={bulkApproving}
               >
-                {bulkApproving ? "Approving..." : "Approve All"}
+                {bulkApproving ? t("attendance.kpi.approving") : t("attendance.kpi.approveAll")}
               </button>
             )}
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
-            {metrics.pendingApprovalCount === 0 ? "✓ All records approved" : "Awaiting supervisor/manager signoff"}
+            {metrics.pendingApprovalCount === 0 ? t("attendance.kpi.allRecordsApproved") : t("attendance.kpi.awaitingSignoff")}
           </div>
         </div>
 
@@ -524,7 +529,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>IP Fallback Audit</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.ipFallbackAudit")}</span>
             <span style={{ fontSize: "1.1rem" }}>🌐</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -533,7 +538,7 @@ export function AttendanceKpiGrid({
                 {metrics.ipFallbackCount}
               </span>
               <span className="muted" style={{ fontSize: "0.85rem" }}>
-                ({metrics.pendingIpFallbackCount} pending)
+                {t("attendance.kpi.pendingCount", { count: metrics.pendingIpFallbackCount })}
               </span>
             </div>
             {metrics.pendingIpFallbackCount > 0 && canApprove && onApproveIpFallbackPending && (
@@ -544,16 +549,16 @@ export function AttendanceKpiGrid({
                 onClick={onApproveIpFallbackPending}
                 disabled={bulkApproving}
               >
-                {bulkApproving ? "Approving..." : "Approve Fallbacks"}
+                {bulkApproving ? t("attendance.kpi.approving") : t("attendance.kpi.approveFallbacks")}
               </button>
             )}
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
             {metrics.ipFallbackCount === 0
-              ? "All attendance verified via satellite GPS"
+              ? t("attendance.kpi.allVerifiedSatellite")
               : metrics.pendingIpFallbackCount === 0
-                ? "✓ All IP fallback records verified & approved"
-                : "IP fallback active: pending Incharge / DGM audit"}
+                ? t("attendance.kpi.allIpVerified")
+                : t("attendance.kpi.ipFallbackActive")}
           </div>
         </div>
       </div>

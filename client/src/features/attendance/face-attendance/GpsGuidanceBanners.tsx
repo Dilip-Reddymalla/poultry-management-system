@@ -1,4 +1,5 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { styles } from "./face-attendance.styles.js";
 
 interface GpsGuidanceBannersProps {
@@ -28,6 +29,8 @@ export function GpsGuidanceBanners({
   onRequestGpsLocation,
   onUseFallback,
 }: GpsGuidanceBannersProps): React.ReactElement | null {
+  const { t } = useTranslation();
+
   if (ipFallbackActive) {
     return (
       <div
@@ -48,10 +51,11 @@ export function GpsGuidanceBanners({
           <span style={{ fontSize: 22, lineHeight: 1 }}>🌐</span>
           <div>
             <strong style={{ color: "#92400e", fontSize: 14, display: "block" }}>
-              Using IP Geolocation Fallback {ipAddress ? `(IP: ${ipAddress})` : ""}
+              {t("attendance.face.gps.ipFallbackTitle")}
+              {ipAddress ? t("attendance.face.gps.ipFallbackIpPart", { ip: ipAddress }) : ""}
             </strong>
             <p style={{ margin: "2px 0 0", fontSize: 12, color: "#78350f" }}>
-              Attendance is permitted and will be flagged for Incharge / Super Incharge approval. You can also tap Retry GPS.
+              {t("attendance.face.gps.ipFallbackDesc")}
             </p>
           </div>
         </div>
@@ -70,7 +74,7 @@ export function GpsGuidanceBanners({
           disabled={isGpsLoading}
           onClick={onRequestGpsLocation}
         >
-          {isGpsLoading ? "📡 Detecting…" : "🔄 Retry GPS"}
+          {isGpsLoading ? t("attendance.face.gps.detecting") : t("attendance.face.gps.retry")}
         </button>
       </div>
     );
@@ -95,7 +99,7 @@ export function GpsGuidanceBanners({
       disabled={isGpsLoading}
       onClick={onUseFallback}
     >
-      🌐 Use IP Fallback (Requires Approval)
+      {t("attendance.face.gps.useIpFallback")}
     </button>
   ) : null;
 
@@ -118,30 +122,30 @@ export function GpsGuidanceBanners({
           <span style={{ fontSize: 28, lineHeight: 1 }}>📱</span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#92400e", fontSize: 15, display: "block", marginBottom: 6 }}>
-              {isIOS ? "⛔ iPhone Location Services are Turned OFF" : "⛔ Phone Location (GPS) is Turned Off"}
+              {isIOS ? t("attendance.face.gps.iphoneLocationOff") : t("attendance.face.gps.phoneLocationOff")}
             </strong>
             {isIOS ? (
               <div style={{ fontSize: 13, color: "#78350f", lineHeight: 1.6 }}>
-                Location Services are disabled on this iPhone or for Safari. Attendance cannot be recorded without verified GPS coordinates.
+                {t("attendance.face.gps.iphoneOffIntro")}
                 <br />
-                <strong>How to turn ON on iPhone:</strong>
+                <strong>{t("attendance.face.gps.howToIphone")}</strong>
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>Open iPhone <strong>Settings</strong> &rarr; tap <strong>Privacy &amp; Security</strong> &rarr; <strong>Location Services</strong>.</li>
-                  <li>Toggle <strong>Location Services</strong> to <strong>ON</strong>.</li>
-                  <li>Scroll down to <strong>Safari Websites</strong> (or <strong>Poultry Manager</strong> if opened from Home Screen).</li>
-                  <li>Set to <strong>While Using the App</strong> and make sure <strong>Precise Location</strong> is turned <strong>ON</strong>.</li>
-                  <li>Return here and tap <strong>Retry GPS</strong> below.</li>
+                  <li>{t("attendance.face.gps.iphoneStep1")}</li>
+                  <li>{t("attendance.face.gps.iphoneStep2")}</li>
+                  <li>{t("attendance.face.gps.iphoneStep3")}</li>
+                  <li>{t("attendance.face.gps.iphoneStep4")}</li>
+                  <li>{t("attendance.face.gps.iphoneStep5")}</li>
                 </ol>
               </div>
             ) : (
               <div style={{ fontSize: 13, color: "#78350f", lineHeight: 1.6 }}>
-                Your device&apos;s master <strong>Location / GPS switch</strong> is turned OFF in phone settings. Attendance cannot be recorded without GPS.
+                {t("attendance.face.gps.androidLocationOffIntro")}
                 <br />
-                <strong>How to turn ON on Android:</strong>
+                <strong>{t("attendance.face.gps.howToAndroid")}</strong>
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>Swipe down from the top of your phone screen to open the Quick Settings panel.</li>
-                  <li>Tap the <strong>Location / GPS</strong> toggle to turn it <strong>ON</strong> (enable Google Location Accuracy if prompted).</li>
-                  <li>Tap <strong>Retry GPS</strong> below.</li>
+                  <li>{t("attendance.face.gps.androidStep1")}</li>
+                  <li>{t("attendance.face.gps.androidStep2")}</li>
+                  <li>{t("attendance.face.gps.androidStep3")}</li>
                 </ol>
               </div>
             )}
@@ -161,7 +165,7 @@ export function GpsGuidanceBanners({
                 disabled={isGpsLoading}
                 onClick={onRequestGpsLocation}
               >
-                {isGpsLoading ? "📡 Detecting…" : "🔄 Turn ON & Retry GPS"}
+                {isGpsLoading ? t("attendance.face.gps.detecting") : t("attendance.face.gps.turnOnRetry")}
               </button>
               {fallbackButton}
             </div>
@@ -186,29 +190,29 @@ export function GpsGuidanceBanners({
           <span style={{ fontSize: 28, lineHeight: 1 }}>🚫</span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#991b1b", fontSize: 15, display: "block", marginBottom: 6 }}>
-              ⛔ Location Permission Blocked
+              {t("attendance.face.gps.permissionBlockedTitle")}
             </strong>
             {isIOS ? (
               <div style={{ fontSize: 13, color: "#7f1d1d", lineHeight: 1.6 }}>
-                Safari or iOS blocked location access for this application.
+                {t("attendance.face.gps.permissionBlockedIosIntro")}
                 <br />
-                <strong>How to unblock on iPhone:</strong>
+                <strong>{t("attendance.face.gps.howToUnblockIphone")}</strong>
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>Tap the <strong>&quot;aA&quot;</strong> icon on the left side of the Safari search/address bar.</li>
-                  <li>Tap <strong>Website Settings</strong> &rarr; find <strong>Location</strong> and select <strong>Allow</strong>.</li>
-                  <li>If prompted, tap <strong>Allow While Using App</strong>.</li>
-                  <li>Tap <strong>Retry GPS</strong> below.</li>
+                  <li>{t("attendance.face.gps.unblockIosStep1")}</li>
+                  <li>{t("attendance.face.gps.unblockIosStep2")}</li>
+                  <li>{t("attendance.face.gps.unblockIosStep3")}</li>
+                  <li>{t("attendance.face.gps.unblockIosStep4")}</li>
                 </ol>
               </div>
             ) : (
               <div style={{ fontSize: 13, color: "#7f1d1d", lineHeight: 1.6 }}>
-                Location permission was denied in your browser settings.
+                {t("attendance.face.gps.permissionBlockedAndroidIntro")}
                 <br />
-                <strong>How to unblock on Android / Chrome:</strong>
+                <strong>{t("attendance.face.gps.howToUnblockAndroid")}</strong>
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>Tap the lock or page settings icon (🔒 or ⚙️) beside the website address in Chrome.</li>
-                  <li>Tap <strong>Permissions</strong> &rarr; toggle <strong>Location</strong> to <strong>Allow</strong>.</li>
-                  <li>Tap <strong>Retry GPS</strong> below.</li>
+                  <li>{t("attendance.face.gps.unblockAndroidStep1")}</li>
+                  <li>{t("attendance.face.gps.unblockAndroidStep2")}</li>
+                  <li>{t("attendance.face.gps.unblockAndroidStep3")}</li>
                 </ol>
               </div>
             )}
@@ -228,7 +232,7 @@ export function GpsGuidanceBanners({
                 disabled={isGpsLoading}
                 onClick={onRequestGpsLocation}
               >
-                {isGpsLoading ? "📡 Detecting…" : "🔄 Unblock & Retry GPS"}
+                {isGpsLoading ? t("attendance.face.gps.detecting") : t("attendance.face.gps.unblockRetry")}
               </button>
               {fallbackButton}
             </div>
@@ -253,16 +257,16 @@ export function GpsGuidanceBanners({
           <span style={{ fontSize: 28, lineHeight: 1 }}>📡</span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#1e40af", fontSize: 15, display: "block", marginBottom: 6 }}>
-              📡 GPS Signal Timeout (Weak Signal) — Location Not Acquired
+              {t("attendance.face.gps.timeoutTitle")}
             </strong>
             <div style={{ fontSize: 13, color: "#1e3a8a", lineHeight: 1.6 }}>
-              Your device location is turned ON and permissions are allowed, but your phone could not get a satellite or network fix in time. This commonly occurs indoors, under metal farm sheds, or in remote areas.
+              {t("attendance.face.gps.timeoutIntro")}
               <br />
-              <strong>Tips to acquire a quick fix:</strong>
+              <strong>{t("attendance.face.gps.timeoutTipsHeading")}</strong>
               <ul style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                <li>Step closer to an open doorway, window, or step outside for 5–10 seconds.</li>
-                <li>Connecting to farm Wi-Fi or turning Wi-Fi ON helps phones triangulate location instantly.</li>
-                <li>Tap <strong>Retry GPS</strong> below.</li>
+                <li>{t("attendance.face.gps.timeoutTip1")}</li>
+                <li>{t("attendance.face.gps.timeoutTip2")}</li>
+                <li>{t("attendance.face.gps.timeoutTip3")}</li>
               </ul>
             </div>
             <div style={{ marginTop: 10, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
@@ -281,11 +285,11 @@ export function GpsGuidanceBanners({
                 disabled={isGpsLoading}
                 onClick={onRequestGpsLocation}
               >
-                {isGpsLoading ? "📡 Detecting…" : "🔄 Retry GPS Acquisition"}
+                {isGpsLoading ? t("attendance.face.gps.detecting") : t("attendance.face.gps.retryAcquire")}
               </button>
               {fallbackButton}
               <span style={{ fontSize: 12, fontWeight: 700, color: "#1d4ed8" }}>
-                Keep screen open while acquiring satellite fix.
+                {t("attendance.face.gps.keepScreenOpen")}
               </span>
             </div>
           </div>

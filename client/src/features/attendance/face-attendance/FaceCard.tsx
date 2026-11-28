@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { ProcessedFace } from "../../../api/face-attendance.api.js";
 import type { FaceSelection } from "./face-attendance.types.js";
 import { styles, statusColor } from "./face-attendance.styles.js";
@@ -85,6 +86,7 @@ interface FaceCardProps {
 }
 
 export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.ReactElement {
+  const { t } = useTranslation();
   const isLive = face.status === "LIVE";
   const activeCandidate =
     face.candidates.find((c) => c.id === selection?.personId) ||
@@ -102,7 +104,7 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
         }}
       >
         <span style={{ fontWeight: 700, fontSize: 16 }}>
-          Face #{face.faceIndex}
+          {t("attendance.face.card.faceNumber", { number: face.faceIndex })}
         </span>
         <span style={styles.badge(statusColor(face.status))}>
           {face.status}
@@ -140,7 +142,7 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
                   color: "#fff",
                 }}
               >
-                {Math.round(activeCandidate.similarity * 100)}% Match
+                {t("attendance.face.card.matchPct", { count: Math.round(activeCandidate.similarity * 100) })}
               </span>
             </div>
             <div style={{ fontSize: 13, color: "#047857", marginTop: 2 }}>
@@ -183,10 +185,10 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
           </div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, color: "#92400e" }}>
-              Unrecognized Face
+              {t("attendance.face.card.unrecognizedTitle")}
             </div>
             <div style={{ fontSize: 12, color: "#b45309" }}>
-              No matching person found in enrolled facial database
+              {t("attendance.face.card.unrecognizedBody")}
             </div>
           </div>
         </div>
@@ -204,12 +206,12 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
       >
         {face.qualityScore != null && (
           <span>
-            Quality: <strong>{(face.qualityScore * 100).toFixed(0)}%</strong>
+            {t("attendance.face.card.quality", { value: (face.qualityScore * 100).toFixed(0) })}
           </span>
         )}
         {face.livenessScore != null && (
           <span>
-            Liveness: <strong>{(face.livenessScore * 100).toFixed(0)}%</strong>
+            {t("attendance.face.card.liveness", { value: (face.livenessScore * 100).toFixed(0) })}
           </span>
         )}
       </div>
@@ -225,7 +227,7 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
               marginBottom: 8,
             }}
           >
-            Candidate Matches
+            {t("attendance.face.card.candidateMatches")}
           </div>
           {face.candidates.map((c) => {
             const pct = Math.round(c.similarity * 100);
@@ -323,8 +325,8 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
           }}
         >
           {face.status === "SPOOF"
-            ? "🚫 Spoof detected — this face will not be matched"
-            : "⚠️ Low quality image — please try a clearer photo"}
+            ? t("attendance.face.card.spoof")
+            : t("attendance.face.card.lowQuality")}
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import {
@@ -30,6 +31,7 @@ export function FarmFormDialog({
   onClose,
   onSaved,
 }: FarmFormDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const editing = farm !== null;
 
   // The owning company is fixed at creation, so it is only asked for once.
@@ -64,7 +66,7 @@ export function FarmFormDialog({
 
   function handleDetectLocation(): void {
     if (!navigator.geolocation) {
-      setLocatingMsg("Geolocation is not supported by your browser");
+      setLocatingMsg(t("farms.form.geolocationUnsupported"));
       return;
     }
     setLocating(true);
@@ -74,11 +76,11 @@ export function FarmFormDialog({
         setLatitude(pos.coords.latitude.toFixed(6));
         setLongitude(pos.coords.longitude.toFixed(6));
         setLocating(false);
-        setLocatingMsg("GPS coordinates captured successfully");
+        setLocatingMsg(t("farms.form.gpsCaptured"));
       },
       (err) => {
         setLocating(false);
-        setLocatingMsg(`Could not fetch location: ${err.message}`);
+        setLocatingMsg(t("farms.form.fetchLocationError", { message: err.message }));
       },
       { enableHighAccuracy: true, timeout: 10000 },
     );
@@ -124,11 +126,11 @@ export function FarmFormDialog({
 
   return (
     <Dialog
-      title={editing ? "Edit farm" : "Add farm"}
+      title={editing ? t("farms.form.editTitle") : t("farms.form.addTitle")}
       description={
         editing
-          ? "The owning company and status are managed elsewhere."
-          : "A farm holds the sheds that birds are placed in."
+          ? t("farms.form.editDescription")
+          : t("farms.form.addDescription")
       }
       onClose={onClose}
     >
@@ -138,12 +140,12 @@ export function FarmFormDialog({
 
         {editing ? null : companies.loading ? (
           <p className="field__hint">
-            <Spinner label="Loading companies" /> Loading companies…
+            <Spinner label={t("farms.form.loadingCompanies")} /> {t("farms.form.loadingCompanies")}
           </p>
         ) : (
           <SelectField
             id="farm-company"
-            label="Company"
+            label={t("farms.form.company")}
             required
             value={companyId}
             errors={error?.fieldErrors.companyId}
@@ -151,7 +153,7 @@ export function FarmFormDialog({
               setCompanyId(event.target.value);
             }}
           >
-            <option value="">Select a company</option>
+            <option value="">{t("farms.form.selectCompany")}</option>
             {(companies.data ?? []).map((company) => (
               <option key={company.id} value={company.id}>
                 {company.code} — {company.name}
@@ -162,10 +164,10 @@ export function FarmFormDialog({
 
         <TextField
           id="farm-code"
-          label="Farm code"
+          label={t("farms.detail.farmCode")}
           required
           value={code}
-          hint="Short code used on paperwork, for example F-01."
+          hint={t("farms.form.codeHint")}
           errors={error?.fieldErrors.code}
           onChange={(event) => {
             setCode(event.target.value);
@@ -174,7 +176,7 @@ export function FarmFormDialog({
 
         <TextField
           id="farm-name"
-          label="Farm name"
+          label={t("farms.form.farmName")}
           required
           value={name}
           errors={error?.fieldErrors.name}
@@ -185,7 +187,7 @@ export function FarmFormDialog({
 
         <div style={{ marginTop: "1rem", padding: "0.75rem", border: "1px solid var(--border-color, #e2e8f0)", borderRadius: "8px", background: "var(--card-bg, #f8fafc)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-            <span style={{ fontWeight: 600, fontSize: "0.875rem" }}>Farm Geofencing & GPS Location</span>
+            <span style={{ fontWeight: 600, fontSize: "0.875rem" }}>{t("farms.form.geofencingTitle")}</span>
             <Button
               type="button"
               variant="secondary"
@@ -193,7 +195,7 @@ export function FarmFormDialog({
               style={{ fontSize: "0.78rem", padding: "0.25rem 0.6rem" }}
               onClick={handleDetectLocation}
             >
-              📍 Detect Current Location
+              📍 {t("farms.form.detectLocation")}
             </Button>
           </div>
           {locatingMsg ? (
@@ -205,21 +207,21 @@ export function FarmFormDialog({
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
             <TextField
               id="farm-latitude"
-              label="Latitude"
+              label={t("farms.form.latitude")}
               type="number"
               step="any"
               value={latitude}
-              placeholder="e.g. 17.385044"
+              placeholder={t("farms.form.latPlaceholder")}
               errors={error?.fieldErrors.latitude}
               onChange={(e) => setLatitude(e.target.value)}
             />
             <TextField
               id="farm-longitude"
-              label="Longitude"
+              label={t("farms.form.longitude")}
               type="number"
               step="any"
               value={longitude}
-              placeholder="e.g. 78.486671"
+              placeholder={t("farms.form.lonPlaceholder")}
               errors={error?.fieldErrors.longitude}
               onChange={(e) => setLongitude(e.target.value)}
             />
@@ -228,12 +230,12 @@ export function FarmFormDialog({
           <div style={{ marginTop: "0.5rem" }}>
             <TextField
               id="farm-geofence"
-              label="Geofence Radius (meters)"
+              label={t("farms.form.geofenceRadius")}
               type="number"
               min={50}
               max={50000}
               value={geofenceRadius}
-              hint="Default: 1000m (1 KM). Attendance marked beyond this radius flags for manager approval with location offset."
+              hint={t("farms.form.geofenceHint")}
               errors={error?.fieldErrors.geofenceRadius}
               onChange={(e) => setGeofenceRadius(e.target.value)}
             />
@@ -249,22 +251,22 @@ export function FarmFormDialog({
               onChange={(e) => setAutoAbsentEnabled(e.target.checked)}
               style={{ width: "16px", height: "16px", cursor: "pointer", accentColor: "var(--moss, #2e7d32)" }}
             />
-            <span>Enable Automatic Absent Marking</span>
+            <span>{t("farms.form.enableAutoAbsent")}</span>
           </label>
           <p className="muted" style={{ fontSize: "0.75rem", marginTop: "0.25rem", marginLeft: "1.6rem", marginBottom: autoAbsentEnabled ? "0.75rem" : 0 }}>
-            Automatically marks unrecorded personnel as ABSENT after shift end times. Uncheck to disable for this farm.
+            {t("farms.form.autoAbsentDescription")}
           </p>
 
           {autoAbsentEnabled && (
             <div style={{ marginLeft: "1.6rem", marginTop: "0.5rem" }}>
               <TextField
                 id="farm-auto-absent-grace"
-                label="Grace Buffer (Minutes after shift end)"
+                label={t("farms.form.graceBuffer")}
                 type="number"
                 min={0}
                 max={360}
                 value={autoAbsentGraceMinutes}
-                hint="Default: 5 minutes. Example: If morning shift ends at 13:00, auto-absent marks at 13:05 with a 5-minute buffer."
+                hint={t("farms.form.graceHint")}
                 onChange={(e) => setAutoAbsentGraceMinutes(e.target.value)}
               />
             </div>
@@ -273,10 +275,10 @@ export function FarmFormDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            {editing ? "Save changes" : "Add farm"}
+            {editing ? t("farms.form.saveChanges") : t("farms.form.addTitle")}
           </Button>
         </div>
       </form>

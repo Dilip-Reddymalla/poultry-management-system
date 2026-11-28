@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type { Attendance, Shed, Shift } from "../../api/types.js";
 import { statusLabel, formatDate } from "../../lib/display.js";
@@ -48,6 +49,7 @@ export function AttendanceRosterTable({
   onSnapshotPreview: (preview: SnapshotPreviewData) => void;
   isMobile?: boolean;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const resolvedIsMobile = useIsMobile();
   const isMobile = isMobileProp ?? resolvedIsMobile;
 
@@ -112,7 +114,7 @@ export function AttendanceRosterTable({
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               onClick={() => onTabChange("ALL")}
             >
-              All ({tabCounts.all})
+              {t("attendance.roster.tabAll", { count: tabCounts.all })}
             </button>
             <button
               type="button"
@@ -120,7 +122,7 @@ export function AttendanceRosterTable({
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               onClick={() => onTabChange("PRESENT")}
             >
-              🟢 Present ({tabCounts.present})
+              {t("attendance.roster.tabPresent", { count: tabCounts.present })}
             </button>
             <button
               type="button"
@@ -128,7 +130,7 @@ export function AttendanceRosterTable({
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               onClick={() => onTabChange("HALF_DAY")}
             >
-              🟠 Half-Day ({tabCounts.halfDay})
+              {t("attendance.roster.tabHalfDay", { count: tabCounts.halfDay })}
             </button>
             <button
               type="button"
@@ -136,7 +138,7 @@ export function AttendanceRosterTable({
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               onClick={() => onTabChange("ABSENT")}
             >
-              🔴 Absent ({tabCounts.absent})
+              {t("attendance.roster.tabAbsent", { count: tabCounts.absent })}
             </button>
             <button
               type="button"
@@ -144,7 +146,7 @@ export function AttendanceRosterTable({
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               onClick={() => onTabChange("LEAVE")}
             >
-              ⚪ Leave ({tabCounts.leave})
+              {t("attendance.roster.tabLeave", { count: tabCounts.leave })}
             </button>
             <button
               type="button"
@@ -152,7 +154,7 @@ export function AttendanceRosterTable({
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               onClick={() => onTabChange("FACE_AI")}
             >
-              🤖 Face AI ({tabCounts.faceAi})
+              {t("attendance.roster.tabFaceAi", { count: tabCounts.faceAi })}
             </button>
             <button
               type="button"
@@ -160,7 +162,7 @@ export function AttendanceRosterTable({
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               onClick={() => onTabChange("PENDING")}
             >
-              ✍️ Pending ({tabCounts.pending})
+              {t("attendance.roster.tabPending", { count: tabCounts.pending })}
             </button>
             <button
               type="button"
@@ -177,7 +179,7 @@ export function AttendanceRosterTable({
               }}
               onClick={() => onTabChange("IP_FALLBACK")}
             >
-              🌐 IP Fallback ({tabCounts.ipFallback})
+              {t("attendance.roster.tabIpFallback", { count: tabCounts.ipFallback })}
             </button>
             <button
               type="button"
@@ -194,7 +196,7 @@ export function AttendanceRosterTable({
               }}
               onClick={() => onTabChange("GEOFENCE_EXCEEDED")}
             >
-              ⚠️ Offset ({tabCounts.geofenceExceeded})
+              {t("attendance.roster.tabOffset", { count: tabCounts.geofenceExceeded })}
             </button>
           </div>
 
@@ -203,7 +205,7 @@ export function AttendanceRosterTable({
             <input
               type="text"
               className="input"
-              placeholder="Search by name, code, notes..."
+              placeholder={t("attendance.roster.searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               style={{ padding: "0.35rem 0.65rem", fontSize: "0.82rem", width: "100%" }}
@@ -214,16 +216,16 @@ export function AttendanceRosterTable({
         {/* Active Context Filter Indicators */}
         {(selectedShedId || dashboardShift) && (
           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginTop: "0.5rem", fontSize: "0.8rem", flexWrap: "wrap" }}>
-            <span className="muted">Filtered by:</span>
+            <span className="muted">{t("attendance.roster.filteredBy")}</span>
             {selectedShedId && (
               <span className="tag" style={{ background: "var(--paper)", fontSize: "0.75rem" }}>
-                Shed: {selectedShedId === "unassigned"
-                  ? "General / Staff"
+                {t("attendance.roster.shedFilter")} {selectedShedId === "unassigned"
+                  ? t("attendance.generalStaff")
                   : (() => {
                       const num = shedList.find((s) => s.id === selectedShedId)?.number;
                       if (!num) return selectedShedId;
-                      if (num.toLowerCase().includes("ac room")) return "❄️ AC Room";
-                      return num.toLowerCase().startsWith("shed") ? num.replace("-", " ") : `Shed ${num}`;
+                      if (num.toLowerCase().includes("ac room")) return t("attendance.acRoom");
+                      return num.toLowerCase().startsWith("shed") ? num.replace("-", " ") : t("attendance.shedNumber", { number: num });
                     })()}
                 <button
                   type="button"
@@ -236,7 +238,7 @@ export function AttendanceRosterTable({
             )}
             {dashboardShift && (
               <span className="tag" style={{ background: "var(--paper)", fontSize: "0.75rem", borderColor: SHIFT_CONFIG[dashboardShift].color }}>
-                Shift: {SHIFT_CONFIG[dashboardShift].icon} {statusLabel(dashboardShift)}
+                {t("attendance.roster.shiftFilter")} {SHIFT_CONFIG[dashboardShift].icon} {statusLabel(dashboardShift)}
                 <button
                   type="button"
                   onClick={() => onShiftChange("")}
@@ -252,7 +254,7 @@ export function AttendanceRosterTable({
               style={{ padding: "1px 6px", fontSize: "0.75rem", minHeight: "20px" }}
               onClick={onResetAllFilters}
             >
-              Reset All Filters
+              {t("attendance.roster.resetAllFilters")}
             </button>
           </div>
         )}
@@ -261,16 +263,16 @@ export function AttendanceRosterTable({
       {/* Table Content */}
       {loading ? (
         <div style={{ textAlign: "center", padding: "4rem", color: "var(--ink-soft)" }}>
-          Loading attendance records...
+          {t("attendance.roster.loadingRecords")}
         </div>
       ) : records.length === 0 ? (
         <div className="panel__pad">
           <EmptyState
-            title="No matching attendance records"
-            description={`No records found for ${formatDate(date)} with the selected filters.`}
+            title={t("attendance.roster.noMatchesTitle")}
+            description={t("attendance.roster.noMatchesDescription", { date: formatDate(date) })}
             action={
               <Button variant="secondary" onClick={onResetAllFilters}>
-                Clear Filters
+                {t("attendance.roster.clearFilters")}
               </Button>
             }
           />
@@ -318,7 +320,9 @@ export function AttendanceRosterTable({
                               onSnapshotPreview({
                                 url: record.person.photoUrl!,
                                 name: record.person.name,
-                                title: `${record.person.type === "EMPLOYEE" ? "Employee" : "Worker"} Profile Photo`,
+                                title: t("attendance.roster.profilePhotoTitle", {
+                                  personType: record.person.type === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker"),
+                                }),
                               })
                           : undefined
                       }
@@ -332,7 +336,7 @@ export function AttendanceRosterTable({
                         {record.person.name}
                       </Link>
                       <div className="table__sub numeric" style={{ fontSize: "0.7rem" }}>
-                        {record.person.type === "EMPLOYEE" ? "👔 Employee" : "🚜 Worker"} · {record.person.code}
+                        {record.person.type === "EMPLOYEE" ? t("attendance.roster.employeeIcon") : t("attendance.roster.workerIcon")} · {record.person.code}
                       </div>
                     </div>
                   </div>
@@ -361,14 +365,14 @@ export function AttendanceRosterTable({
                   {record.shed?.number ? (
                     <span className="tag" style={{ background: "var(--surface-sunk)", fontWeight: 500, fontSize: "0.7rem", padding: "1px 5px" }}>
                       {record.shed.number.toLowerCase().includes("ac room")
-                        ? "❄️ AC Room"
+                        ? t("attendance.acRoom")
                         : record.shed.number.toLowerCase().startsWith("shed")
                         ? record.shed.number.replace("-", " ")
-                        : `Shed ${record.shed.number}`}
+                        : t("attendance.shedNumber", { number: record.shed.number })}
                     </span>
                   ) : (
                     <span className="tag" style={{ background: "var(--surface-sunk)", fontSize: "0.7rem", padding: "1px 5px" }}>
-                      General / Staff
+                      {t("attendance.generalStaff")}
                     </span>
                   )}
 
@@ -395,7 +399,7 @@ export function AttendanceRosterTable({
                             padding: "1px 4px",
                           }}
                         >
-                          📸 {record.confidenceScore ? `${Math.round(record.confidenceScore)}%` : "Face AI"}
+                          📸 {record.confidenceScore ? `${Math.round(record.confidenceScore)}%` : t("attendance.roster.faceAi")}
                         </span>
                         {record.snapshotUrl && (
                           <button
@@ -410,7 +414,7 @@ export function AttendanceRosterTable({
                               })
                             }
                           >
-                            Photo
+                            {t("attendance.roster.photo")}
                           </button>
                         )}
                       </div>
@@ -429,9 +433,9 @@ export function AttendanceRosterTable({
                           borderRadius: 4,
                           border: "1px solid #fca5a5",
                         }}
-                        title={record.notes || "Recorded outside farm geofence radius"}
+                        title={record.notes || t("attendance.roster.outsideGeofence")}
                       >
-                        ⚠️ Offset ↗
+                        {t("attendance.roster.offsetLink")}
                       </a>
                     ) : record.locationSource === "IP_FALLBACK" && record.latitude != null && record.longitude != null ? (
                       <a
@@ -448,9 +452,9 @@ export function AttendanceRosterTable({
                           borderRadius: 4,
                           border: "1px solid #fde68a",
                         }}
-                        title={`IP: ${record.ipAddress || "Unknown"}, Accuracy: ±${record.accuracy ? Math.round(record.accuracy > 1000 ? record.accuracy / 1000 : record.accuracy) + (record.accuracy > 1000 ? "km" : "m") : "N/A"}`}
+                        title={`${t("attendance.roster.ipPrefix")} ${record.ipAddress || t("attendance.roster.unknown")}, ${t("attendance.roster.accuracyPrefix")} ±${record.accuracy ? Math.round(record.accuracy > 1000 ? record.accuracy / 1000 : record.accuracy) + (record.accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m")) : t("attendance.roster.na")}`}
                       >
-                        🌐 IP Fallback ↗
+                        {t("attendance.roster.ipFallbackLink")}
                       </a>
                     ) : record.latitude != null && record.longitude != null ? (
                       <a
@@ -459,10 +463,10 @@ export function AttendanceRosterTable({
                         rel="noopener noreferrer"
                         style={{ textDecoration: "none", color: "var(--ink-soft)" }}
                       >
-                        📍 GPS ↗
+                        {t("attendance.roster.gpsLink")}
                       </a>
                     ) : (
-                      <span className="muted" style={{ fontSize: "0.68rem" }}>✍️ Manual</span>
+                      <span className="muted" style={{ fontSize: "0.68rem" }}>{t("attendance.roster.manual")}</span>
                     )}
                   </div>
 
@@ -482,16 +486,16 @@ export function AttendanceRosterTable({
                           disabled={approvingId === record.id}
                           onClick={() => onApproveSingle(record.id)}
                         >
-                          {approvingId === record.id ? "..." : "✓ Approve"}
+                          {approvingId === record.id ? "..." : t("attendance.roster.approve")}
                         </button>
                       ) : (
                         <span className="tag" style={{ background: "var(--clay-soft)", color: "var(--clay)", fontSize: "0.68rem", padding: "1px 4px" }}>
-                          Pending
+                          {t("common.pending")}
                         </span>
                       )
                     ) : (
                       <span className="tag" style={{ background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.68rem", padding: "1px 4px" }}>
-                        ✓ Approved
+                        {t("attendance.roster.approved")}
                       </span>
                     )}
 
@@ -500,7 +504,7 @@ export function AttendanceRosterTable({
                       className="button button--ghost"
                       style={{ padding: "0.15rem 0.4rem", fontSize: "0.7rem", minHeight: "22px" }}
                     >
-                      Details ↗
+                      {t("attendance.roster.details")}
                     </Link>
                   </div>
                 </div>
@@ -513,14 +517,14 @@ export function AttendanceRosterTable({
           <table className="table">
             <thead>
               <tr>
-                <th scope="col">Person & Role</th>
-                <th scope="col">Station / Shed</th>
-                <th scope="col">Shift</th>
-                <th scope="col">Status</th>
-                <th scope="col">Verification Method</th>
-                <th scope="col">Recorded Time & By</th>
-                <th scope="col">Approval</th>
-                <th scope="col" style={{ textAlign: "right" }}>Actions</th>
+                <th scope="col">{t("attendance.roster.colPersonRole")}</th>
+                <th scope="col">{t("attendance.roster.colStationShed")}</th>
+                <th scope="col">{t("attendance.shift.label")}</th>
+                <th scope="col">{t("common.status")}</th>
+                <th scope="col">{t("attendance.roster.colVerificationMethod")}</th>
+                <th scope="col">{t("attendance.roster.colRecordedTimeBy")}</th>
+                <th scope="col">{t("attendance.approval")}</th>
+                <th scope="col" style={{ textAlign: "right" }}>{t("common.actions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -531,7 +535,7 @@ export function AttendanceRosterTable({
                 return (
                   <tr key={record.id}>
                     {/* Person */}
-                    <td data-label="Person">
+                    <td data-label={t("attendance.person")}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
                         <AttendanceAvatar
                           photoUrl={record.person.photoUrl}
@@ -544,7 +548,9 @@ export function AttendanceRosterTable({
                                   onSnapshotPreview({
                                     url: record.person.photoUrl!,
                                     name: record.person.name,
-                                    title: `${record.person.type === "EMPLOYEE" ? "Employee" : "Worker"} Profile Photo`,
+                                    title: t("attendance.roster.profilePhotoTitle", {
+                                  personType: record.person.type === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker"),
+                                }),
                                   })
                               : undefined
                           }
@@ -554,41 +560,41 @@ export function AttendanceRosterTable({
                             {record.person.name}
                           </Link>
                           <span className="table__sub numeric">
-                            {record.person.type === "EMPLOYEE" ? "👔 Employee" : "🚜 Worker"} · {record.person.code}
+                            {record.person.type === "EMPLOYEE" ? t("attendance.roster.employeeIcon") : t("attendance.roster.workerIcon")} · {record.person.code}
                           </span>
                         </div>
                       </div>
                     </td>
 
                     {/* Station / Shed */}
-                    <td data-label="Shed">
+                    <td data-label={t("attendance.shed")}>
                       {record.shed?.number ? (
                         <span className="tag" style={{ background: "var(--surface-sunk)", fontWeight: 600 }}>
                           {record.shed.number.toLowerCase().includes("ac room")
-                            ? "❄️ AC Room"
+                            ? t("attendance.acRoom")
                             : record.shed.number.toLowerCase().startsWith("shed")
                             ? record.shed.number.replace("-", " ")
-                            : `Shed ${record.shed.number}`}
+                            : t("attendance.shedNumber", { number: record.shed.number })}
                         </span>
                       ) : (
-                        <span className="muted">General / Staff</span>
+                        <span className="muted">{t("attendance.generalStaff")}</span>
                       )}
                     </td>
 
                     {/* Shift */}
-                    <td data-label="Shift">
+                    <td data-label={t("attendance.shift.label")}>
                       <span style={{ fontSize: "0.85rem", fontWeight: 500 }}>
                         {statusLabel(record.shift)}
                       </span>
                     </td>
 
                     {/* Status */}
-                    <td data-label="Status">
+                    <td data-label={t("common.status")}>
                       <StatusTag status={record.status} />
                     </td>
 
                     {/* Verification Method */}
-                    <td data-label="Verification">
+                    <td data-label={t("attendance.roster.dataVerification")}>
                       {isFaceAi ? (
                         <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", flexWrap: "wrap" }}>
                           <span
@@ -601,7 +607,7 @@ export function AttendanceRosterTable({
                               fontWeight: 600,
                             }}
                           >
-                            📸 Face AI {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
+                            📸 {t("attendance.roster.faceAi")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
                           </span>
                           {record.snapshotUrl && (
                             <button
@@ -615,9 +621,9 @@ export function AttendanceRosterTable({
                                   score: record.confidenceScore,
                                 })
                               }
-                              title="View Face Snapshot"
+                              title={t("attendance.roster.viewFaceSnapshot")}
                             >
-                              🔍 Photo
+                              {t("attendance.roster.photoZoom")}
                             </button>
                           )}
                         </div>
@@ -637,9 +643,9 @@ export function AttendanceRosterTable({
                             border: "1px solid #fca5a5",
                             display: "inline-block",
                           }}
-                          title={record.notes || "Recorded outside farm 1KM geofence radius"}
+                          title={record.notes || t("attendance.roster.outsideGeofenceKm")}
                         >
-                          ⚠️ Location Offset ↗
+                          {t("attendance.roster.locationOffsetLink")}
                         </a>
                       ) : record.locationSource === "IP_FALLBACK" && record.latitude != null && record.longitude != null ? (
                         <a
@@ -657,9 +663,9 @@ export function AttendanceRosterTable({
                             border: "1px solid #fde68a",
                             display: "inline-block",
                           }}
-                          title={`IP Address: ${record.ipAddress || "Unknown"}, Accuracy: ±${record.accuracy ? Math.round(record.accuracy > 1000 ? record.accuracy / 1000 : record.accuracy) + (record.accuracy > 1000 ? "km" : "m") : "N/A"}`}
+                          title={`${t("attendance.roster.ipAddressPrefix")} ${record.ipAddress || t("attendance.roster.unknown")}, ${t("attendance.roster.accuracyPrefix")} ±${record.accuracy ? Math.round(record.accuracy > 1000 ? record.accuracy / 1000 : record.accuracy) + (record.accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m")) : t("attendance.roster.na")}`}
                         >
-                          🌐 IP Fallback {record.ipAddress ? `(${record.ipAddress})` : ""} ↗
+                          🌐 {t("attendance.roster.ipFallback")} {record.ipAddress ? `(${record.ipAddress})` : ""} ↗
                         </a>
                       ) : record.latitude != null && record.longitude != null ? (
                         <a
@@ -667,29 +673,29 @@ export function AttendanceRosterTable({
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{ fontSize: "0.8rem", textDecoration: "none", color: "var(--ink-soft)" }}
-                          title={`GPS Coordinates: ${record.latitude}, ${record.longitude}`}
+                          title={t("attendance.roster.gpsCoordinates", { lat: record.latitude, lng: record.longitude })}
                         >
-                          📍 GPS Location ↗
+                          {t("attendance.roster.gpsLocationLink")}
                         </a>
                       ) : (
-                        <span className="muted" style={{ fontSize: "0.8rem" }}>✍️ Manual Entry</span>
+                        <span className="muted" style={{ fontSize: "0.8rem" }}>{t("attendance.roster.manualEntry")}</span>
                       )}
                     </td>
 
                     {/* Time & Recorded By */}
-                    <td data-label="Recorded By">
+                    <td data-label={t("attendance.roster.dataRecordedBy")}>
                       <div style={{ fontSize: "0.85rem" }}>
                         {record.createdAt
                           ? new Date(record.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
                           : "—"}
                       </div>
                       {record.recordedBy?.name && (
-                        <span className="table__sub">by {record.recordedBy.name}</span>
+                        <span className="table__sub">{t("attendance.roster.byPrefix")} {record.recordedBy.name}</span>
                       )}
                     </td>
 
                     {/* Approval Status */}
-                    <td data-label="Approval">
+                    <td data-label={t("attendance.approval")}>
                       {isPending ? (
                         canApprove ? (
                           <button
@@ -705,20 +711,20 @@ export function AttendanceRosterTable({
                             disabled={approvingId === record.id}
                             onClick={() => onApproveSingle(record.id)}
                           >
-                            {approvingId === record.id ? "Approving..." : "✓ Approve"}
+                            {approvingId === record.id ? t("attendance.roster.approving") : t("attendance.roster.approve")}
                           </button>
                         ) : (
                           <span className="tag" style={{ background: "var(--clay-soft)", color: "var(--clay)" }}>
-                            Pending
+                            {t("common.pending")}
                           </span>
                         )
                       ) : (
                         <span
                           className="tag"
                           style={{ background: "var(--moss-soft)", color: "var(--moss)" }}
-                          title={record.approvedBy?.name ? `Approved by ${record.approvedBy.name}` : undefined}
+                          title={record.approvedBy?.name ? t("attendance.roster.approvedBy", { name: record.approvedBy.name }) : undefined}
                         >
-                          ✓ Approved
+                          {t("attendance.roster.approved")}
                         </span>
                       )}
                     </td>
@@ -730,7 +736,7 @@ export function AttendanceRosterTable({
                         className="button button--ghost"
                         style={{ padding: "0.2rem 0.5rem", fontSize: "0.8rem", minHeight: "26px" }}
                       >
-                        Details ↗
+                        {t("attendance.roster.details")}
                       </Link>
                     </td>
                   </tr>

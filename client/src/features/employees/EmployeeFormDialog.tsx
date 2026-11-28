@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import {
@@ -67,6 +68,7 @@ export function EmployeeFormDialog({
   onClose,
   onSaved,
 }: EmployeeFormDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const editing = employee !== null;
 
   const [form, setForm] = useState<FormState>(() =>
@@ -163,11 +165,11 @@ export function EmployeeFormDialog({
 
   return (
     <Dialog
-      title={editing ? "Edit employee" : "Add employee"}
+      title={editing ? t("employees.form.editTitle") : t("employees.form.addTitle")}
       description={
         editing
-          ? "Employee ID, farm and user account are managed elsewhere."
-          : "An employee record must exist before a user account can be assigned."
+          ? t("employees.form.editDescription")
+          : t("employees.form.addDescription")
       }
       onClose={onClose}
     >
@@ -179,9 +181,9 @@ export function EmployeeFormDialog({
         {editing ? null : (
           <TextField
             id="employeeId"
-            label="Employee ID"
+            label={t("employees.employeeID")}
             value={form.employeeId}
-            hint="For example EMP-001."
+            hint={t("employees.form.employeeIdHint")}
             errors={error?.fieldErrors.employeeId}
             onChange={field("employeeId")}
           />
@@ -189,24 +191,24 @@ export function EmployeeFormDialog({
 
         {editing ? null : farms.loading ? (
           <p className="field__hint">
-            <Spinner label="Loading farms" /> Loading farms…
+            <Spinner label={t("employees.form.loadingFarms")} /> {t("employees.form.loadingFarms")}
           </p>
         ) : (
           <SelectField
             id="farmId"
-            label="Farm"
+            label={t("common.farm")}
             required
             disabled={soleFarmId !== ""}
             value={effectiveFarmId}
             hint={
               soleFarmId
-                ? "Employees are added to your farm."
-                : "The farm this employee belongs to. It cannot be changed later."
+                ? t("employees.form.soleFarmHint")
+                : t("employees.form.farmHint")
             }
             errors={error?.fieldErrors.farmId}
             onChange={handleFarmChange}
           >
-            <option value="">Select a farm</option>
+            <option value="">{t("employees.form.selectFarm")}</option>
             {farmOptions.map((farm) => (
               <option key={farm.id} value={farm.id}>
                 {farm.code} — {farm.name}
@@ -217,7 +219,7 @@ export function EmployeeFormDialog({
 
         <TextField
           id="name"
-          label="Full name"
+          label={t("employees.form.fullName")}
           required
           value={form.name}
           errors={error?.fieldErrors.name}
@@ -226,26 +228,26 @@ export function EmployeeFormDialog({
 
         <SelectField
           id="designationId"
-          label="Designation"
+          label={t("employees.designation")}
           required
           disabled={!effectiveFarmId || farmDesignations.loading}
           value={form.designationId}
           hint={
             !effectiveFarmId
-              ? "Select a farm first to view active roles."
+              ? t("employees.form.designationFarmFirst")
               : farmDesignations.loading
-                ? "Loading available designations for this farm…"
-                : "Only roles enabled for this company and farm can be assigned."
+                ? t("employees.form.designationLoading")
+                : t("employees.form.designationHint")
           }
           errors={error?.fieldErrors.designationId}
           onChange={field("designationId")}
         >
           <option value="">
             {!effectiveFarmId
-              ? "Select a farm first"
+              ? t("employees.form.selectFarmFirst")
               : farmDesignations.loading
-                ? "Loading designations…"
-                : "Select a designation"}
+                ? t("employees.form.loadingDesignations")
+                : t("employees.form.selectDesignation")}
           </option>
           {availableDesignations.map((designation) => (
             <option key={designation.id} value={designation.id}>
@@ -256,16 +258,16 @@ export function EmployeeFormDialog({
 
         <PhoneField
           id="phone"
-          label="Phone number"
+          label={t("common.phone")}
           value={form.phone}
-          hint="Used for OTP or password sign-in. Select country code."
+          hint={t("employees.form.phoneHint")}
           errors={error?.fieldErrors.phone}
           onChange={(val) => setForm((curr) => ({ ...curr, phone: val }))}
         />
 
         <TextField
           id="joiningDate"
-          label="Joining date"
+          label={t("employees.joiningDate")}
           type="date"
           value={form.joiningDate}
           errors={error?.fieldErrors.joiningDate}
@@ -273,17 +275,17 @@ export function EmployeeFormDialog({
         />
 
         <CameraPhotoInput
-          label="Employee Face Photo (Live / Upload)"
+          label={t("employees.form.photoLabel")}
           currentPhotoUrl={form.photoUrl || null}
           onChange={(file) => setPhotoFile(file)}
         />
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            {editing ? "Save changes" : "Add employee"}
+            {editing ? t("employees.form.saveChanges") : t("employees.form.addTitle")}
           </Button>
         </div>
       </form>

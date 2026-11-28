@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 
 /* ─── Phase thresholds (ms) ─────────────────────────────────────────────── */
 const PHASE_EXTENDED  = 1500;   // show rotating messages + progress
@@ -8,9 +9,9 @@ const PHASE_VERY_SLOW = 10000;  // red warning + retry hint
 
 /* ─── Status messages for the extended phase ────────────────────────────── */
 const STEP_MESSAGES = [
-  { icon: "🔍", text: "Detecting faces…" },
-  { icon: "🧠", text: "Matching identities…" },
-  { icon: "📊", text: "Scoring confidence…" },
+  { icon: "🔍", textKey: "attendance.face.processing.detectingFaces" },
+  { icon: "🧠", textKey: "attendance.face.processing.matchingIdentities" },
+  { icon: "📊", textKey: "attendance.face.processing.scoringConfidence" },
 ];
 
 /* ─── Mobile detection helper ───────────────────────────────────────────── */
@@ -39,6 +40,7 @@ interface FaceProcessingOverlayProps {
 export function FaceProcessingOverlay({
   visible,
 }: FaceProcessingOverlayProps): React.ReactElement | null {
+  const { t } = useTranslation();
   const [elapsed, setElapsed] = useState(0);
   const [stepIdx, setStepIdx] = useState(0);
   const startRef = useRef<number>(0);
@@ -241,7 +243,7 @@ export function FaceProcessingOverlay({
                 }}
               />
               <span style={{ color: "#e0e7ff", fontSize: mobile ? 11 : 13, fontWeight: 600 }}>
-                Analyzing…
+                {t("attendance.face.processing.analyzing")}
               </span>
             </div>
           </>
@@ -292,7 +294,7 @@ export function FaceProcessingOverlay({
                   whiteSpace: "nowrap",
                 }}
               >
-                {step.text}
+                {t(step.textKey)}
               </span>
               <span style={{ display: "flex", gap: 3, marginLeft: 2 }}>
                 {[0, 1, 2].map((i) => (
@@ -359,8 +361,8 @@ export function FaceProcessingOverlay({
             <span style={{ fontSize: warnIcon, flexShrink: 0 }}>🐢</span>
             <span style={{ color: "#fef3c7", fontSize: warnText, fontWeight: 600, lineHeight: 1.3 }}>
               {mobile
-                ? "Slow connection. Still working…"
-                : "Taking longer than usual — possible slow connection. Still working…"}
+                ? t("attendance.face.processing.slowMobile")
+                : t("attendance.face.processing.slowDesktop")}
             </span>
           </div>
         )}
@@ -388,11 +390,11 @@ export function FaceProcessingOverlay({
             <div style={{ flex: 1, minWidth: 0 }}>
               <span style={{ color: "#fecaca", fontSize: warnText, fontWeight: 600, display: "block", lineHeight: 1.3 }}>
                 {mobile
-                  ? "Very slow — still trying…"
-                  : "Very slow connection — still trying…"}
+                  ? t("attendance.face.processing.verySlowMobile")
+                  : t("attendance.face.processing.verySlowDesktop")}
               </span>
               <span style={{ color: "#fca5a5", fontSize: warnSubText, fontWeight: 500, lineHeight: 1.3 }}>
-                Check your internet and retry.
+                {t("attendance.face.processing.checkInternet")}
               </span>
             </div>
           </div>

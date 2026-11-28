@@ -266,7 +266,7 @@ async function resolvePersonForWrite(
     });
 
     if (!employee) {
-      throw new AppError("Employee not found", 404);
+      throw new AppError("Employee not found", 404, undefined, "EMPLOYEE_NOT_FOUND");
     }
 
     assertFarmWritable(scope, {
@@ -278,6 +278,8 @@ async function resolvePersonForWrite(
       throw new AppError(
         "Cannot record attendance for an inactive employee",
         409,
+        undefined,
+        "RECORD_FOR_INACTIVE_PERSON",
       );
     }
 
@@ -288,10 +290,15 @@ async function resolvePersonForWrite(
         select: { farmId: true },
       });
       if (!shed) {
-        throw new AppError("Shed not found", 404);
+        throw new AppError("Shed not found", 404, undefined, "SHED_NOT_FOUND");
       }
       if (shed.farmId !== employee.farmId) {
-        throw new AppError("Shed does not belong to the person's farm", 400);
+        throw new AppError(
+          "Shed does not belong to the person's farm",
+          400,
+          undefined,
+          "SHED_MISMATCH",
+        );
       }
     }
 
@@ -323,7 +330,7 @@ async function resolvePersonForWrite(
   });
 
   if (!worker) {
-    throw new AppError("Worker not found", 404);
+    throw new AppError("Worker not found", 404, undefined, "WORKER_NOT_FOUND");
   }
 
   assertFarmWritable(scope, {
@@ -332,7 +339,12 @@ async function resolvePersonForWrite(
   });
 
   if (worker.status !== "ACTIVE") {
-    throw new AppError("Cannot record attendance for an inactive worker", 409);
+    throw new AppError(
+      "Cannot record attendance for an inactive worker",
+      409,
+      undefined,
+      "RECORD_FOR_INACTIVE_PERSON",
+    );
   }
 
   // Validate shed if provided
@@ -342,10 +354,15 @@ async function resolvePersonForWrite(
       select: { farmId: true },
     });
     if (!shed) {
-      throw new AppError("Shed not found", 404);
+      throw new AppError("Shed not found", 404, undefined, "SHED_NOT_FOUND");
     }
     if (shed.farmId !== worker.farmId) {
-      throw new AppError("Shed does not belong to the person's farm", 400);
+      throw new AppError(
+        "Shed does not belong to the person's farm",
+        400,
+        undefined,
+        "SHED_MISMATCH",
+      );
     }
   }
 
@@ -634,7 +651,12 @@ export async function approveAttendance(
   const existing = await loadWritableAttendance(scope, id);
 
   if (existing.approvedAt !== null) {
-    throw new AppError("Attendance is already approved", 409);
+    throw new AppError(
+      "Attendance is already approved",
+      409,
+      undefined,
+      "ALREADY_APPROVED",
+    );
   }
 
   const record = await prisma.attendance.update({

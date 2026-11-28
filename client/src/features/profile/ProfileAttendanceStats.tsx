@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   BarChart,
   Bar,
@@ -46,10 +47,10 @@ const SHIFT_COLOR: Record<string, string> = {
 };
 
 const SHIFT_LABEL: Record<string, string> = {
-  MORNING_SHIFT: "Morning",
-  AFTERNOON_SHIFT: "Afternoon",
-  NIGHT_SHIFT: "Night",
-  OVERTIME: "Overtime",
+  MORNING_SHIFT: "profile.attendanceStats.shift.morning",
+  AFTERNOON_SHIFT: "profile.attendanceStats.shift.afternoon",
+  NIGHT_SHIFT: "profile.attendanceStats.shift.night",
+  OVERTIME: "profile.attendanceStats.shift.overtime",
 };
 
 interface Props {
@@ -57,6 +58,7 @@ interface Props {
 }
 
 export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElement {
+  const { t } = useTranslation();
   const to = todayInputValue();
   const from = daysAgo(29);
 
@@ -90,11 +92,11 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
       s[r.shift] = (s[r.shift] ?? 0) + 1;
     }
     return Object.entries(s).map(([shift, count]) => ({
-      name: SHIFT_LABEL[shift] ?? shift,
+      name: t(SHIFT_LABEL[shift] ?? shift),
       count,
       fill: SHIFT_COLOR[shift] ?? "#7b8a82",
     }));
-  }, [records]);
+  }, [records, t]);
 
   // Heatmap: one entry per day
   const days = last30Days();
@@ -113,16 +115,16 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
 
   // Pie data for the attendance rate donut
   const pieData = [
-    { name: "Present", value: stats.PRESENT, fill: STATUS_COLOR.PRESENT },
-    { name: "Half Day", value: stats.HALF_DAY, fill: STATUS_COLOR.HALF_DAY },
-    { name: "Absent", value: stats.ABSENT, fill: STATUS_COLOR.ABSENT },
-    { name: "Leave", value: stats.LEAVE, fill: STATUS_COLOR.LEAVE },
+    { name: t("profile.attendanceStats.present"), value: stats.PRESENT, fill: STATUS_COLOR.PRESENT },
+    { name: t("profile.attendanceStats.halfDay"), value: stats.HALF_DAY, fill: STATUS_COLOR.HALF_DAY },
+    { name: t("profile.attendanceStats.absent"), value: stats.ABSENT, fill: STATUS_COLOR.ABSENT },
+    { name: t("profile.attendanceStats.leave"), value: stats.LEAVE, fill: STATUS_COLOR.LEAVE },
   ].filter((d) => d.value > 0);
 
   if (resource.loading) {
     return (
       <div className="ph-loading">
-        <Spinner label="Loading attendance data" />
+        <Spinner label={t("profile.attendanceStats.loadingData")} />
       </div>
     );
   }
@@ -133,17 +135,17 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
       <div className="ph-stat-grid">
         {(
           [
-            { key: "PRESENT", label: "Present", icon: "✓" },
-            { key: "ABSENT", label: "Absent", icon: "✗" },
-            { key: "HALF_DAY", label: "Half Day", icon: "◑" },
-            { key: "LEAVE", label: "Leave", icon: "◌" },
+            { key: "PRESENT", label: t("profile.attendanceStats.present"), icon: "✓" },
+            { key: "ABSENT", label: t("profile.attendanceStats.absent"), icon: "✗" },
+            { key: "HALF_DAY", label: t("profile.attendanceStats.halfDay"), icon: "◑" },
+            { key: "LEAVE", label: t("profile.attendanceStats.leave"), icon: "◌" },
           ] as { key: keyof typeof stats; label: string; icon: string }[]
         ).map(({ key, label, icon }) => (
           <div key={key} className={`ph-stat ph-stat--${key.toLowerCase().replace("_", "-")}`}>
             <span className="ph-stat__icon" aria-hidden="true">{icon}</span>
             <span className="ph-stat__count">{stats[key]}</span>
             <span className="ph-stat__label">{label}</span>
-            <span className="ph-stat__period">last 30 days</span>
+            <span className="ph-stat__period">{t("profile.attendanceStats.last30Days")}</span>
           </div>
         ))}
       </div>
@@ -152,7 +154,7 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
       <div className="ph-charts-row">
         {/* Attendance rate donut */}
         <div className="ph-chart-panel">
-          <p className="ph-chart-panel__title">Attendance Rate</p>
+          <p className="ph-chart-panel__title">{t("profile.attendanceStats.attendanceRate")}</p>
           <div className="ph-ring-wrap">
             <svg viewBox="0 0 128 128" className="ph-ring" aria-hidden="true">
               <circle cx="64" cy="64" r={R} fill="none" stroke="var(--line)" strokeWidth="12" />
@@ -184,9 +186,9 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
 
         {/* Shift breakdown bar chart */}
         <div className="ph-chart-panel">
-          <p className="ph-chart-panel__title">Shift Breakdown</p>
+          <p className="ph-chart-panel__title">{t("profile.attendanceStats.shiftBreakdown")}</p>
           {shiftCounts.length === 0 ? (
-            <p className="ph-chart-panel__empty">No data yet</p>
+            <p className="ph-chart-panel__empty">{t("profile.attendanceStats.noData")}</p>
           ) : (
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={shiftCounts} layout="vertical" margin={{ left: 8, right: 16, top: 4, bottom: 4 }}>
@@ -196,7 +198,7 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
                   cursor={{ fill: "var(--surface-sunk)" }}
                   contentStyle={{ border: "1px solid var(--line)", borderRadius: 3, fontSize: 12 }}
                 />
-                <Bar dataKey="count" name="Sessions" radius={[0, 3, 3, 0]}>
+                <Bar dataKey="count" name={t("profile.attendanceStats.sessions")} radius={[0, 3, 3, 0]}>
                   {shiftCounts.map((entry, i) => (
                     <Cell key={i} fill={entry.fill} />
                   ))}
@@ -209,7 +211,7 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
 
       {/* 30-day heatmap */}
       <div className="ph-heatmap-panel">
-        <p className="ph-chart-panel__title">30-Day Attendance Calendar</p>
+        <p className="ph-chart-panel__title">{t("profile.attendanceStats.calendarTitle")}</p>
         <div className="ph-heatmap">
           {days.map((day) => {
             const status = byDay.get(day);
@@ -226,18 +228,18 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
               <div
                 key={day}
                 className={`ph-heatmap__cell ph-heatmap__cell--${tone}`}
-                title={`${day} · ${status ?? "No record"}`}
+                title={`${day} · ${status ?? t("profile.attendanceStats.noRecord")}`}
               />
             );
           })}
         </div>
         <div className="ph-heatmap-legend">
           {[
-            { tone: "present", label: "Present" },
-            { tone: "halfday", label: "Half Day" },
-            { tone: "absent", label: "Absent" },
-            { tone: "leave", label: "Leave" },
-            { tone: "none", label: "No record" },
+            { tone: "present", label: t("profile.attendanceStats.present") },
+            { tone: "halfday", label: t("profile.attendanceStats.halfDay") },
+            { tone: "absent", label: t("profile.attendanceStats.absent") },
+            { tone: "leave", label: t("profile.attendanceStats.leave") },
+            { tone: "none", label: t("profile.attendanceStats.noRecord") },
           ].map(({ tone, label }) => (
             <span key={tone} className="ph-heatmap-legend__item">
               <span className={`ph-heatmap__cell ph-heatmap__cell--${tone} ph-heatmap__cell--sm`} />

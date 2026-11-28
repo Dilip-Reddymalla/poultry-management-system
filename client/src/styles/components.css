@@ -194,7 +194,7 @@
 
 .segmented__item {
   flex: 1 1 0;
-  min-height: 34px;
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   border: 0;
   border-radius: calc(var(--radius) - 2px);
@@ -471,7 +471,7 @@
   white-space: nowrap;
   flex-shrink: 0;
   font-size: var(--step--1);
-  min-height: 38px;
+  min-height: 40px;
 }
 
 @media (max-width: 640px) {
@@ -489,9 +489,9 @@
     white-space: normal;
     word-break: break-word;
     padding: var(--space-2) var(--space-2);
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     line-height: 1.25;
-    min-height: 40px;
+    min-height: 44px;
   }
 
   .page-tab-nav__btn:last-child:nth-child(odd) {
@@ -500,7 +500,7 @@
 }
 
 .button--sm {
-  min-height: 34px;
+  min-height: 40px;
   padding: var(--space-1) var(--space-3);
   font-size: var(--step--1);
 }
@@ -1177,7 +1177,7 @@
   }
 
   .button {
-    min-height: 40px;
+    min-height: 44px;
     white-space: normal;
     text-align: center;
     line-height: 1.25;
@@ -1285,7 +1285,7 @@
 }
 
 .date-strip__weekday {
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-transform: uppercase;
   opacity: 0.75;
@@ -1304,5 +1304,56 @@
   .date-strip__day {
     min-width: 34px;
     height: 46px;
+  }
+}
+
+/* Save-state chip (always visible) --------------------------------------- */
+
+.savestate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  background: var(--surface-sunk);
+  color: var(--ink-soft);
+}
+
+.savestate__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--moss);
+}
+
+.savestate--sending .savestate__dot {
+  background: var(--clay);
+  animation: savestate-pulse 1s ease-in-out infinite;
+}
+
+.savestate--offline .savestate__dot {
+  background: var(--rust);
+}
+
+@keyframes savestate-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 640px) {
+  .savestate {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    min-height: 28px;
   }
 }

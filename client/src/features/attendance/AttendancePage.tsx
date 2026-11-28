@@ -434,7 +434,7 @@ export function AttendancePage({
               </label>
             ) : null}
 
-            <div className="segmented" role="group" aria-label={t("attendance.shift")}>
+            <div className="segmented" role="group" aria-label={t("attendance.shift.label")}>
               <button
                 type="button"
                 className={shift === "" ? "segmented__item segmented__item--active" : "segmented__item"}
@@ -597,7 +597,7 @@ export function AttendancePage({
                     <th scope="col">{t("attendance.person")}</th>
                     {showFarm ? <th scope="col">{t("common.farm")}</th> : null}
                     <th scope="col">{t("attendance.shed")}</th>
-                    <th scope="col">{t("attendance.shift")}</th>
+                    <th scope="col">{t("attendance.shift.label")}</th>
                     <th scope="col">{t("common.status")}</th>
                     <th scope="col">{t("attendance.approval")}</th>
                   </tr>
@@ -642,7 +642,7 @@ export function AttendancePage({
                       <td data-label={t("attendance.shed")}>
                         {record.shed?.number ? t("attendance.shedNumber", { number: record.shed.number }) : <span className="muted">—</span>}
                       </td>
-                      <td data-label={t("attendance.shift")}>
+                      <td data-label={t("attendance.shift.label")}>
                         {statusLabel(record.shift)}
                       </td>
                       <td data-label={t("common.status")}>

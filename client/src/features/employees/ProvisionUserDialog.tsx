@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import { fetchRoles, provisionEmployeeUser } from "../../api/resources.js";
@@ -25,6 +26,7 @@ export function ProvisionUserDialog({
   onClose,
   onProvisioned,
 }: ProvisionUserDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const roles = useResource<Role[]>(`roles:${employee.farm?.id ?? "all"}`, () => fetchRoles(employee.farm?.id));
 
   const [email, setEmail] = useState("");
@@ -59,8 +61,8 @@ export function ProvisionUserDialog({
 
   return (
     <Dialog
-      title="Create a login"
-      description={`${employee.name} can sign in with this email or phone number. You can optionally set a password now so they won't need to configure one, or leave it blank to require first-login phone OTP verification.`}
+      title={t("employees.provision.title")}
+      description={t("employees.provision.description", { name: employee.name })}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -69,12 +71,12 @@ export function ProvisionUserDialog({
 
         <TextField
           id="user-email"
-          label="Work email"
+          label={t("employees.provision.workEmail")}
           type="email"
           autoComplete="off"
           required
           value={email}
-          hint="They can sign in with this email or the phone on their record."
+          hint={t("employees.provision.emailHint")}
           errors={error?.fieldErrors.email}
           onChange={(event) => {
             setEmail(event.target.value);
@@ -83,21 +85,21 @@ export function ProvisionUserDialog({
 
         {roles.loading ? (
           <p className="field__hint">
-            <Spinner label="Loading roles" /> Loading roles…
+            <Spinner label={t("employees.provision.loadingRoles")} /> {t("employees.provision.loadingRoles")}
           </p>
         ) : (
           <SelectField
             id="user-role"
-            label="Role"
+            label={t("employees.provision.role")}
             required
             value={roleId}
-            hint="The role decides what they can do in the app."
+            hint={t("employees.provision.roleHint")}
             errors={error?.fieldErrors.roleId}
             onChange={(event) => {
               setRoleId(event.target.value);
             }}
           >
-            <option value="">Select a role</option>
+            <option value="">{t("employees.provision.selectRole")}</option>
             {(roles.data ?? []).map((role) => (
               <option key={role.id} value={role.id}>
                 {role.name}
@@ -110,11 +112,11 @@ export function ProvisionUserDialog({
         <div style={{ position: "relative" }}>
           <TextField
             id="user-password"
-            label="Password (optional)"
+            label={t("employees.provision.passwordOptional")}
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             value={password}
-            hint="Set a password to skip setup on first login, or leave blank to require phone OTP setup."
+            hint={t("employees.provision.passwordHint")}
             errors={error?.fieldErrors.password}
             onChange={(event) => {
               setPassword(event.target.value);
@@ -135,17 +137,17 @@ export function ProvisionUserDialog({
               }}
               onClick={() => setShowPassword(!showPassword)}
             >
-              {showPassword ? "Hide" : "Show"}
+              {showPassword ? t("employees.provision.hide") : t("employees.provision.show")}
             </button>
           ) : null}
         </div>
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            Create login
+            {t("employees.provision.createLogin")}
           </Button>
         </div>
       </form>

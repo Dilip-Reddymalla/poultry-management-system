@@ -16,6 +16,7 @@ import {
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
 import { useResource } from "../../hooks/useResource.js";
+import { useTranslation } from "react-i18next";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { formatDate, statusLabel } from "../../lib/display.js";
 import { AttendanceCorrectionDialog } from "./AttendanceCorrectionDialog.js";
@@ -25,6 +26,7 @@ export function AttendanceDetailPage(): React.ReactElement {
   const { id = "" } = useParams();
   const { can } = useAuth();
   const { notify } = useToast();
+  const { t } = useTranslation();
 
   const attendance = useResource<Attendance>(`attendance:${id}`, () =>
     fetchAttendanceRecord(id),
@@ -47,12 +49,12 @@ export function AttendanceDetailPage(): React.ReactElement {
       const updated = await approveAttendance(record.id);
 
       attendance.replace(updated);
-      notify("success", "Attendance approved.");
+      notify("success", t("attendance.detail.approvedToast"));
       setConfirmingApprove(false);
     } catch (caught) {
       notify(
         "error",
-        caught instanceof ApiError ? caught.message : "Something went wrong.",
+        caught instanceof ApiError ? caught.message : t("attendance.detail.somethingWrong"),
       );
     } finally {
       setApproveBusy(false);
@@ -63,8 +65,8 @@ export function AttendanceDetailPage(): React.ReactElement {
     return (
       <div className="stack">
         <PageHeader
-          title="Attendance"
-          back={{ to: "/attendance", label: "All attendance" }}
+          title={t("attendance.pageTitle")}
+          back={{ to: "/attendance", label: t("attendance.detail.allAttendance") }}
         />
         <Panel>
           <CardSkeleton />
@@ -77,12 +79,12 @@ export function AttendanceDetailPage(): React.ReactElement {
     return (
       <div className="stack">
         <PageHeader
-          title="Attendance"
-          back={{ to: "/attendance", label: "All attendance" }}
+          title={t("attendance.pageTitle")}
+          back={{ to: "/attendance", label: t("attendance.detail.allAttendance") }}
         />
         <Panel>
           <ErrorState
-            error={attendance.error ?? new ApiError(404, "Record not found.")}
+            error={attendance.error ?? new ApiError(404, t("attendance.detail.recordNotFound"))}
             onRetry={attendance.reload}
           />
         </Panel>
@@ -98,10 +100,10 @@ export function AttendanceDetailPage(): React.ReactElement {
   return (
     <div className="stack">
       <PageHeader
-        eyebrow={record.person.type === "EMPLOYEE" ? "Employee" : "Worker"}
+        eyebrow={record.person.type === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker")}
         title={record.person.name}
         description={`${formatDate(record.date)} · ${record.farm.code} — ${record.farm.name}`}
-        back={{ to: "/attendance", label: "All attendance" }}
+        back={{ to: "/attendance", label: t("attendance.detail.allAttendance") }}
         actions={
           <>
             {can("attendance:update") ? (
@@ -111,7 +113,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                   setCorrecting(true);
                 }}
               >
-                Correct
+                {t("attendance.detail.correct")}
               </Button>
             ) : null}
             {canApprove ? (
@@ -121,7 +123,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                   setConfirmingApprove(true);
                 }}
               >
-                Approve
+                {t("attendance.detail.approve")}
               </Button>
             ) : null}
           </>
@@ -129,11 +131,11 @@ export function AttendanceDetailPage(): React.ReactElement {
       />
 
       <div className="split">
-        <Panel title="Record">
+        <Panel title={t("attendance.detail.panelRecord")}>
           <DetailList
             items={[
               {
-                label: "Person",
+                label: t("attendance.person"),
                 value: (
                   <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
                     <AttendanceAvatar
@@ -150,40 +152,40 @@ export function AttendanceDetailPage(): React.ReactElement {
                 ),
               },
               {
-                label: "Type",
-                value: record.person.type === "EMPLOYEE" ? "Employee" : "Worker",
+                label: t("attendance.detail.type"),
+                value: record.person.type === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker"),
               },
               {
-                label: "Farm",
+                label: t("common.farm"),
                 value: `${record.farm.code} — ${record.farm.name}`,
               },
               {
-                label: "Shed / Location",
+                label: t("attendance.detail.shedLocation"),
                 value: record.shed?.number ? (
                   <span className="numeric">
                     {record.shed.number.toLowerCase().includes("ac room")
-                      ? "❄️ AC Room"
+                      ? t("attendance.acRoom")
                       : record.shed.number.toLowerCase().startsWith("shed")
                       ? record.shed.number.replace("-", " ")
-                      : `Shed ${record.shed.number}`}
+                      : t("attendance.shedNumber", { number: record.shed.number })}
                   </span>
                 ) : (
-                  <span className="muted">General / Staff</span>
+                  <span className="muted">{t("attendance.generalStaff")}</span>
                 ),
               },
               {
-                label: "Date",
+                label: t("attendance.date"),
                 value: <span className="numeric">{formatDate(record.date)}</span>,
               },
-              { label: "Status", value: <StatusTag status={record.status} /> },
+              { label: t("common.status"), value: <StatusTag status={record.status} /> },
               {
-                label: "Shift",
+                label: t("attendance.shift.label"),
                 value: (
                   <span className="numeric">{statusLabel(record.shift)}</span>
                 ),
               },
               {
-                label: "Location",
+                label: t("attendance.detail.location"),
                 value:
                   record.latitude != null && record.longitude != null ? (
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
@@ -197,7 +199,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                           rel="noopener noreferrer"
                           style={{ fontSize: "0.8rem", color: "var(--ink-soft)" }}
                         >
-                          View Map ↗
+                          {t("attendance.detail.viewMap")}
                         </a>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", flexWrap: "wrap" }}>
@@ -212,25 +214,27 @@ export function AttendanceDetailPage(): React.ReactElement {
                           }}
                         >
                           {record.locationSource === "IP_FALLBACK"
-                            ? `🌐 IP Fallback ${record.ipAddress ? `(${record.ipAddress})` : ""}`
-                            : "📍 GPS Verified"}
+                            ? `🌐 ${t("attendance.detail.ipFallback")} ${record.ipAddress ? `(${record.ipAddress})` : ""}`
+                            : t("attendance.detail.gpsVerified")}
                         </span>
                         {record.accuracy && (
                           <span className="table__sub" style={{ fontSize: "0.75rem" }}>
-                            ±{Math.round(record.accuracy > 1000 ? record.accuracy / 1000 : record.accuracy)}
-                            {record.accuracy > 1000 ? "km" : "m"} accuracy
+                            {t("attendance.detail.accuracy", {
+                              value: Math.round(record.accuracy > 1000 ? record.accuracy / 1000 : record.accuracy),
+                              unit: record.accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m"),
+                            })}
                           </span>
                         )}
                       </div>
                     </div>
                   ) : (
-                    <span className="muted">Not recorded</span>
+                    <span className="muted">{t("common.notRecorded")}</span>
                   ),
               },
               ...(record.verificationMode
                 ? [
                     {
-                      label: "Verification",
+                      label: t("attendance.detail.verification"),
                       value: (
                         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" as const }}>
                           <span
@@ -242,7 +246,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                             }}
                           >
                             {record.verificationMode === "FACE_AI"
-                              ? `📸 Face AI ${record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}`
+                              ? `📸 ${t("attendance.detail.faceAi")} ${record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}`
                               : record.verificationMode}
                           </span>
                           {record.snapshotUrl && (
@@ -253,7 +257,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                               className="button button--ghost"
                               style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "22px" }}
                             >
-                              🔍 View Verification Snapshot ↗
+                              {t("attendance.detail.viewSnapshot")}
                             </a>
                           )}
                         </div>
@@ -262,38 +266,38 @@ export function AttendanceDetailPage(): React.ReactElement {
                   ]
                 : []),
               {
-                label: "Notes",
+                label: t("attendance.detail.notes"),
                 value: record.notes ? (
                   record.notes
                 ) : (
-                  <span className="muted">None</span>
+                  <span className="muted">{t("attendance.detail.none")}</span>
                 ),
               },
             ]}
           />
         </Panel>
 
-        <Panel title="Review">
+        <Panel title={t("attendance.detail.panelReview")}>
           <DetailList
             items={[
               {
-                label: "Recorded by",
+                label: t("attendance.detail.recordedBy"),
                 value: record.recordedBy ? (
                   record.recordedBy.name
                 ) : (
-                  <span className="muted">System Admin</span>
+                  <span className="muted">{t("attendance.detail.systemAdmin")}</span>
                 ),
               },
               {
-                label: "Approval",
+                label: t("attendance.approval"),
                 value: approved ? (
-                  "Approved"
+                  t("attendance.detail.approved")
                 ) : (
-                  <span className="muted">Pending</span>
+                  <span className="muted">{t("common.pending")}</span>
                 ),
               },
               {
-                label: "Approved by",
+                label: t("attendance.detail.approvedBy"),
                 value: record.approvedBy ? (
                   record.approvedBy.name
                 ) : (
@@ -301,7 +305,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                 ),
               },
               {
-                label: "Approved at",
+                label: t("attendance.detail.approvedAt"),
                 value: record.approvedAt ? (
                   <span className="numeric">{formatDate(record.approvedAt)}</span>
                 ) : (
@@ -312,8 +316,8 @@ export function AttendanceDetailPage(): React.ReactElement {
           />
           <p className="panel__text" style={{ marginTop: "var(--space-4)" }}>
             {approved
-              ? "This record is approved. A correction reopens it for review."
-              : "Correcting the times or status keeps this pending until a manager approves it."}
+              ? t("attendance.detail.approvedInfo")
+              : t("attendance.detail.pendingInfo")}
           </p>
         </Panel>
       </div>
@@ -327,16 +331,16 @@ export function AttendanceDetailPage(): React.ReactElement {
           onSaved={(updated) => {
             attendance.replace(updated);
             setCorrecting(false);
-            notify("success", "Attendance corrected.");
+            notify("success", t("attendance.detail.correctedToast"));
           }}
         />
       ) : null}
 
       {confirmingApprove ? (
         <ConfirmDialog
-          title="Approve attendance?"
-          description={`Approve ${record.person.name} · ${formatDate(record.date)}?`}
-          confirmLabel="Approve"
+          title={t("attendance.detail.confirmApproveTitle")}
+          description={t("attendance.detail.confirmApproveDesc", { name: record.person.name, date: formatDate(record.date) })}
+          confirmLabel={t("attendance.detail.approve")}
           confirmVariant="primary"
           busy={approveBusy}
           onConfirm={() => {

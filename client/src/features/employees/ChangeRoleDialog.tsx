@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import { fetchRoles, updateEmployeeUserRole } from "../../api/resources.js";
@@ -24,6 +25,7 @@ export function ChangeRoleDialog({
   onClose,
   onSaved,
 }: ChangeRoleDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const roles = useResource<Role[]>(`roles:${employee.farm?.id ?? "all"}`, () => fetchRoles(employee.farm?.id));
 
@@ -68,8 +70,11 @@ export function ChangeRoleDialog({
 
   return (
     <Dialog
-      title="Change login role"
-      description={`Update the assigned role and access level for ${employee.name} (${employee.user?.email ?? "User"}).`}
+      title={t("employees.changeRole.title")}
+      description={t("employees.changeRole.description", {
+        name: employee.name,
+        email: employee.user?.email ?? t("employees.changeRole.user"),
+      })}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -78,21 +83,21 @@ export function ChangeRoleDialog({
 
         {roles.loading ? (
           <p className="field__hint">
-            <Spinner label="Loading roles" /> Loading roles…
+            <Spinner label={t("employees.changeRole.loadingRoles")} /> {t("employees.changeRole.loadingRoles")}
           </p>
         ) : (
           <SelectField
             id="update-user-role"
-            label="Select new role"
+            label={t("employees.changeRole.selectRole")}
             required
             value={roleId}
-            hint="The role determines the permissions and functions accessible by this employee."
+            hint={t("employees.changeRole.hint")}
             errors={error?.fieldErrors.roleId}
             onChange={(event) => {
               setRoleId(event.target.value);
             }}
           >
-            <option value="">Select a role</option>
+            <option value="">{t("employees.changeRole.selectARole")}</option>
             {availableRoles.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.name}
@@ -104,7 +109,7 @@ export function ChangeRoleDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button
             type="submit"
@@ -112,7 +117,7 @@ export function ChangeRoleDialog({
             busy={busy}
             disabled={!roleId || roleId === currentRoleId}
           >
-            Save role
+            {t("employees.changeRole.saveRole")}
           </Button>
         </div>
       </form>

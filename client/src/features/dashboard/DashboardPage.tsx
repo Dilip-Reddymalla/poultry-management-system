@@ -20,6 +20,7 @@ import { PageHeader } from "../../layout/PageHeader.js";
 import { formatNumber } from "../../lib/display.js";
 import { AttendanceAvatar } from "../attendance/AttendanceAvatar.js";
 import { FirstRunGuide } from "./FirstRunGuide.js";
+import { FieldHome } from "./FieldHome.js";
 import "./DashboardPage.css";
 
 function Kpi({
@@ -77,6 +78,20 @@ export function DashboardPage(): React.ReactElement {
   const canViewFarms = can("farm:view");
   const canViewSheds = can("shed:view");
   const canCreateAttendance = can("attendance:create");
+
+  // Field staff (non-executive, farm-scope) get the simple home instead of the
+  // full KPI/tour dashboard. Executives (company admins, system admin) keep the
+  // complete overview.
+  const isExecutive = Boolean(
+    user?.isSystemAdmin ||
+      user?.scope.level === "COMPANY" ||
+      user?.role === "Company Admin",
+  );
+  const isFieldRole = !isExecutive && user?.scope.level === "FARM";
+
+  if (isFieldRole) {
+    return <FieldHome />;
+  }
 
   // First-run interactive tour (teaches the Face-attendance flow). Seen once,
   // stays hidden.

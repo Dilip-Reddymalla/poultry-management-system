@@ -13,6 +13,7 @@ import {
   createTestWorker,
   loginSystemAdmin,
   prisma,
+  TEST_PREFIX,
   type TestActor,
 } from "./helpers.js";
 
@@ -43,6 +44,8 @@ describe("attendance module", () => {
   let workerA1Id: string;
   let employeeA2Id: string;
   let employeeBId: string;
+  let shedA1Id: string;
+  let shedA2Id: string;
 
   async function record(
     cookie: string,
@@ -71,6 +74,17 @@ describe("attendance module", () => {
     workerA1Id = (await createTestWorker(farmA1.id)).id;
     employeeA2Id = (await createTestEmployeeRecord(farmA2.id)).id;
     employeeBId = (await createTestEmployeeRecord(farmB1.id)).id;
+
+    // Sheds for the shed-mismatch code test: one on the same farm as the
+    // employee (valid) and one on a sibling farm (invalid for that employee).
+    const shedA1 = await prisma.shed.create({
+      data: { farmId: farmA1.id, number: `${TEST_PREFIX}shed-a1`, capacity: 1000 },
+    });
+    const shedA2 = await prisma.shed.create({
+      data: { farmId: farmA2.id, number: `${TEST_PREFIX}shed-a2`, capacity: 1000 },
+    });
+    shedA1Id = shedA1.id;
+    shedA2Id = shedA2.id;
 
     systemAdminCookie = await loginSystemAdmin();
     supervisor = await createActor("Supervisor", { farmId: farmA1.id });
@@ -120,6 +134,17 @@ describe("attendance module", () => {
     expect(response.body.attendance.person.type).toBe("WORKER");
     expect(response.body.attendance.person.id).toBe(workerA1Id);
     expect(response.body.attendance.status).toBe("ABSENT");
+  });
+
+  it("returns SHED_MISMATCH when the shed belongs to a different farm", async () => {
+    const response = await record(supervisor.cookie, {
+      employeeId: employeeA1Id,
+      date: testDate(),
+      shedId: shedA2Id, // farmA2's shed, but the employee is on farmA1
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body.code).toBe("SHED_MISMATCH");
   });
 
   it("prevents duplicate attendance for the same person and date", async () => {
@@ -277,6 +302,8 @@ describe("attendance module", () => {
       .set("Cookie", dgm.cookie);
 
     expect(repeated.status).toBe(409);
+    // S1: the client needs a stable code, not English text, to localize.
+    expect(repeated.body.code).toBe("ALREADY_APPROVED");
   });
 
   it("denies approval to the Supervisor role", async () => {

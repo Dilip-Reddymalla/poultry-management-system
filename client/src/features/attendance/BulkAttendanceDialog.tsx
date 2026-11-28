@@ -25,6 +25,7 @@ import { useGeolocation } from "../../hooks/useGeolocation.js";
 import { statusLabel } from "../../lib/display.js";
 import { getCurrentShift } from "../../lib/shift-timing.js";
 import { useAuth } from "../../auth/use-auth.js";
+import { useTranslation } from "react-i18next";
 import {
   getLastSelectedFarmId,
 } from "../../lib/farm-selection.js";
@@ -47,6 +48,7 @@ export function BulkAttendanceDialog({
 }: BulkAttendanceDialogProps): React.ReactElement {
   const { user } = useAuth();
   const { notify } = useToast();
+  const { t } = useTranslation();
   const showFarm = user?.scope.level === "COMPANY" || user?.scope.level === "GLOBAL";
 
   const [date, setDate] = useState(defaultDate);
@@ -183,7 +185,7 @@ export function BulkAttendanceDialog({
     if (latitude === null || longitude === null || (latitude === 0 && longitude === 0)) {
       notify(
         "error",
-        "⛔ Attendance Blocked: Location could not be acquired via GPS or IP Fallback. Please check connection and allow location access.",
+        t("attendance.bulk.locationBlocked"),
       );
       return;
     }
@@ -213,7 +215,7 @@ export function BulkAttendanceDialog({
       if (saved.queued) {
         notify(
           "success",
-          `Saved ${records.length} record(s) offline — will sync when back online.`,
+          t("attendance.bulk.savedOffline", { count: records.length }),
         );
         setSaving(false);
         onSaved();
@@ -229,17 +231,17 @@ export function BulkAttendanceDialog({
         if (fulfilled > 0) {
           notify(
             "error",
-            `Saved ${fulfilled} records. Failed to save ${rejected} records (likely already recorded).`
+            t("attendance.bulk.partialFailure", { fulfilled, rejected })
           );
         } else {
-          notify("error", "Failed to save records. They might already exist.");
+          notify("error", t("attendance.bulk.saveFailed"));
         }
       } else {
-        notify("success", `Successfully marked attendance for ${fulfilled} people.`);
+        notify("success", t("attendance.bulk.successMarked", { count: fulfilled }));
       }
       onSaved();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Failed to save bulk attendance.";
+      const message = err instanceof Error ? err.message : t("attendance.bulk.saveBulkFailed");
       notify("error", message);
       setSaving(false);
     }
@@ -249,7 +251,7 @@ export function BulkAttendanceDialog({
     (personType === "EMPLOYEE" ? employees.loading : workers.loading) || markedIds.loading;
 
   return (
-    <Dialog title="Bulk Attendance" onClose={onClose}>
+    <Dialog title={t("attendance.bulk.title")} onClose={onClose}>
       <form className="stack" onSubmit={handleSubmit}>
         <LocationStatusAlert
           latitude={latitude}
@@ -267,7 +269,7 @@ export function BulkAttendanceDialog({
 
         <div className="filters">
           <label className="filters__field">
-            Date
+            {t("attendance.bulk.date")}
             <input
               type="date"
               className="input"
@@ -281,7 +283,7 @@ export function BulkAttendanceDialog({
           </label>
           {showFarm && !soleFarmId && (
             <label className="filters__field">
-              Farm
+              {t("attendance.bulk.farm")}
               <select
                 className="input select"
                 value={farmId}
@@ -292,7 +294,7 @@ export function BulkAttendanceDialog({
                 }}
                 required
               >
-                <option value="">Select Farm</option>
+                <option value="">{t("attendance.bulk.selectFarm")}</option>
                 {farms.data?.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.name}
@@ -302,19 +304,19 @@ export function BulkAttendanceDialog({
             </label>
           )}
           <label className="filters__field">
-            Shed / Location
+            {t("attendance.bulk.shedLocation")}
             <select className="input select" value={shedId} onChange={(e) => setShedId(e.target.value)}>
-              <option value="">No specific shed / General</option>
+              <option value="">{t("attendance.bulk.noSpecificShed")}</option>
               {sheds.data
                 ?.filter((s) => s.status !== "INACTIVE")
                 .map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.number.toLowerCase().includes("ac room")
-                      ? "❄️ AC Room"
+                      ? t("attendance.acRoom")
                       : s.number.toLowerCase().startsWith("shed")
                       ? s.number.replace("-", " ")
-                      : `Shed ${s.number}`}
-                    {s.status === "OCCUPIED" ? " (Occupied)" : ""}
+                      : t("attendance.shedNumber", { number: s.number })}
+                    {s.status === "OCCUPIED" ? t("attendance.bulk.occupied") : ""}
                   </option>
                 ))}
             </select>
@@ -331,7 +333,7 @@ export function BulkAttendanceDialog({
 
         <div className="filters">
           <label className="filters__field">
-            Person Type
+            {t("attendance.bulk.personType")}
             <select
               className="input select"
               value={personType}
@@ -340,22 +342,22 @@ export function BulkAttendanceDialog({
                 setSelectedIds(new Set());
               }}
             >
-              <option value="EMPLOYEE">Employees</option>
-              <option value="WORKER">Workers</option>
+              <option value="EMPLOYEE">{t("attendance.bulk.employees")}</option>
+              <option value="WORKER">{t("attendance.bulk.workers")}</option>
             </select>
           </label>
           <label className="filters__field">
-            Search
+            {t("attendance.bulk.search")}
             <input
               type="text"
               className="input"
-              placeholder="Search name, code, phone..."
+              placeholder={t("attendance.bulk.searchPlaceholder")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </label>
           <label className="filters__field">
-            Status to apply
+            {t("attendance.bulk.statusToApply")}
             <select
               className="input select"
               value={status}
@@ -381,13 +383,13 @@ export function BulkAttendanceDialog({
         >
           {isLoading ? (
             <p>
-              <Spinner label="Loading" /> Loading {personType === "EMPLOYEE" ? "employees" : "workers"}...
+              <Spinner label={t("attendance.bulk.title")} /> {t("attendance.bulk.loadingPeople", { type: personType === "EMPLOYEE" ? t("attendance.bulk.typeEmployees") : t("attendance.bulk.typeWorkers") })}
             </p>
           ) : displayedPeople.length === 0 ? (
             <p>
               {trimmedSearch
-                ? `No unrecorded ${personType === "EMPLOYEE" ? "employees" : "workers"} match "${trimmedSearch}".`
-                : `No available unrecorded ${personType === "EMPLOYEE" ? "employees" : "workers"} found for this date & shift.`}
+                ? t("attendance.bulk.noMatch", { type: personType === "EMPLOYEE" ? t("attendance.bulk.typeEmployees") : t("attendance.bulk.typeWorkers"), query: trimmedSearch })
+                : t("attendance.bulk.noAvailable", { type: personType === "EMPLOYEE" ? t("attendance.bulk.typeEmployees") : t("attendance.bulk.typeWorkers") })}
             </p>
           ) : (
             <table className="table">
@@ -403,9 +405,9 @@ export function BulkAttendanceDialog({
                       onChange={(e) => handleSelectAll(e.target.checked)}
                     />
                   </th>
-                  <th>Name</th>
-                  <th>Code</th>
-                  <th>Phone</th>
+                  <th>{t("attendance.bulk.name")}</th>
+                  <th>{t("attendance.bulk.code")}</th>
+                  <th>{t("attendance.bulk.phone")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -436,7 +438,7 @@ export function BulkAttendanceDialog({
 
         <div className="dialog__actions" style={{ marginTop: "1.5rem" }}>
           <Button type="button" variant="secondary" onClick={onClose} disabled={saving}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button
             type="submit"
@@ -450,7 +452,7 @@ export function BulkAttendanceDialog({
               locationLoading
             }
           >
-            {saving ? "Saving..." : `Mark Selected (${selectedIds.size})`}
+            {saving ? t("attendance.bulk.saving") : t("attendance.bulk.markSelected", { count: selectedIds.size })}
           </Button>
         </div>
       </form>

@@ -8,6 +8,7 @@ import {
 import type { Attendance, AttendanceStatus } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
 import { Button, FormAlert, TextField } from "../../components/ui.js";
+import { useTranslation } from "react-i18next";
 import { StatusChoice } from "./StatusChoice.js";
 
 interface AttendanceCorrectionDialogProps {
@@ -26,6 +27,7 @@ export function AttendanceCorrectionDialog({
   onClose,
   onSaved,
 }: AttendanceCorrectionDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<AttendanceStatus>(record.status);
   const [notes, setNotes] = useState(record.notes ?? "");
   const [error, setError] = useState<ApiError | null>(null);
@@ -49,7 +51,7 @@ export function AttendanceCorrectionDialog({
       setError(
         caught instanceof ApiError
           ? caught
-          : new ApiError(0, "Something went wrong."),
+          : new ApiError(0, t("attendance.correction.somethingWrong")),
       );
     } finally {
       setBusy(false);
@@ -58,8 +60,8 @@ export function AttendanceCorrectionDialog({
 
   return (
     <Dialog
-      title="Correct attendance"
-      description={`${record.person.name} · ${record.date}. Saving clears any approval so it can be reviewed again.`}
+      title={t("attendance.correction.title")}
+      description={t("attendance.correction.description", { name: record.person.name, date: record.date })}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -73,9 +75,9 @@ export function AttendanceCorrectionDialog({
 
         <TextField
           id="correct-notes"
-          label="Notes"
+          label={t("attendance.correction.notes")}
           value={notes}
-          hint="Leave blank to clear the note."
+          hint={t("attendance.correction.leaveBlank")}
           errors={error?.fieldErrors?.notes}
           onChange={(event) => {
             setNotes(event.target.value);
@@ -84,10 +86,10 @@ export function AttendanceCorrectionDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            Save correction
+            {t("attendance.correction.saveCorrection")}
           </Button>
         </div>
       </form>

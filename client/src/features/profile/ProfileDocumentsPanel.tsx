@@ -1,13 +1,16 @@
+import { useTranslation } from "react-i18next";
+
 interface Props {
   photoUrl?: string | null | undefined;
   employeeName: string;
 }
 
 export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.ReactElement {
+  const { t } = useTranslation();
   return (
     <div className="ph-docs">
       <div className="ph-docs__header">
-        <p className="eyebrow">Documents & Files</p>
+        <p className="eyebrow">{t("profile.documents.eyebrow")}</p>
       </div>
 
       <div className="ph-docs__grid">
@@ -23,8 +26,8 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
             )}
           </div>
           <div className="ph-doc-card__info">
-            <p className="ph-doc-card__title">Profile Photo</p>
-            <p className="ph-doc-card__sub">{photoUrl ? "Uploaded" : "Not uploaded"}</p>
+            <p className="ph-doc-card__title">{t("profile.documents.profilePhoto")}</p>
+            <p className="ph-doc-card__sub">{photoUrl ? t("profile.documents.uploaded") : t("profile.documents.notUploaded")}</p>
           </div>
         </div>
 
@@ -34,8 +37,8 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
             <span className="ph-doc-card__placeholder-icon" aria-hidden="true">📄</span>
           </div>
           <div className="ph-doc-card__info">
-            <p className="ph-doc-card__title">Backup Letter</p>
-            <p className="ph-doc-card__sub ph-doc-card__sub--muted">Coming soon</p>
+            <p className="ph-doc-card__title">{t("profile.documents.backupLetter")}</p>
+            <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")}</p>
           </div>
         </div>
 
@@ -45,8 +48,8 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
             <span className="ph-doc-card__placeholder-icon" aria-hidden="true">🪪</span>
           </div>
           <div className="ph-doc-card__info">
-            <p className="ph-doc-card__title">ID Card</p>
-            <p className="ph-doc-card__sub ph-doc-card__sub--muted">Coming soon</p>
+            <p className="ph-doc-card__title">{t("profile.documents.idCard")}</p>
+            <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")}</p>
           </div>
         </div>
       </div>

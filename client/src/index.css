@@ -9,7 +9,10 @@
 :root {
   --ink: #16211c;
   --ink-soft: #46574e;
-  --ink-faint: #7b8a82;
+
+  /* Faint/muted text. Darkened so it clears WCAG AA (>= 4.5:1) on both white
+   * and the paper page background. */
+  --ink-faint: #5a6a62;
 
   --paper: #f2f0e9;
   --surface: #ffffff;
@@ -19,7 +22,9 @@
 
   --moss: #3f6b4a;
   --moss-soft: #e4eee3;
-  --clay: #b06c2c;
+  /* Clay (attention) accent. Darkened so clay text on the clay tint passes
+   * WCAG AA and white-on-clay stays comfortably above 4.5:1. */
+  --clay: #8f531d;
   --clay-soft: #f6e9d8;
   --rust: #9d3a2c;
   --rust-soft: #f7e2dd;
@@ -162,4 +167,78 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+
+/* Language picker (first-run) ------------------------------------------- */
+
+.lang-picker {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--paper);
+}
+
+.lang-picker__card {
+  width: 100%;
+  max-width: 26rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.06);
+}
+
+.lang-picker__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lang-picker__sub {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.lang-picker__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.lang-picker__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0.4rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-sunk);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lang-picker__option:hover {
+  border-color: var(--moss);
+  background: var(--moss-soft);
+}
+
+.lang-picker__option:active {
+  transform: translateY(1px);
+}
+
+.lang-picker__option-label {
+  font-size: 1.25rem;
+}
+
+.lang-picker__option-native {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
 }

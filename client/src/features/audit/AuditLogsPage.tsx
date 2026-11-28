@@ -146,8 +146,8 @@ export function AuditLogsPage(): React.ReactElement {
         <PageHeader title={t("auditLogs.pageTitle")} />
         <Panel>
           <EmptyState
-            title="Access Restricted"
-            description="System Audit Logs are accessible exclusively to System Administrators."
+            title={t("auditLogs.page.accessRestricted")}
+            description={t("auditLogs.page.accessRestrictedDesc")}
           />
         </Panel>
       </div>
@@ -186,7 +186,7 @@ export function AuditLogsPage(): React.ReactElement {
   return (
     <div className="stack" style={{ gap: "1.5rem" }}>
       <PageHeader
-        eyebrow="Admin"
+        eyebrow={t("auditLogs.page.adminEyebrow")}
         title={t("auditLogs.pageTitle")}
         actions={
           activeTab === "activity" ? (
@@ -214,7 +214,7 @@ export function AuditLogsPage(): React.ReactElement {
             fontWeight: activeTab === "activity" ? 700 : 500,
           }}
         >
-          <ShieldCheck size={17} /> Activity Audit Logs
+          <ShieldCheck size={17} /> {t("auditLogs.page.activityTab")}
         </button>
 
         <button
@@ -230,7 +230,7 @@ export function AuditLogsPage(): React.ReactElement {
             background: activeTab === "system-errors" ? "#ef4444" : "rgba(239, 68, 68, 0.06)",
           }}
         >
-          <AlertTriangle size={17} /> 🚨 System Error Logs (500)
+          <AlertTriangle size={17} /> 🚨 {t("auditLogs.page.systemErrorsTab")}
         </button>
       </div>
 
@@ -245,20 +245,20 @@ export function AuditLogsPage(): React.ReactElement {
               <input
                 type="text"
                 className="input"
-                placeholder="Search summary, actor, email..."
+                placeholder={t("auditLogs.page.searchPlaceholder")}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
               />
             </label>
 
             <label className="audit-filters__field">
-              <span className="label">Entity</span>
+              <span className="label">{t("auditLogs.page.entityLabel")}</span>
               <select
                 className="input select"
                 value={entity}
                 onChange={(e) => { setParam("entity", e.target.value); setPage(1); }}
               >
-                <option value="">All Entities</option>
+                <option value="">{t("auditLogs.page.allEntities")}</option>
                 {ENTITIES.map((item) => (
                   <option key={item} value={item}>{item}</option>
                 ))}
@@ -266,13 +266,13 @@ export function AuditLogsPage(): React.ReactElement {
             </label>
 
             <label className="audit-filters__field">
-              <span className="label">Action</span>
+              <span className="label">{t("auditLogs.page.actionLabel")}</span>
               <select
                 className="input select"
                 value={action}
                 onChange={(e) => { setParam("action", e.target.value); setPage(1); }}
               >
-                <option value="">All Actions</option>
+                <option value="">{t("auditLogs.page.allActions")}</option>
                 <option value="CREATE">CREATE</option>
                 <option value="UPDATE">UPDATE</option>
                 <option value="DELETE">DELETE</option>
@@ -280,7 +280,7 @@ export function AuditLogsPage(): React.ReactElement {
             </label>
 
             <label className="audit-filters__field">
-              <span className="label">From Date</span>
+              <span className="label">{t("auditLogs.page.fromDate")}</span>
               <input
                 type="date"
                 className="input"
@@ -290,7 +290,7 @@ export function AuditLogsPage(): React.ReactElement {
             </label>
 
             <label className="audit-filters__field">
-              <span className="label">To Date</span>
+              <span className="label">{t("auditLogs.page.toDate")}</span>
               <input
                 type="date"
                 className="input"
@@ -302,19 +302,19 @@ export function AuditLogsPage(): React.ReactElement {
             {hasActiveFilters && (
               <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: "2px" }}>
                 <Button variant="ghost" onClick={clearAllFilters} style={{ fontSize: "0.82rem", height: "38px" }}>
-                  <RotateCcw size={14} style={{ marginRight: 4 }} /> Clear Filters
+                  <RotateCcw size={14} style={{ marginRight: 4 }} /> {t("common.clearFilters")}
                 </Button>
               </div>
             )}
           </div>
 
           {auditResource.loading ? (
-            <div style={{ textAlign: "center", padding: "4rem" }}>Loading audit logs...</div>
+            <div style={{ textAlign: "center", padding: "4rem" }}>{t("auditLogs.page.loadingLogs")}</div>
           ) : logs.length === 0 ? (
             <div className="panel__pad">
               <EmptyState
-                title="No audit logs"
-                description="Try another filter."
+                title={t("auditLogs.page.noLogsTitle")}
+                description={t("auditLogs.page.noLogsDescription")}
               />
             </div>
           ) : (
@@ -322,34 +322,34 @@ export function AuditLogsPage(): React.ReactElement {
               <table className="table">
                 <thead>
                   <tr>
-                    <th scope="col">Timestamp</th>
-                    <th scope="col">Actor</th>
-                    <th scope="col">Role & Org</th>
-                    <th scope="col">Action</th>
-                    <th scope="col">Target Entity</th>
-                    <th scope="col">Summary</th>
-                    <th scope="col">Details</th>
+                    <th scope="col">{t("auditLogs.page.timestamp")}</th>
+                    <th scope="col">{t("auditLogs.page.actor")}</th>
+                    <th scope="col">{t("auditLogs.page.roleOrg")}</th>
+                    <th scope="col">{t("auditLogs.page.action")}</th>
+                    <th scope="col">{t("auditLogs.page.targetEntity")}</th>
+                    <th scope="col">{t("auditLogs.page.summary")}</th>
+                    <th scope="col">{t("auditLogs.page.details")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {logs.map((log: AuditLog) => (
                     <tr key={log.id}>
-                      <td className="numeric" data-label="Timestamp" style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>
+                      <td className="numeric" data-label={t("auditLogs.page.timestamp")} style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>
                         {log.createdAt ? new Date(log.createdAt).toLocaleString() : "—"}
                       </td>
-                      <td data-label="Actor">
+                      <td data-label={t("auditLogs.page.actor")}>
                         <span style={{ fontWeight: 600 }}>{log.actorName}</span>
                         {log.actorEmail ? (
                           <span className="table__sub">{log.actorEmail}</span>
                         ) : null}
                       </td>
-                      <td data-label="Role & Org" style={{ fontSize: "0.85rem" }}>
-                        <span>{log.actorRoles?.join(", ") || "System Admin"}</span>
+                      <td data-label={t("auditLogs.page.roleOrg")} style={{ fontSize: "0.85rem" }}>
+                        <span>{log.actorRoles?.join(", ") || t("auditLogs.page.systemAdmin")}</span>
                         {log.companyName ? (
                           <span className="table__sub">{log.companyName}</span>
                         ) : null}
                       </td>
-                      <td data-label="Action">
+                      <td data-label={t("auditLogs.page.action")}>
                         <span
                           className={`tag tag--${
                             log.action === "CREATE"
@@ -362,23 +362,23 @@ export function AuditLogsPage(): React.ReactElement {
                           {log.action}
                         </span>
                       </td>
-                      <td data-label="Target Entity">
+                      <td data-label={t("auditLogs.page.targetEntity")}>
                         <span style={{ fontWeight: 500 }}>{log.entity}</span>
                         {log.entityId ? (
                           <span className="table__sub numeric">{log.entityId.slice(0, 8)}...</span>
                         ) : null}
                       </td>
-                      <td data-label="Summary" style={{ maxWidth: "340px", wordBreak: "break-word" }}>
+                      <td data-label={t("auditLogs.page.summary")} style={{ maxWidth: "340px", wordBreak: "break-word" }}>
                         {log.summary}
                       </td>
-                      <td data-label="Details">
+                      <td data-label={t("auditLogs.page.details")}>
                         {log.changes ? (
                           <Button
                             variant="ghost"
                             onClick={() => setSelectedChanges(log.changes)}
                             style={{ padding: "0.25rem 0.5rem", fontSize: "0.8rem" }}
                           >
-                            View Diff
+                            {t("auditLogs.page.viewDiff")}
                           </Button>
                         ) : (
                           <span className="muted">—</span>
@@ -400,18 +400,18 @@ export function AuditLogsPage(): React.ReactElement {
         <Panel bleed>
           <div className="audit-filters">
             <label className="audit-filters__field audit-filters__field--search">
-              <span className="label">Search Errors</span>
+              <span className="label">{t("auditLogs.page.searchErrors")}</span>
               <input
                 type="text"
                 className="input"
-                placeholder="Search error, path, user, request ID..."
+                placeholder={t("auditLogs.page.searchErrorsPlaceholder")}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
               />
             </label>
 
             <label className="audit-filters__field">
-              <span className="label">From Date</span>
+              <span className="label">{t("auditLogs.page.fromDate")}</span>
               <input
                 type="date"
                 className="input"
@@ -421,7 +421,7 @@ export function AuditLogsPage(): React.ReactElement {
             </label>
 
             <label className="audit-filters__field">
-              <span className="label">To Date</span>
+              <span className="label">{t("auditLogs.page.toDate")}</span>
               <input
                 type="date"
                 className="input"
@@ -433,19 +433,19 @@ export function AuditLogsPage(): React.ReactElement {
             {hasActiveFilters && (
               <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: "2px" }}>
                 <Button variant="ghost" onClick={clearAllFilters} style={{ fontSize: "0.82rem", height: "38px" }}>
-                  <RotateCcw size={14} style={{ marginRight: 4 }} /> Clear Filters
+                  <RotateCcw size={14} style={{ marginRight: 4 }} /> {t("common.clearFilters")}
                 </Button>
               </div>
             )}
           </div>
 
           {systemErrorsLoading ? (
-            <div style={{ textAlign: "center", padding: "4rem" }}>Loading system error records...</div>
+            <div style={{ textAlign: "center", padding: "4rem" }}>{t("auditLogs.page.loadingErrors")}</div>
           ) : systemErrors.length === 0 ? (
             <div className="panel__pad">
               <EmptyState
-                title="No server errors"
-                description="All systems normal."
+                title={t("auditLogs.page.noServerErrorsTitle")}
+                description={t("auditLogs.page.noServerErrorsDescription")}
               />
             </div>
           ) : (
@@ -453,23 +453,23 @@ export function AuditLogsPage(): React.ReactElement {
               <table className="table">
                 <thead>
                   <tr>
-                    <th scope="col">Timestamp</th>
-                    <th scope="col">Status & Error</th>
-                    <th scope="col">Endpoint & Method</th>
-                    <th scope="col">Initiated By (Culprit)</th>
-                    <th scope="col">Role & Org</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Actions</th>
+                    <th scope="col">{t("auditLogs.page.timestamp")}</th>
+                    <th scope="col">{t("auditLogs.page.statusError")}</th>
+                    <th scope="col">{t("auditLogs.page.endpointMethod")}</th>
+                    <th scope="col">{t("auditLogs.page.initiatedBy")}</th>
+                    <th scope="col">{t("auditLogs.page.roleOrg")}</th>
+                    <th scope="col">{t("auditLogs.page.status")}</th>
+                    <th scope="col">{t("common.actions")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {systemErrors.map((err) => (
                     <tr key={err.id}>
-                      <td className="numeric audit-timestamp-cell" data-label="Timestamp">
+                      <td className="numeric audit-timestamp-cell" data-label={t("auditLogs.page.timestamp")}>
                         {new Date(err.createdAt).toLocaleString()}
                       </td>
 
-                      <td data-label="Status & Error">
+                      <td data-label={t("auditLogs.page.statusError")}>
                         <div className="system-error-title-cell">
                           <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                             <span
@@ -495,7 +495,7 @@ export function AuditLogsPage(): React.ReactElement {
                         </div>
                       </td>
 
-                      <td data-label="Endpoint" style={{ fontSize: "0.84rem" }}>
+                      <td data-label={t("auditLogs.page.endpoint")} style={{ fontSize: "0.84rem" }}>
                         <span style={{ fontWeight: 600, marginRight: 4 }}>{err.method}</span>
                         <code style={{ fontSize: "0.78rem", wordBreak: "break-all" }}>{err.path}</code>
                         {err.requestId && (
@@ -505,9 +505,9 @@ export function AuditLogsPage(): React.ReactElement {
                         )}
                       </td>
 
-                      <td data-label="Actor">
+                      <td data-label={t("auditLogs.page.actor")}>
                         <div style={{ fontWeight: 600, fontSize: "0.85rem" }}>
-                          {err.userName || (err.userId ? "Authenticated User" : "Anonymous")}
+                          {err.userName || (err.userId ? t("auditLogs.page.authenticatedUser") : t("auditLogs.page.anonymous"))}
                         </div>
                         {err.userEmail && (
                           <div style={{ fontSize: "0.76rem", color: "var(--ink-soft)", wordBreak: "break-all" }}>
@@ -516,26 +516,26 @@ export function AuditLogsPage(): React.ReactElement {
                         )}
                       </td>
 
-                      <td data-label="Role & Org" style={{ fontSize: "0.82rem" }}>
+                      <td data-label={t("auditLogs.page.roleOrg")} style={{ fontSize: "0.82rem" }}>
                         <div>{err.userRole || "—"}</div>
                         <div style={{ fontSize: "0.75rem", color: "var(--ink-soft)" }}>
-                          {err.farmName || err.companyName || "System Scope"}
+                          {err.farmName || err.companyName || t("auditLogs.page.systemScope")}
                         </div>
                       </td>
 
-                      <td data-label="Status">
+                      <td data-label={t("auditLogs.page.status")}>
                         {err.resolvedAt ? (
                           <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "#16a34a", fontSize: "0.78rem", fontWeight: 600 }}>
-                            <CheckCircle size={13} /> Resolved
+                            <CheckCircle size={13} /> {t("auditLogs.page.resolved")}
                           </span>
                         ) : (
                           <span style={{ color: "#ef4444", fontSize: "0.78rem", fontWeight: 600 }}>
-                            Unresolved
+                            {t("auditLogs.page.unresolved")}
                           </span>
                         )}
                       </td>
 
-                      <td data-label="Actions">
+                      <td data-label={t("common.actions")}>
                         <Button
                           variant="secondary"
                           onClick={() => setSelectedErrorLog(err)}
@@ -547,7 +547,7 @@ export function AuditLogsPage(): React.ReactElement {
                             gap: 4,
                           }}
                         >
-                          Inspect <ExternalLink size={12} />
+                          {t("auditLogs.page.inspect")} <ExternalLink size={12} />
                         </Button>
                       </td>
                     </tr>
@@ -561,7 +561,7 @@ export function AuditLogsPage(): React.ReactElement {
 
       {/* Changes Diff Modal */}
       {selectedChanges ? (
-        <Dialog title="Field Change Details" onClose={() => setSelectedChanges(null)}>
+        <Dialog title={t("auditLogs.page.fieldChangeDetails")} onClose={() => setSelectedChanges(null)}>
           <div className="stack">
             <pre style={{
               background: "var(--color-surface-subtle)",

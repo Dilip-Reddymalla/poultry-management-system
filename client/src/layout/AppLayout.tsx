@@ -11,6 +11,7 @@ import { LanguageSwitcher } from "../i18n/LanguageSwitcher.js";
 import { InstallButton } from "../pwa/InstallButton.js";
 import { OfflineNotice } from "../pwa/OfflineNotice.js";
 import { NotificationBell } from "../components/NotificationBell.js";
+import { SaveStateChip } from "../components/SaveStateChip.js";
 import { AttendanceAvatar } from "../features/attendance/AttendanceAvatar.js";
 import { Sidebar } from "./Sidebar.js";
 
@@ -105,6 +106,8 @@ export function AppLayout(): React.ReactElement {
           </button>
 
           <div className="topbar__spacer" />
+
+          <SaveStateChip />
 
           <LanguageSwitcher />
 

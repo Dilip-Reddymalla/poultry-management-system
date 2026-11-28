@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import { updateShedStatus } from "../../api/resources.js";
@@ -10,13 +11,6 @@ import {
 import { Dialog } from "../../components/Dialog.js";
 import { Button, FormAlert, SelectField } from "../../components/ui.js";
 import { statusLabel } from "../../lib/display.js";
-
-const STATUS_NOTES: Record<ManageableShedStatus, string> = {
-  AVAILABLE: "Ready to take a batch.",
-  OCCUPIED: "Currently housing a batch.",
-  MAINTENANCE: "Out of use while work is done on it.",
-  INACTIVE: "Kept on record but not in use.",
-};
 
 interface ShedStatusDialogProps {
   shed: Shed;
@@ -33,6 +27,13 @@ export function ShedStatusDialog({
   onClose,
   onUpdated,
 }: ShedStatusDialogProps): React.ReactElement {
+  const { t } = useTranslation();
+  const statusNotes: Record<ManageableShedStatus, string> = {
+    AVAILABLE: t("sheds.status.noteAvailable"),
+    OCCUPIED: t("sheds.status.noteOccupied"),
+    MAINTENANCE: t("sheds.status.noteMaintenance"),
+    INACTIVE: t("sheds.status.noteInactive"),
+  };
   const [status, setStatus] = useState<ManageableShedStatus>(() =>
     MANAGEABLE_SHED_STATUSES.includes(shed.status as ManageableShedStatus)
       ? (shed.status as ManageableShedStatus)
@@ -63,8 +64,8 @@ export function ShedStatusDialog({
 
   return (
     <Dialog
-      title={`Set status for shed ${shed.number}`}
-      description="Occupied is set when a batch is placed, so it is not chosen here."
+      title={t("sheds.status.title", { number: shed.number })}
+      description={t("sheds.status.description")}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -72,10 +73,10 @@ export function ShedStatusDialog({
 
         <SelectField
           id="shed-status"
-          label="Status"
+          label={t("common.status")}
           required
           value={status}
-          hint={STATUS_NOTES[status]}
+          hint={statusNotes[status]}
           errors={error?.fieldErrors.status}
           onChange={(event) => {
             setStatus(event.target.value as ManageableShedStatus);
@@ -90,10 +91,10 @@ export function ShedStatusDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            Save status
+            {t("sheds.status.saveStatus")}
           </Button>
         </div>
       </form>

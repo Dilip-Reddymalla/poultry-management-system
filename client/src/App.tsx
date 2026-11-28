@@ -3,12 +3,14 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 
 import { AppLayout } from "./layout/AppLayout.js";
+import { LanguagePickerScreen } from "./components/LanguagePickerScreen.js";
 import {
   ProtectedRoute,
   PublicOnlyRoute,
   RequirePasswordPending,
   RequirePasswordSet,
   RequirePermission,
+  AdminOnlyRoute,
 } from "./routes/guards.js";
 
 // Lazy-loaded routes for optimal on-demand chunking and stylesheet loading
@@ -134,6 +136,14 @@ function RouteLoadingFallback(): React.ReactElement {
  * backend enforces scope on top of that.
  */
 export default function App(): React.ReactElement {
+  const langChosen =
+    typeof window !== "undefined" &&
+    localStorage.getItem("poultryops_language_chosen") === "1";
+
+  if (!langChosen) {
+    return <LanguagePickerScreen />;
+  }
+
   return (
     <>
       <Suspense fallback={<RouteLoadingFallback />}>
@@ -147,8 +157,10 @@ export default function App(): React.ReactElement {
 
           {/* Publicly accessible analytics, Face AI interactive demo, project about page, and PWA install guide */}
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/analytics" element={<AnalyticsPage />} />
-          <Route path="/face-ai-demo" element={<FaceAiDemoPage />} />
+          <Route element={<AdminOnlyRoute />}>
+            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/face-ai-demo" element={<FaceAiDemoPage />} />
+          </Route>
           <Route path="/install" element={<InstallPage />} />
 
           <Route element={<ProtectedRoute />}>

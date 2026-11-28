@@ -82,12 +82,6 @@ export function LoginPage(): React.ReactElement {
           <Link to="/about" style={{ color: "#92d8a4", fontSize: "0.85rem", textDecoration: "none" }}>
             ℹ️ <strong>{t("auth.login.aboutLink")}</strong>
           </Link>
-          <Link to="/analytics" style={{ color: "var(--paper)", fontSize: "0.85rem", textDecoration: "none", opacity: 0.9 }}>
-            📊 <strong>{t("auth.login.analyticsLink")}</strong>
-          </Link>
-          <Link to="/face-ai-demo" style={{ color: "#38bdf8", fontSize: "0.85rem", textDecoration: "none" }}>
-            ✨ <strong>{t("auth.login.faceAiLink")}</strong>
-          </Link>
         </div>
         <p className="signin__foot eyebrow" style={{ marginTop: "1rem" }}>{t("common.internalUseOnly")}</p>
       </aside>

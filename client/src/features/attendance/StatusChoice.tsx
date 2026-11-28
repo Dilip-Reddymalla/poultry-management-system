@@ -1,5 +1,6 @@
 import type { AttendanceStatus } from "../../api/types.js";
 import { ATTENDANCE_STATUSES } from "../../api/types.js";
+import { useTranslation } from "react-i18next";
 import { statusLabel, statusTone } from "../../lib/display.js";
 
 interface StatusChoiceProps {
@@ -18,15 +19,17 @@ interface StatusChoiceProps {
 export function StatusChoice({
   value,
   onChange,
-  label = "Status",
+  label,
   errors,
 }: StatusChoiceProps): React.ReactElement {
+  const { t } = useTranslation();
+  const resolvedLabel = label ?? t("common.status");
   const message = errors?.[0];
 
   return (
     <div className="field">
-      <span className="field__label">{label}</span>
-      <div className="statuschoice" role="group" aria-label={label}>
+      <span className="field__label">{resolvedLabel}</span>
+      <div className="statuschoice" role="group" aria-label={resolvedLabel}>
         {ATTENDANCE_STATUSES.map((status) => {
           const active = status === value;
 

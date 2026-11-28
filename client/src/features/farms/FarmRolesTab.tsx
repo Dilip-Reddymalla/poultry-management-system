@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiError } from "../../api/client.js";
 import {
   deleteFarmCustomRole,
@@ -28,6 +29,7 @@ interface FarmRolesTabProps {
 }
 
 export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement {
+  const { t } = useTranslation();
   const { can } = useAuth();
   const { notify } = useToast();
   const canManage = can("farm:update");
@@ -52,10 +54,15 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
 
     try {
       await toggleFarmSystemRole(farmId, role.id, nextState);
-      notify("success", `${role.name} is now ${nextState ? "enabled" : "disabled"} for this farm.`);
+      notify(
+        "success",
+        nextState
+          ? t("farms.roles.toggleEnabled", { name: role.name })
+          : t("farms.roles.toggleDisabled", { name: role.name }),
+      );
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : "Failed to update role status.");
+      notify("error", caught instanceof ApiError ? caught.message : t("farms.roles.updateRoleFailed"));
     } finally {
       setTogglingRoleId(null);
     }
@@ -67,11 +74,11 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
 
     try {
       await deleteFarmCustomRole(farmId, roleToDelete.id);
-      notify("success", `Role "${roleToDelete.name}" deleted successfully.`);
+      notify("success", t("farms.roles.deleteSuccess", { name: roleToDelete.name }));
       setRoleToDelete(null);
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : "Failed to delete role.");
+      notify("error", caught instanceof ApiError ? caught.message : t("farms.roles.deleteFailed"));
     } finally {
       setDeletingBusy(false);
     }
@@ -84,7 +91,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
   if (configResource.error || !data) {
     return (
       <ErrorState
-        error={configResource.error ?? new ApiError(500, "Failed to load roles configuration.")}
+        error={configResource.error ?? new ApiError(500, t("farms.roles.loadFailed"))}
         onRetry={configResource.reload}
       />
     );
@@ -94,27 +101,27 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
     <div className="stack" style={{ gap: "1.5rem" }}>
       {/* 1. Custom Farm Roles */}
       <Panel
-        title="Custom Farm Roles"
-        eyebrow="Location Specific"
+        title={t("farms.roles.customTitle")}
+        eyebrow={t("farms.roles.locationSpecific")}
         actions={
           canManage ? (
             <Button
               variant="primary"
               onClick={() => setShowCreateDialog(true)}
             >
-              + Add Custom Role
+              + {t("farms.roles.addCustomRole")}
             </Button>
           ) : null
         }
       >
         <p style={{ color: "var(--ink-muted, #64748b)", fontSize: "0.875rem", marginBottom: "1rem" }}>
-          Tailored roles created specifically for this farm's unique duties and staffing structure.
+          {t("farms.roles.customDescription")}
         </p>
 
         {data.customRoles.length === 0 ? (
           <EmptyState
-            title="No custom roles yet"
-            description="Create custom operational roles if your farm requires specialized duties not covered by standard roles."
+            title={t("farms.roles.noCustomTitle")}
+            description={t("farms.roles.noCustomDescription")}
           />
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: "1rem" }}>
@@ -145,7 +152,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
                         color: "var(--moss, #2e7d32)",
                       }}
                     >
-                      Rank {role.rank}
+                      {t("farms.roles.rank", { rank: role.rank })}
                     </span>
                   </div>
                   {role.description && (
@@ -183,7 +190,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
                     color: "var(--ink-muted, #64748b)",
                   }}
                 >
-                  <span>{role.userCount} user(s) assigned</span>
+                  <span>{t("farms.roles.userCount", { count: role.userCount })}</span>
                   {canManage && (
                     <div style={{ display: "flex", gap: "0.5rem" }}>
                       <button
@@ -198,7 +205,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
                           fontSize: "0.78rem",
                         }}
                       >
-                        Edit
+                        {t("common.edit")}
                       </button>
                       <button
                         type="button"
@@ -212,7 +219,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
                           fontSize: "0.78rem",
                         }}
                       >
-                        Delete
+                        {t("common.delete")}
                       </button>
                     </div>
                   )}
@@ -225,17 +232,17 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
 
       {/* 2. Inherited Company Roles (Toggleable catalogue) */}
       <Panel
-        title="Inherited Company Roles"
-        eyebrow="Inherited from Company"
+        title={t("farms.roles.inheritedTitle")}
+        eyebrow={t("farms.roles.inheritedEyebrow")}
       >
         <p style={{ color: "var(--ink-muted, #64748b)", fontSize: "0.875rem", marginBottom: "1rem" }}>
-          These standard generic roles have been enabled by your company admin. This farm inherits these common roles and can optionally adjust their enablement locally.
+          {t("farms.roles.inheritedDescription")}
         </p>
 
         {data.systemRoles.length === 0 ? (
           <EmptyState
-            title="No standard roles inherited"
-            description="Your company admin has not enabled any generic roles yet. They can be selected in the Company Roles section."
+            title={t("farms.roles.noInheritedTitle")}
+            description={t("farms.roles.noInheritedDescription")}
           />
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: "0.75rem" }}>
@@ -269,7 +276,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
                           fontWeight: 600,
                         }}
                       >
-                        Inherited
+                        {t("farms.roles.inherited")}
                       </span>
                       <span
                         style={{
@@ -285,7 +292,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
                       </span>
                     </div>
                     <span style={{ fontSize: "0.72rem", color: "var(--ink-muted, #64748b)", display: "block" }}>
-                      {role.permissionCount} permissions · Rank {role.rank}
+                      {t("farms.roles.permissionsRank", { permissions: role.permissionCount, rank: role.rank })}
                     </span>
                   </div>
 
@@ -306,7 +313,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
                         color: role.isEnabled ? "var(--moss, #2e7d32)" : "var(--ink-muted, #64748b)",
                       }}
                     >
-                      {isToggling ? "…" : role.isEnabled ? "✓ Enabled" : "Disabled"}
+                      {isToggling ? "…" : role.isEnabled ? t("farms.roles.enabled") : t("farms.roles.disabled")}
                     </button>
                   )}
                 </div>
@@ -328,7 +335,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
           onSaved={() => {
             setShowCreateDialog(false);
             setRoleToEdit(null);
-            notify("success", roleToEdit ? "Role updated successfully." : "Custom role created successfully.");
+            notify("success", roleToEdit ? t("farms.roles.updatedSuccess") : t("farms.roles.createdSuccess"));
             configResource.reload();
           }}
         />
@@ -337,9 +344,9 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
       {/* Delete Confirmation */}
       {roleToDelete && (
         <ConfirmDialog
-          title={`Delete custom role "${roleToDelete.name}"?`}
-          description="Are you sure you want to delete this custom role? This action cannot be undone."
-          confirmLabel="Delete Role"
+          title={t("farms.roles.deleteTitle", { name: roleToDelete.name })}
+          description={t("farms.roles.deleteDescription")}
+          confirmLabel={t("farms.roles.deleteConfirm")}
           confirmVariant="danger"
           busy={deletingBusy}
           onConfirm={() => {

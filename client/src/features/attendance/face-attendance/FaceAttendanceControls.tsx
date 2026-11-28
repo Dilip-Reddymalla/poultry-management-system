@@ -1,4 +1,5 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Farm, Shed, Shift } from "../../../api/types.js";
 import { SHIFTS } from "../../../api/types.js";
 import { SHIFT_ICONS, SHIFT_TIMINGS, validateShiftTiming } from "../../../lib/shift-timing.js";
@@ -41,6 +42,7 @@ export function FaceAttendanceControls({
   isGpsLoading,
   onRequestGpsLocation,
 }: FaceAttendanceControlsProps): React.ReactElement {
+  const { t } = useTranslation();
   const acRoomShed = sheds.find(
     (s) => s.number.toLowerCase() === "ac room" || s.number.toLowerCase().includes("ac room"),
   );
@@ -50,7 +52,11 @@ export function FaceAttendanceControls({
   const hideShedSelect = sheds.length === 1 && selectedShedId === sheds[0]?.id;
 
   const gpsDot = isGpsLoading ? "🟡" : hasValidLocation ? "🟢" : "🔴";
-  const gpsShortLabel = isGpsLoading ? "GPS…" : hasValidLocation ? "GPS" : "No GPS";
+  const gpsShortLabel = isGpsLoading
+    ? t("attendance.face.controls.gpsLoading")
+    : hasValidLocation
+      ? t("attendance.face.controls.gpsOk")
+      : t("attendance.face.controls.gpsNone");
 
   return (
     <>
@@ -62,7 +68,7 @@ export function FaceAttendanceControls({
             value={selectedFarmId}
             onChange={(e) => onSelectFarmId(e.target.value)}
           >
-            <option value="">Select Farm</option>
+            <option value="">{t("attendance.face.controls.selectFarm")}</option>
             {farms.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name} ({f.code})
@@ -80,24 +86,24 @@ export function FaceAttendanceControls({
             disabled={!selectedFarmId}
             onChange={(e) => onSelectShedId(e.target.value)}
           >
-            <option value="">🏢 General / Unassigned</option>
+            <option value="">{t("attendance.face.controls.generalUnassigned")}</option>
             {acRoomShed ? (
-              <option value={acRoomShed.id}>❄️ AC Room</option>
+              <option value={acRoomShed.id}>{t("attendance.face.controls.acRoom")}</option>
             ) : (
-              <option value="AC_ROOM">❄️ AC Room</option>
+              <option value="AC_ROOM">{t("attendance.face.controls.acRoom")}</option>
             )}
             {regularSheds.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.number.toLowerCase().startsWith("shed")
                   ? s.number.replace("-", " ")
-                  : `Shed ${s.number}`}
+                  : t("attendance.face.controls.shedName", { number: s.number })}
               </option>
             ))}
           </select>
         )}
 
         {/* Shift Emoji Tabs */}
-        <div className="segmented" role="group" aria-label="Shift">
+        <div className="segmented" role="group" aria-label={t("attendance.face.controls.shiftGroupLabel")}>
           {SHIFTS.map((sh) => (
             <button
               key={sh}

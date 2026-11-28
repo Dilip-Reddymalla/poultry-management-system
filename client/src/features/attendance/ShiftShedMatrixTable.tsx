@@ -10,6 +10,7 @@ import {
   type AttendanceMetrics,
 } from "./attendance-dashboard-types.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
+import { useTranslation } from "react-i18next";
 
 export function ShiftShedMatrixTable({
   shiftShedMatrix,
@@ -37,11 +38,12 @@ export function ShiftShedMatrixTable({
   const resolvedIsMobile = useIsMobile();
   const isMobile = isMobileProp ?? resolvedIsMobile;
   const [isExpanded, setIsExpanded] = useState(false);
+  const { t } = useTranslation();
 
   return (
     <Panel
-      title="Shift × Shed Cross-Tab Matrix"
-      eyebrow="Station vs Shift Deployment"
+      title={t("attendance.matrix.title")}
+      eyebrow={t("attendance.matrix.eyebrow")}
       actions={
         <div style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
           <button
@@ -50,7 +52,7 @@ export function ShiftShedMatrixTable({
             style={{ fontSize: "0.75rem", padding: "0.2rem 0.55rem", minHeight: "26px" }}
             onClick={() => setIsExpanded(!isExpanded)}
           >
-            {isExpanded ? "Collapse ▴" : "Expand Matrix ▾"}
+            {isExpanded ? t("attendance.matrix.collapse") : t("attendance.matrix.expand")}
           </button>
           {(selectedShedId || dashboardShift) && (
             <button
@@ -59,7 +61,7 @@ export function ShiftShedMatrixTable({
               style={{ fontSize: "0.8rem", padding: "0.2rem 0.5rem" }}
               onClick={onResetFilters}
             >
-              Reset Filters ✕
+              {t("attendance.matrix.resetFilters")}
             </button>
           )}
         </div>
@@ -80,17 +82,17 @@ export function ShiftShedMatrixTable({
             color: "var(--ink)",
             transition: "background 150ms ease",
           }}
-          title="Click to expand 2D cross-tab matrix"
+          title={t("attendance.matrix.clickToExpandTitle")}
         >
           <div>
-            <strong>{isMobile ? "Tap to expand 2D cross-tab matrix" : "Click to expand 2D cross-tab matrix"}</strong>
+            <strong>{isMobile ? t("attendance.matrix.tapToExpand") : t("attendance.matrix.clickToExpand")}</strong>
             <div className="muted" style={{ fontSize: "0.74rem", marginTop: "2px" }}>
-              {shiftShedMatrix.length} sheds/stations across 4 shifts ({metrics.totalPresent + metrics.halfDayCount}/{metrics.totalMarked} on duty)
+              {t("attendance.matrix.shedsSummary", { count: shiftShedMatrix.length, present: metrics.totalPresent + metrics.halfDayCount, total: metrics.totalMarked })}
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <span className="tag" style={{ fontSize: "0.75rem", padding: "2px 8px", background: "var(--surface)", border: "1px solid var(--line)" }}>
-              Show 2D Matrix ▾
+              {t("attendance.matrix.show2d")}
             </span>
             <span style={{ fontSize: "1.1rem", color: "var(--moss)", fontWeight: 700 }}>+</span>
           </div>
@@ -100,7 +102,7 @@ export function ShiftShedMatrixTable({
         <table className="table" style={{ fontSize: "0.85rem" }}>
           <thead>
             <tr>
-              <th scope="col" style={{ minWidth: "160px" }}>Shed / Station</th>
+              <th scope="col" style={{ minWidth: "160px" }}>{t("attendance.matrix.shedStation")}</th>
               {SHIFTS.map((s) => {
                 const meta = SHIFT_CONFIG[s];
                 const isColActive = dashboardShift === s;
@@ -115,7 +117,7 @@ export function ShiftShedMatrixTable({
                       background: isColActive ? "var(--moss-soft)" : undefined,
                       borderBottom: isColActive ? `3px solid ${meta.color}` : undefined,
                     }}
-                    title={`Click to filter by ${meta.label} shift`}
+                    title={t("attendance.matrix.filterByShift", { shift: meta.label })}
                   >
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}>
                       <span>{meta.icon}</span>
@@ -128,7 +130,7 @@ export function ShiftShedMatrixTable({
                 );
               })}
               <th scope="col" style={{ textAlign: "center", minWidth: "100px" }}>
-                Station Total
+                {t("attendance.matrix.stationTotal")}
               </th>
             </tr>
           </thead>
@@ -136,7 +138,7 @@ export function ShiftShedMatrixTable({
             {shiftShedMatrix.length === 0 ? (
               <tr>
                 <td colSpan={6} style={{ textAlign: "center", padding: "2rem" }} className="muted">
-                  No station records available.
+                  {t("attendance.matrix.noStationRecords")}
                 </td>
               </tr>
             ) : (
@@ -144,12 +146,12 @@ export function ShiftShedMatrixTable({
                 const isRowSelected = selectedShedId === row.shedId;
                 const shedLabel =
                   row.shedId === "unassigned"
-                    ? "General / Staff"
+                    ? t("attendance.generalStaff")
                     : row.shedNumber.toLowerCase().includes("ac room")
-                    ? "❄️ AC Room"
+                    ? t("attendance.acRoom")
                     : row.shedNumber.toLowerCase().startsWith("shed")
                     ? row.shedNumber.replace("-", " ")
-                    : `Shed ${row.shedNumber}`;
+                    : t("attendance.shedNumber", { number: row.shedNumber });
 
                 return (
                   <tr
@@ -179,13 +181,13 @@ export function ShiftShedMatrixTable({
                               borderRadius: "8px",
                             }}
                           >
-                            Filtered
+                            {t("attendance.matrix.filtered")}
                           </span>
                         )}
                       </div>
                       {row.capacity != null && row.capacity > 0 && (
                         <div className="muted" style={{ fontSize: "0.7rem", fontWeight: "normal" }}>
-                          {formatNumber(row.capacity)} birds
+                          {t("attendance.matrix.birds", { count: formatNumber(row.capacity) })}
                         </div>
                       )}
                     </td>
@@ -220,8 +222,8 @@ export function ShiftShedMatrixTable({
                           }}
                           title={
                             hasRecords
-                              ? `${shedLabel} · ${SHIFT_CONFIG[shift].label}: ${present} present, ${absent} absent (${rate}% turnout)`
-                              : `Click to filter ${shedLabel} for ${SHIFT_CONFIG[shift].label}`
+                              ? t("attendance.matrix.cellTitle", { shed: shedLabel, shift: SHIFT_CONFIG[shift].label, present, absent, rate })
+                              : t("attendance.matrix.cellTitleEmpty", { shed: shedLabel, shift: SHIFT_CONFIG[shift].label })
                           }
                         >
                           {hasRecords ? (
@@ -265,7 +267,7 @@ export function ShiftShedMatrixTable({
                               </span>
                               {absent > 0 && (
                                 <span style={{ fontSize: "0.68rem", color: "var(--rust, #b91c1c)", fontWeight: 600 }}>
-                                  {absent} absent
+                                  {t("attendance.matrix.absent", { count: absent })}
                                 </span>
                               )}
                             </div>
@@ -300,7 +302,7 @@ export function ShiftShedMatrixTable({
           {shiftShedMatrix.length > 0 && (
             <tfoot>
               <tr style={{ background: "var(--surface-sunk)", fontWeight: 700 }}>
-                <td>Shift Grand Totals</td>
+                <td>{t("attendance.matrix.shiftGrandTotals")}</td>
                 {SHIFTS.map((s) => {
                   const shiftSum = shiftSummaries.find((sum) => sum.shift === s);
                   const totalPresent = (shiftSum?.present ?? 0) + (shiftSum?.halfDay ?? 0);

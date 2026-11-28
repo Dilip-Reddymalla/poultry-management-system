@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiError } from "../../api/client.js";
 import {
   createCompanyCustomRole,
@@ -23,6 +24,7 @@ export function CompanyCustomRoleDialog({
   onClose,
   onSaved,
 }: CompanyCustomRoleDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const isEditing = Boolean(role);
   const permissionsResource = useResource<Permission[]>("permissions", () => fetchPermissions());
 
@@ -101,7 +103,7 @@ export function CompanyCustomRoleDialog({
       }
     } catch (caught) {
       if (caught instanceof ApiError) setError(caught);
-      else setError(new ApiError(500, "Unexpected error saving role."));
+      else setError(new ApiError(500, t("companies.customRole.unexpectedError")));
     } finally {
       setBusy(false);
     }
@@ -112,7 +114,7 @@ export function CompanyCustomRoleDialog({
   return (
     <Dialog
       onClose={onClose}
-      title={isEditing ? `Edit Role: ${role?.name}` : "Create Enterprise Custom Role"}
+      title={isEditing ? t("companies.customRole.editTitle", { name: role?.name }) : t("companies.customRole.createTitle")}
     >
       <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         {error && <FormAlert error={error} />}
@@ -120,10 +122,10 @@ export function CompanyCustomRoleDialog({
         <div style={{ display: "grid", gridTemplateColumns: "1fr 140px", gap: "1rem" }}>
           <TextField
             id="custom-role-name"
-            label="Role / Designation Name"
+            label={t("companies.customRole.nameLabel")}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Operations Coordinator, Chief Auditor"
+            placeholder={t("companies.customRole.namePlaceholder")}
             required
             autoFocus
           />
@@ -139,7 +141,7 @@ export function CompanyCustomRoleDialog({
                 marginBottom: "0.35rem",
               }}
             >
-              Default Rank (1-100)
+              {t("companies.customRole.rankLabel")}
             </label>
             <input
               type="number"
@@ -163,7 +165,7 @@ export function CompanyCustomRoleDialog({
               marginBottom: "0.35rem",
             }}
           >
-            Scope Level
+            {t("companies.customRole.scopeLevel")}
           </label>
           <div style={{ display: "flex", gap: "1rem" }}>
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", cursor: "pointer", fontSize: "0.88rem" }}>
@@ -174,7 +176,7 @@ export function CompanyCustomRoleDialog({
                 checked={scopeLevel === "COMPANY"}
                 onChange={() => setScopeLevel("COMPANY")}
               />
-              🏢 Company-Wide (Enterprise Level)
+              {t("companies.customRole.companyWide")}
             </label>
             <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", cursor: "pointer", fontSize: "0.88rem" }}>
               <input
@@ -184,7 +186,7 @@ export function CompanyCustomRoleDialog({
                 checked={scopeLevel === "FARM"}
                 onChange={() => setScopeLevel("FARM")}
               />
-              🚜 Farm-Specific (Applied within Farm)
+              {t("companies.customRole.farmSpecific")}
             </label>
           </div>
         </div>
@@ -199,12 +201,12 @@ export function CompanyCustomRoleDialog({
               marginBottom: "0.35rem",
             }}
           >
-            Description (Optional)
+            {t("companies.customRole.descriptionLabel")}
           </label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Summarize this role's responsibilities across the organization..."
+            placeholder={t("companies.customRole.descriptionPlaceholder")}
             rows={2}
             className="roles-search-input"
             style={{ width: "100%", boxSizing: "border-box", resize: "vertical" }}
@@ -215,11 +217,11 @@ export function CompanyCustomRoleDialog({
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.5rem" }}>
             <label style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--ink, #0f172a)" }}>
-              Role Permissions ({selectedPermissionIds.size} granted)
+              {t("companies.customRole.permissionsLabel", { count: selectedPermissionIds.size })}
             </label>
             <input
               type="text"
-              placeholder="Search permissions…"
+              placeholder={t("companies.customRole.searchPlaceholder")}
               value={permissionFilter}
               onChange={(e) => setPermissionFilter(e.target.value)}
               className="roles-search-input"
@@ -295,7 +297,7 @@ export function CompanyCustomRoleDialog({
                           cursor: "pointer",
                         }}
                       >
-                        {allInGroup ? "Deselect All" : someInGroup ? "Select Remaining" : "Select All"}
+                        {allInGroup ? t("companies.customRole.deselectAll") : someInGroup ? t("companies.customRole.selectRemaining") : t("companies.customRole.selectAll")}
                       </button>
                     </div>
 
@@ -336,10 +338,10 @@ export function CompanyCustomRoleDialog({
         {/* Dialog Actions */}
         <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem", paddingTop: "0.5rem", borderTop: "1px solid var(--line, #e2e8f0)" }}>
           <Button variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button variant="primary" type="submit" disabled={busy || !name.trim()}>
-            {busy ? "Saving…" : isEditing ? "Save Changes" : "Create Custom Role"}
+            {busy ? t("companies.customRole.saving") : isEditing ? t("companies.customRole.saveChanges") : t("companies.customRole.createRole")}
           </Button>
         </div>
       </form>

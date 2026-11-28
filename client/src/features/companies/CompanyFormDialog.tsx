@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import { createCompany, updateCompany, type CompanyInput } from "../../api/resources.js";
@@ -19,6 +20,7 @@ export function CompanyFormDialog({
   onClose,
   onSaved,
 }: CompanyFormDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const editing = company !== null;
 
   const [name, setName] = useState(company?.name ?? "");
@@ -67,7 +69,7 @@ export function CompanyFormDialog({
       setError(
         caught instanceof ApiError
           ? caught
-          : new ApiError(0, "Something went wrong."),
+          : new ApiError(0, t("error.somethingWentWrong")),
       );
     } finally {
       setBusy(false);
@@ -76,11 +78,11 @@ export function CompanyFormDialog({
 
   return (
     <Dialog
-      title={editing ? "Edit company" : "Add company"}
+      title={editing ? t("companies.form.editTitle") : t("companies.form.addTitle")}
       description={
         editing
-          ? "The company name, code, and logo appear inside the app for its employees."
-          : "A company owns the farms beneath it. Only the System Admin can add one."
+          ? t("companies.form.editDescription")
+          : t("companies.form.addDescription")
       }
       onClose={onClose}
     >
@@ -105,12 +107,12 @@ export function CompanyFormDialog({
             {previewUrl ? (
               <img
                 src={previewUrl}
-                alt="Logo preview"
+                alt={t("companies.form.logoPreviewAlt")}
                 style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
             ) : (
               <span style={{ fontSize: "10px", color: "var(--ink-muted, #64748b)", textAlign: "center" }}>
-                No logo
+                {t("companies.form.noLogo")}
               </span>
             )}
           </div>
@@ -119,7 +121,7 @@ export function CompanyFormDialog({
               htmlFor="company-logo-input"
               style={{ display: "block", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.25rem" }}
             >
-              Company Logo (optional)
+              {t("companies.form.logoLabel")}
             </label>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
               <input
@@ -143,22 +145,22 @@ export function CompanyFormDialog({
                     cursor: "pointer",
                   }}
                 >
-                  Remove logo
+                  {t("companies.form.removeLogo")}
                 </button>
               )}
             </div>
             <p style={{ fontSize: "0.75rem", color: "var(--ink-muted, #64748b)", margin: "0.25rem 0 0" }}>
-              Replaces the in-app brand mark for all company employees.
+              {t("companies.form.logoHint")}
             </p>
           </div>
         </div>
 
         <TextField
           id="company-code"
-          label="Company code"
+          label={t("companies.form.companyCode")}
           required
           value={code}
-          hint="Short code used on paperwork, for example CO-01."
+          hint={t("companies.form.companyCodeHint")}
           errors={error?.fieldErrors.code}
           onChange={(event) => {
             setCode(event.target.value);
@@ -167,7 +169,7 @@ export function CompanyFormDialog({
 
         <TextField
           id="company-name"
-          label="Company name"
+          label={t("companies.form.companyName")}
           required
           value={name}
           errors={error?.fieldErrors.name}
@@ -178,11 +180,11 @@ export function CompanyFormDialog({
 
         <TextField
           id="company-website"
-          label="Company Website / URL (optional)"
+          label={t("companies.form.websiteLabel")}
           type="url"
           value={website}
-          placeholder="https://example.com"
-          hint="Website or portal link shown on company and farm profiles."
+          placeholder={t("companies.form.websitePlaceholder")}
+          hint={t("companies.form.websiteHint")}
           errors={error?.fieldErrors.website}
           onChange={(event) => {
             setWebsite(event.target.value);
@@ -191,10 +193,10 @@ export function CompanyFormDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            {editing ? "Save changes" : "Add company"}
+            {editing ? t("companies.form.saveChanges") : t("companies.form.addTitle")}
           </Button>
         </div>
       </form>

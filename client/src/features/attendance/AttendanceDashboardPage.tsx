@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/use-auth.js";
 import {
   fetchAttendance,
@@ -31,6 +32,7 @@ import "./Attendance.css";
 // Extracted Subcomponents & Types
 import { AttendanceAvatar } from "./AttendanceAvatar.js";
 import { SnapshotPreviewModal } from "./SnapshotPreviewModal.js";
+import { ConfirmDialog } from "../../components/Dialog.js";
 import { AttendanceCommandBar } from "./AttendanceCommandBar.js";
 import { AttendanceKpiGrid } from "./AttendanceKpiGrid.js";
 import { ShiftPerformanceTable } from "./ShiftPerformanceTable.js";
@@ -59,6 +61,7 @@ export type { ShiftSummaryData, ShedSummaryItem, ShiftShedCell, ShiftShedRow };
 export function AttendanceDashboardPage(): React.ReactElement {
   const { user, can } = useAuth();
   const { notify } = useToast();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [params, setParams] = useSearchParams();
@@ -117,6 +120,9 @@ export function AttendanceDashboardPage(): React.ReactElement {
   // Non-URL local state (transient UI concerns)
   const [approvingId, setApprovingId] = useState<string | null>(null);
   const [bulkApproving, setBulkApproving] = useState(false);
+  const [confirmingBulk, setConfirmingBulk] = useState<
+    "all" | "ipFallback" | null
+  >(null);
   const [snapshotPreview, setSnapshotPreview] = useState<SnapshotPreviewData | null>(null);
 
   // Dialog Visibility Triggers
@@ -575,10 +581,10 @@ export function AttendanceDashboardPage(): React.ReactElement {
     try {
       setApprovingId(recordId);
       await approveAttendance(recordId);
-      notify("success", "Attendance record approved.");
+      notify("success", t("attendance.toast.approved"));
       attendanceResource.reload();
     } catch (err: any) {
-      notify("error", err?.message || "Failed to approve record.");
+      notify("error", err?.message || t("attendance.toast.approveFailed"));
     } finally {
       setApprovingId(null);
     }
@@ -587,36 +593,37 @@ export function AttendanceDashboardPage(): React.ReactElement {
   const handleApproveAllPending = async () => {
     const pending = records.filter((r) => !r.approvedAt);
     if (pending.length === 0) return;
-    if (!window.confirm(`Are you sure you want to approve all ${pending.length} pending attendance records for ${date}?`)) {
-      return;
-    }
-
-    setBulkApproving(true);
-    try {
-      const res = await bulkApproveAttendance(pending.map((r) => r.id));
-      notify("success", `Approved ${res.approvedCount} attendance records.`);
-      attendanceResource.reload();
-    } catch (err: any) {
-      notify("error", err?.message || "Failed to approve attendance records.");
-    } finally {
-      setBulkApproving(false);
-    }
+    setConfirmingBulk("all");
   };
 
-  const handleBulkApproveIpFallback = async () => {
-    const ipPending = records.filter((r) => r.locationSource === "IP_FALLBACK" && !r.approvedAt);
-    if (ipPending.length === 0) return;
-    if (!window.confirm(`Are you sure you want to approve all ${ipPending.length} IP Fallback attendance records for ${date}?`)) {
+  const approveBulk = async (mode: "all" | "ipFallback") => {
+    if (mode === "all") {
+      const pending = records.filter((r) => !r.approvedAt);
+      if (pending.length === 0) return;
+      setConfirmingBulk(null);
+      setBulkApproving(true);
+      try {
+        const res = await bulkApproveAttendance(pending.map((r) => r.id));
+        notify("success", t("attendance.toast.approveAllSuccess", { count: res.approvedCount }));
+        attendanceResource.reload();
+      } catch (err: any) {
+        notify("error", err?.message || t("attendance.toast.approveAllFailed"));
+      } finally {
+        setBulkApproving(false);
+      }
       return;
     }
 
+    const ipPending = records.filter((r) => r.locationSource === "IP_FALLBACK" && !r.approvedAt);
+    if (ipPending.length === 0) return;
+    setConfirmingBulk(null);
     setBulkApproving(true);
     try {
       const res = await bulkApproveAttendance(ipPending.map((r) => r.id));
-      notify("success", `Approved ${res.approvedCount} IP Fallback attendance records.`);
+      notify("success", t("attendance.toast.approveIpSuccess", { count: res.approvedCount }));
       attendanceResource.reload();
     } catch (err: any) {
-      notify("error", err?.message || "Failed to approve IP Fallback records.");
+      notify("error", err?.message || t("attendance.toast.approveIpFailed"));
     } finally {
       setBulkApproving(false);
     }
@@ -805,7 +812,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
         canApprove={can("attendance:approve")}
         bulkApproving={bulkApproving}
         onApproveAllPending={handleApproveAllPending}
-        onApproveIpFallbackPending={handleBulkApproveIpFallback}
+        onApproveIpFallbackPending={() => setConfirmingBulk("ipFallback")}
         onResetShift={() => setDashboardShift("")}
         isMobile={isMobile}
       />
@@ -885,7 +892,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
           onClose={() => setShowEntryDialog(false)}
           onSaved={() => {
             setShowEntryDialog(false);
-            notify("success", "Attendance recorded.");
+            notify("success", t("attendance.toast.recorded"));
             attendanceResource.reload();
           }}
         />
@@ -898,7 +905,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
           onClose={() => setShowBulkDialog(false)}
           onSaved={() => {
             setShowBulkDialog(false);
-            notify("success", "Bulk attendance recorded.");
+            notify("success", t("attendance.toast.bulkRecorded"));
             attendanceResource.reload();
           }}
         />
@@ -922,6 +929,36 @@ export function AttendanceDashboardPage(): React.ReactElement {
           onClose={() => setShowExportDialog(false)}
         />
       )}
+
+      {confirmingBulk ? (
+        <ConfirmDialog
+          title={
+            confirmingBulk === "all"
+              ? t("attendance.confirm.approveAllTitle")
+              : t("attendance.confirm.approveIpTitle")
+          }
+          description={
+            confirmingBulk === "all"
+              ? t("attendance.confirm.approveAllBody", {
+                  count: records.filter((r) => !r.approvedAt).length,
+                  date: date || t("common.allDates"),
+                })
+              : t("attendance.confirm.approveIpBody", {
+                  count:
+                    records.filter(
+                      (r) =>
+                        r.locationSource === "IP_FALLBACK" && !r.approvedAt,
+                    ).length,
+                })
+          }
+          confirmLabel={t("attendance.confirm.approve")}
+          busy={bulkApproving}
+          onConfirm={() => {
+            void approveBulk(confirmingBulk);
+          }}
+          onClose={() => setConfirmingBulk(null)}
+        />
+      ) : null}
     </div>
   );
 }

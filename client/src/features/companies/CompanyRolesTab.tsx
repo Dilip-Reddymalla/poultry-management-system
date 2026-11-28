@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Reorder } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import {
   ChevronDown,
   ChevronUp,
@@ -36,6 +37,7 @@ import {
   ErrorState,
   Panel,
 } from "../../components/ui.js";
+import { ConfirmDialog } from "../../components/Dialog.js";
 import { useToast } from "../../components/use-toast.js";
 import { useResource } from "../../hooks/useResource.js";
 import { CompanyCustomRoleDialog } from "./CompanyCustomRoleDialog.js";
@@ -52,6 +54,7 @@ interface CompanyRolesTabProps {
 }
 
 export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.ReactElement {
+  const { t } = useTranslation();
   const { can } = useAuth();
   const { notify } = useToast();
   const canManage = can("company:update");
@@ -75,6 +78,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
   const [selectedRoleForPerms, setSelectedRoleForPerms] = useState<CompanyRoleConfigItem | null>(null);
   const [customRoleDialogOpen, setCustomRoleDialogOpen] = useState(false);
   const [roleToEdit, setRoleToEdit] = useState<CompanyRoleConfigItem | null>(null);
+  const [confirmingDelete, setConfirmingDelete] = useState<CompanyRoleConfigItem | null>(null);
 
   const data = configResource.data;
 
@@ -248,16 +252,14 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
   // Delete a custom role
   async function handleDeleteCustomRole(role: CompanyRoleConfigItem): Promise<void> {
     if (!canManage) return;
-    if (!window.confirm(`Are you sure you want to delete custom role "${role.name}"?`)) {
-      return;
-    }
-
     try {
       await deleteCompanyCustomRole(companyId, role.id);
-      notify("success", `Custom role "${role.name}" deleted.`);
+      notify("success", t("companies.roles.deleteSuccess", { name: role.name }));
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : "Failed to delete custom role.");
+      notify("error", caught instanceof ApiError ? caught.message : t("companies.roles.deleteFailed"));
+    } finally {
+      setConfirmingDelete(null);
     }
   }
 
@@ -285,10 +287,10 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
       const fullPayload = [...activePayload, ...inactivePayload];
 
       await updateCompanyRolesHierarchy(companyId, fullPayload);
-      notify("success", "Role hierarchy and smoothed ranks updated successfully.");
+      notify("success", t("companies.roles.hierarchySaved"));
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : "Failed to save hierarchy.");
+      notify("error", caught instanceof ApiError ? caught.message : t("companies.roles.saveFailed"));
     } finally {
       setIsSaving(false);
     }
@@ -301,7 +303,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
   if (configResource.error || !data) {
     return (
       <ErrorState
-        error={configResource.error ?? new ApiError(500, "Failed to load company roles configuration.")}
+        error={configResource.error ?? new ApiError(500, t("companies.roles.loadFailed"))}
         onRetry={configResource.reload}
       />
     );
@@ -330,11 +332,11 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
     <div className="roles-studio__pool">
       <div className="pool-header">
         <h3 className="pool-header__title">
-          <LayoutGrid size={16} /> Roles Catalog
+          <LayoutGrid size={16} /> {t("companies.roles.catalogTitle")}
         </h3>
         <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
           <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--ink-muted, #64748b)" }}>
-            {filteredPoolRoles.length} roles
+            {t("companies.roles.roleCount", { count: filteredPoolRoles.length })}
           </span>
           {canManage && (
             <button
@@ -357,7 +359,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                 gap: "0.2rem",
               }}
             >
-              <Plus size={12} /> New Custom
+              <Plus size={12} /> {t("companies.roles.newCustom")}
             </button>
           )}
         </div>
@@ -366,7 +368,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
       <div className="pool-search">
         <input
           type="text"
-          placeholder="Search roles by name or description…"
+          placeholder={t("companies.roles.searchPlaceholder")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="roles-search-input"
@@ -380,9 +382,9 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
             className="roles-scope-select"
             style={{ width: "100%" }}
           >
-            <option value="ALL">All Scopes</option>
-            <option value="COMPANY">🏢 Company Level</option>
-            <option value="FARM">🚜 Farm Level</option>
+            <option value="ALL">{t("companies.roles.allScopes")}</option>
+            <option value="COMPANY">{t("companies.roles.companyLevelOption")}</option>
+            <option value="FARM">{t("companies.roles.farmLevelOption")}</option>
           </select>
 
           <select
@@ -391,9 +393,9 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
             className="roles-scope-select"
             style={{ width: "100%" }}
           >
-            <option value="ALL">All Origins</option>
-            <option value="STANDARD">🛡️ Standard</option>
-            <option value="CUSTOM">✨ Custom</option>
+            <option value="ALL">{t("companies.roles.allOrigins")}</option>
+            <option value="STANDARD">{t("companies.roles.standardOption")}</option>
+            <option value="CUSTOM">{t("companies.roles.customOption")}</option>
           </select>
         </div>
       </div>
@@ -401,7 +403,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
       <div className="pool-list">
         {filteredPoolRoles.length === 0 ? (
           <div style={{ textAlign: "center", padding: "1.5rem", color: "var(--ink-muted, #64748b)", fontSize: "0.85rem" }}>
-            No matching roles found.
+            {t("companies.roles.noMatchingRoles")}
           </div>
         ) : (
           filteredPoolRoles.map((role) => {
@@ -421,19 +423,19 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                   <div className="pool-item__name">
                     <span>{role.name}</span>
                     {isCompulsory && (
-                      <span title="Company Admin is pinned at Apex">
+                      <span title={t("companies.roles.adminPinnedAtApex")}>
                         <Lock size={12} color="#7c3aed" />
                       </span>
                     )}
                     {role.isCustom && (
                       <span className="role-tag-badge role-tag-badge--custom">
-                        Custom
+                        {t("companies.roles.customTag")}
                       </span>
                     )}
                   </div>
 
                   <div className="pool-item__sub">
-                    <span>{role.scopeLevel === "COMPANY" ? "🏢 Company" : "🚜 Farm"}</span>
+                    <span>{role.scopeLevel === "COMPANY" ? t("companies.roles.companyScope") : t("companies.roles.farmScope")}</span>
                     <span>·</span>
                     {/* Option to show permissions */}
                     <button
@@ -443,9 +445,9 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                         e.stopPropagation();
                         setSelectedRoleForPerms(role);
                       }}
-                      title="Inspect permissions"
+                      title={t("companies.roles.inspectPermissions")}
                     >
-                      <Shield size={11} /> {role.permissionCount} perms
+                      <Shield size={11} /> {t("companies.roles.permsCount", { count: role.permissionCount })}
                     </button>
                   </div>
                 </div>
@@ -457,7 +459,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                       <button
                         type="button"
                         className="hierarchy-micro-btn"
-                        title="Edit custom role"
+                        title={t("companies.roles.editCustomRole")}
                         onClick={() => {
                           setRoleToEdit(role);
                           setCustomRoleDialogOpen(true);
@@ -468,9 +470,9 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                       <button
                         type="button"
                         className="hierarchy-micro-btn"
-                        title="Delete custom role"
+                        title={t("companies.roles.deleteCustomRole")}
                         style={{ color: "#dc2626" }}
-                        onClick={() => handleDeleteCustomRole(role)}
+                        onClick={() => setConfirmingDelete(role)}
                       >
                         <Trash2 size={13} />
                       </button>
@@ -484,7 +486,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                       cursor: isCompulsory || !canManage ? "not-allowed" : "pointer",
                       padding: "0.2rem",
                     }}
-                    title={isActive ? "Active in hierarchy" : "Inactive"}
+                    title={isActive ? t("companies.roles.activeInHierarchy") : t("common.inactive")}
                   >
                     <input
                       type="checkbox"
@@ -509,10 +511,12 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
       <div className="canvas-header">
         <div>
           <h3 className="canvas-header__title">
-            <Layers size={16} /> Authority Hierarchy
+            <Layers size={16} /> {t("companies.roles.hierarchyTitle")}
           </h3>
           <p className="canvas-header__hint">
-            Top = Highest Authority. Link roles with <em>Same Rank</em> to share identical level.
+            {t("companies.roles.hierarchyHintStart")}{" "}
+            <em>{t("companies.roles.sameRank")}</em>{" "}
+            {t("companies.roles.hierarchyHintEnd")}
           </p>
         </div>
 
@@ -525,7 +529,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
               style={{ fontSize: "0.8rem", padding: "0.3rem 0.6rem" }}
             >
               <RotateCcw size={13} style={{ marginRight: "0.25rem" }} />
-              Discard
+              {t("companies.roles.discard")}
             </Button>
             <Button
               variant="primary"
@@ -534,7 +538,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
               style={{ fontSize: "0.8rem", padding: "0.3rem 0.75rem" }}
             >
               <Save size={13} style={{ marginRight: "0.25rem" }} />
-              {isSaving ? "Saving…" : "Save"}
+              {isSaving ? t("companies.roles.saving") : t("common.save")}
             </Button>
           </div>
         )}
@@ -542,8 +546,8 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
 
       {hierarchyItems.length === 0 ? (
         <EmptyState
-          title="No active roles selected"
-          description="Select roles from the catalog to build your company's hierarchy."
+          title={t("companies.roles.noActiveRolesTitle")}
+          description={t("companies.roles.noActiveRolesDescription")}
         />
       ) : (
         <Reorder.Group
@@ -575,11 +579,11 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                 <div className="hierarchy-card__main">
                   <div className="hierarchy-card__drag-handle">
                     {isCompulsory ? (
-                      <span title="Company Admin is pinned at Apex">
+                      <span title={t("companies.roles.adminPinnedAtApex")}>
                         <Lock size={16} color="var(--color-primary, #0284c7)" />
                       </span>
                     ) : (
-                      <span title="Drag to reorder position">
+                      <span title={t("companies.roles.dragToReorder")}>
                         <GripVertical size={18} />
                       </span>
                     )}
@@ -591,7 +595,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                       index === 0 ? "hierarchy-tier-badge--apex" : "",
                       isPeer ? "hierarchy-tier-badge--peer" : "",
                     ].filter(Boolean).join(" ")}
-                    title={`Hierarchy Position #${index + 1}`}
+                    title={t("companies.roles.hierarchyPosition", { position: index + 1 })}
                   >
                     {index === 0 ? "👑" : isPeer ? "🔗" : `#${index + 1}`}
                   </div>
@@ -600,11 +604,11 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                     <h4 className="hierarchy-card__name">
                       <span>{item.role.name}</span>
                       <span className="role-tag-badge role-tag-badge--scope">
-                        {item.role.scopeLevel === "COMPANY" ? "🏢 Company" : "🚜 Farm"}
+                        {item.role.scopeLevel === "COMPANY" ? t("companies.roles.companyScope") : t("companies.roles.farmScope")}
                       </span>
                       {isCustom && (
                         <span className="role-tag-badge role-tag-badge--custom">
-                          ✨ Custom
+                          ✨ {t("companies.roles.customTag")}
                         </span>
                       )}
                     </h4>
@@ -612,7 +616,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                     {isPeer && prevItem && (
                       <div className="hierarchy-card__peer-indicator">
                         <Link2 size={11} />
-                        Peer with {prevItem.role.name}
+                        {t("companies.roles.peerWith", { name: prevItem.role.name })}
                       </div>
                     )}
                   </div>
@@ -626,19 +630,19 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                       type="button"
                       className="role-perms-btn"
                       onClick={() => setSelectedRoleForPerms(item.role)}
-                      title="Inspect permissions"
+                      title={t("companies.roles.inspectPermissions")}
                     >
                       <Shield size={11} />
-                      {item.role.permissionCount} perms
+                      {t("companies.roles.permsCount", { count: item.role.permissionCount })}
                     </button>
 
                     {/* Smoothed Rank Preview Pill */}
                     <div
                       className="hierarchy-rank-pill"
-                      title={`Auto-calculated rank: ${calculatedRank}`}
+                      title={t("companies.roles.autoRankLabel", { rank: calculatedRank })}
                     >
                       <Sparkles size={11} />
-                      Rank <strong>{calculatedRank}</strong>
+                      {t("companies.roles.rank")} <strong>{calculatedRank}</strong>
                     </div>
                   </div>
 
@@ -656,12 +660,12 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                           ].filter(Boolean).join(" ")}
                           title={
                             isPeer
-                              ? "Separate into its own distinct rank level"
-                              : "Share the same rank with the role above"
+                              ? t("companies.roles.separateRankTitle")
+                              : t("companies.roles.shareRankTitle")
                           }
                         >
                           {isPeer ? <Unlink size={11} /> : <Link2 size={11} />}
-                          <span>{isPeer ? "Unlink" : "Same Rank"}</span>
+                          <span>{isPeer ? t("companies.roles.unlink") : t("companies.roles.sameRank")}</span>
                         </button>
                       )}
 
@@ -671,8 +675,8 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                         className="hierarchy-micro-btn"
                         onClick={() => handleMove(index, "up")}
                         disabled={index <= 1}
-                        title="Move Up"
-                        aria-label="Move Up"
+                        title={t("companies.roles.moveUp")}
+                        aria-label={t("companies.roles.moveUp")}
                       >
                         <ChevronUp size={15} />
                       </button>
@@ -681,8 +685,8 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                         className="hierarchy-micro-btn"
                         onClick={() => handleMove(index, "down")}
                         disabled={index >= hierarchyItems.length - 1}
-                        title="Move Down"
-                        aria-label="Move Down"
+                        title={t("companies.roles.moveDown")}
+                        aria-label={t("companies.roles.moveDown")}
                       >
                         <ChevronDown size={15} />
                       </button>
@@ -693,8 +697,8 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                         className="hierarchy-micro-btn"
                         onClick={() => handleRemoveRole(item.id)}
                         style={{ color: "#dc2626" }}
-                        title="Remove role from company hierarchy"
-                        aria-label="Remove Role"
+                        title={t("companies.roles.removeRoleTitle")}
+                        aria-label={t("companies.roles.removeRoleLabel")}
                       >
                         <Trash2 size={14} />
                       </button>
@@ -712,8 +716,8 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
   return (
     <div className="roles-config-container">
       <Panel
-        title="Roles & Hierarchy Studio"
-        eyebrow="Enterprise Access Control"
+        title={t("companies.roles.studioTitle")}
+        eyebrow={t("companies.roles.studioEyebrow")}
         actions={
           canManage ? (
             <div className="roles-header-actions">
@@ -725,21 +729,21 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                 }}
               >
                 <Plus size={14} style={{ marginRight: "0.25rem" }} />
-                Add Custom Role
+                {t("companies.roles.addCustomRole")}
               </Button>
               <Button
                 variant="secondary"
                 disabled={isSaving}
                 onClick={() => handleBulkSelect(true)}
               >
-                Select All
+                {t("companies.roles.selectAll")}
               </Button>
               <Button
                 variant="ghost"
                 disabled={isSaving}
                 onClick={() => handleBulkSelect(false)}
               >
-                Reset to Apex
+                {t("companies.roles.resetToApex")}
               </Button>
             </div>
           ) : null
@@ -749,28 +753,28 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
         <div className="roles-toolbar">
           <div className="roles-toolbar__stats">
             <div>
-              <span className="roles-toolbar__stat-label">Hierarchy</span>
+              <span className="roles-toolbar__stat-label">{t("companies.roles.statHierarchy")}</span>
               <span className="roles-toolbar__stat-val">
-                {enabledCount} <span className="roles-toolbar__stat-sub">/ {totalCount} active</span>
+                {enabledCount} <span className="roles-toolbar__stat-sub">{t("companies.roles.activeCountTotal", { total: totalCount })}</span>
               </span>
             </div>
             <div className="roles-toolbar__divider" />
             <div>
-              <span className="roles-toolbar__stat-label">Composition</span>
+              <span className="roles-toolbar__stat-label">{t("companies.roles.statComposition")}</span>
               <div style={{ display: "flex", gap: "0.35rem", marginTop: "0.2rem" }}>
                 <span className="role-tag-badge role-tag-badge--standard">
-                  🛡️ {standardRolesCount} Standard
+                  🛡️ {standardRolesCount} {t("companies.roles.standardWord")}
                 </span>
                 <span className="role-tag-badge role-tag-badge--custom">
-                  ✨ {customRolesCount} Custom
+                  ✨ {customRolesCount} {t("companies.roles.customWord")}
                 </span>
               </div>
             </div>
             <div className="roles-toolbar__divider" />
             <div>
-              <span className="roles-toolbar__stat-label">Apex Authority</span>
+              <span className="roles-toolbar__stat-label">{t("companies.roles.statApexAuthority")}</span>
               <span style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--ink, #0f172a)", display: "flex", alignItems: "center", gap: "0.35rem", marginTop: "0.15rem" }}>
-                Company Admin <span className="role-tag-badge role-tag-badge--accent">🔒 Apex</span>
+                {t("companies.roles.companyAdmin")} <span className="role-tag-badge role-tag-badge--accent">🔒 {t("companies.roles.apex")}</span>
               </span>
             </div>
           </div>
@@ -784,7 +788,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
             onClick={() => setViewMode("canvas")}
           >
             <Layers size={14} />
-            Hierarchy Canvas ({hierarchyItems.length})
+            {t("companies.roles.canvasView", { count: hierarchyItems.length })}
           </button>
           <button
             type="button"
@@ -792,7 +796,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
             onClick={() => setViewMode("catalog")}
           >
             <LayoutGrid size={14} />
-            Roles Catalog ({filteredPoolRoles.length})
+            {t("companies.roles.catalogView", { count: filteredPoolRoles.length })}
           </button>
           <button
             type="button"
@@ -800,7 +804,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
             onClick={() => setViewMode("split")}
           >
             <Columns size={14} />
-            Split Studio
+            {t("companies.roles.splitStudio")}
           </button>
         </div>
 
@@ -824,9 +828,9 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
         {isDirty && (
           <div className="hierarchy-save-bar">
             <div className="hierarchy-save-bar__info">
-              <span className="hierarchy-save-bar__badge">Unsaved</span>
+              <span className="hierarchy-save-bar__badge">{t("companies.roles.unsaved")}</span>
               <span className="hierarchy-save-bar__text">
-                {hierarchyItems.length} active roles positioned. Smoothed ranks calculated.
+                {t("companies.roles.saveBarText", { count: hierarchyItems.length })}
               </span>
             </div>
 
@@ -837,7 +841,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                 disabled={isSaving}
                 style={{ color: "#cbd5e1", borderColor: "rgba(255,255,255,0.2)" }}
               >
-                Discard
+                {t("companies.roles.discard")}
               </Button>
               <Button
                 variant="primary"
@@ -845,7 +849,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                 disabled={isSaving}
               >
                 <Save size={14} style={{ marginRight: "0.35rem" }} />
-                {isSaving ? "Saving…" : "Save Hierarchy"}
+                {isSaving ? t("companies.roles.saving") : t("companies.roles.saveHierarchy")}
               </Button>
             </div>
           </div>
@@ -872,9 +876,21 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
           onSaved={() => {
             setCustomRoleDialogOpen(false);
             setRoleToEdit(null);
-            notify("success", roleToEdit ? "Custom role updated." : "Custom role created.");
+            notify("success", roleToEdit ? t("companies.roles.updateSuccess") : t("companies.roles.createSuccess"));
             configResource.reload();
           }}
+        />
+      )}
+
+      {/* Delete Custom Role Confirmation */}
+      {confirmingDelete && (
+        <ConfirmDialog
+          title={t("companies.roles.deleteConfirmTitle")}
+          description={t("companies.roles.deleteConfirmDescription", { name: confirmingDelete.name })}
+          confirmLabel={t("companies.roles.deleteConfirmLabel")}
+          confirmVariant="danger"
+          onConfirm={() => void handleDeleteCustomRole(confirmingDelete)}
+          onClose={() => setConfirmingDelete(null)}
         />
       )}
     </div>

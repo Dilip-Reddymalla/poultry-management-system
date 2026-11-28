@@ -69,6 +69,10 @@ describe("API contract", () => {
     expect(Array.isArray(response.body.errors.email)).toBe(true);
     expect(Array.isArray(response.body.errors.password)).toBe(true);
     expect(Array.isArray(response.body.formErrors)).toBe(true);
+    // S2: stable rule codes alongside the human messages, so the client can
+    // render localized per-field errors.
+    expect(response.body.errorCodes.email).toContain("REQUIRED");
+    expect(response.body.errorCodes.password).toContain("REQUIRED");
   });
 
   it("returns resolved permissions and a designation object from /auth/me", async () => {

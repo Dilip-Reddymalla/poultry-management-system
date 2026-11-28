@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   X,
   AlertTriangle,
@@ -26,6 +27,7 @@ export function SystemErrorInspectorModal({
   onClose,
   onResolved,
 }: SystemErrorInspectorModalProps): React.ReactElement | null {
+  const { t } = useTranslation();
   const [copiedTrace, setCopiedTrace] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
   const [resolving, setResolving] = useState(false);
@@ -146,7 +148,7 @@ export function SystemErrorInspectorModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close error inspector"
+            aria-label={t("auditLogs.inspector.closeAriaLabel")}
             style={{
               background: "transparent",
               border: "none",
@@ -203,21 +205,21 @@ export function SystemErrorInspectorModal({
                   marginBottom: "0.75rem",
                 }}
               >
-                <User size={14} /> Initiated By (Culprit Context)
+                <User size={14} /> {t("auditLogs.inspector.initiatedBy")}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.86rem", wordBreak: "break-word" }}>
                 <div>
-                  <span style={{ color: "var(--ink-soft, #64748b)" }}>User: </span>
-                  <strong>{errorItem.userName || (errorItem.userId ? "Authenticated User" : "Anonymous / Unauthenticated")}</strong>
+                  <span style={{ color: "var(--ink-soft, #64748b)" }}>{t("auditLogs.inspector.userLabel")} </span>
+                  <strong>{errorItem.userName || (errorItem.userId ? t("auditLogs.inspector.authenticatedUser") : t("auditLogs.inspector.anonymousUnauthenticated"))}</strong>
                 </div>
                 {errorItem.userEmail && (
                   <div>
-                    <span style={{ color: "var(--ink-soft, #64748b)" }}>Email: </span>
+                    <span style={{ color: "var(--ink-soft, #64748b)" }}>{t("auditLogs.inspector.emailLabel")} </span>
                     <code style={{ wordBreak: "break-all" }}>{errorItem.userEmail}</code>
                   </div>
                 )}
                 <div>
-                  <span style={{ color: "var(--ink-soft, #64748b)" }}>Role: </span>
+                  <span style={{ color: "var(--ink-soft, #64748b)" }}>{t("auditLogs.inspector.roleLabel")} </span>
                   <span
                     style={{
                       background: "rgba(37, 99, 235, 0.12)",
@@ -229,12 +231,12 @@ export function SystemErrorInspectorModal({
                       display: "inline-block",
                     }}
                   >
-                    {errorItem.userRole || "GUEST / UNASSIGNED"}
+                    {errorItem.userRole || t("auditLogs.inspector.guestUnassigned")}
                   </span>
                 </div>
                 {errorItem.userId && (
                   <div style={{ fontSize: "0.78rem", color: "var(--ink-soft, #64748b)" }}>
-                    User ID: <code style={{ wordBreak: "break-all" }}>{errorItem.userId}</code>
+                    {t("auditLogs.inspector.userIdLabel")} <code style={{ wordBreak: "break-all" }}>{errorItem.userId}</code>
                   </div>
                 )}
               </div>
@@ -261,20 +263,20 @@ export function SystemErrorInspectorModal({
                   marginBottom: "0.75rem",
                 }}
               >
-                <MapPin size={14} /> Farm Location & Network
+                <MapPin size={14} /> {t("auditLogs.inspector.farmLocationNetwork")}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.86rem", wordBreak: "break-word" }}>
                 <div>
-                  <span style={{ color: "var(--ink-soft, #64748b)" }}>Company: </span>
-                  <span>{errorItem.companyName || "Global / System"}</span>
+                  <span style={{ color: "var(--ink-soft, #64748b)" }}>{t("auditLogs.inspector.companyLabel")} </span>
+                  <span>{errorItem.companyName || t("auditLogs.inspector.globalSystem")}</span>
                 </div>
                 <div>
-                  <span style={{ color: "var(--ink-soft, #64748b)" }}>Farm: </span>
-                  <span>{errorItem.farmName || "System Scope"}</span>
+                  <span style={{ color: "var(--ink-soft, #64748b)" }}>{t("auditLogs.inspector.farmLabel")} </span>
+                  <span>{errorItem.farmName || t("auditLogs.inspector.systemScope")}</span>
                 </div>
                 <div>
-                  <span style={{ color: "var(--ink-soft, #64748b)" }}>Client IP: </span>
-                  <code>{errorItem.ipAddress || "Unknown"}</code>
+                  <span style={{ color: "var(--ink-soft, #64748b)" }}>{t("auditLogs.inspector.clientIpLabel")} </span>
+                  <code>{errorItem.ipAddress || t("auditLogs.inspector.unknown")}</code>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                   <Clock size={13} style={{ color: "var(--ink-soft)" }} />
@@ -307,18 +309,18 @@ export function SystemErrorInspectorModal({
                 marginBottom: "0.5rem",
               }}
             >
-              <Globe size={14} /> Request Correlation & Parameters
+              <Globe size={14} /> {t("auditLogs.inspector.requestCorrelation")}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", fontSize: "0.84rem" }}>
               {errorItem.requestId && (
                 <div>
-                  <span style={{ color: "var(--ink-soft)" }}>Request ID: </span>
+                  <span style={{ color: "var(--ink-soft)" }}>{t("auditLogs.inspector.requestIdLabel")} </span>
                   <code style={{ wordBreak: "break-all" }}>#{errorItem.requestId}</code>
                 </div>
               )}
               {errorItem.userAgent && (
                 <div style={{ width: "100%", wordBreak: "break-all" }}>
-                  <span style={{ color: "var(--ink-soft)" }}>Device / User-Agent: </span>
+                  <span style={{ color: "var(--ink-soft)" }}>{t("auditLogs.inspector.userAgentLabel")} </span>
                   <span style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>{errorItem.userAgent}</span>
                 </div>
               )}
@@ -328,7 +330,7 @@ export function SystemErrorInspectorModal({
             {errorItem.queryParams && Object.keys(errorItem.queryParams).length > 0 && (
               <div style={{ marginTop: "0.75rem" }}>
                 <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--ink-soft)" }}>
-                  Query Parameters:
+                  {t("auditLogs.inspector.queryParameters")}
                 </span>
                 <pre
                   style={{
@@ -352,7 +354,7 @@ export function SystemErrorInspectorModal({
             {errorItem.requestBody && Object.keys(errorItem.requestBody).length > 0 && (
               <div style={{ marginTop: "0.75rem" }}>
                 <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--ink-soft)" }}>
-                  Payload (Sanitized):
+                  {t("auditLogs.inspector.payload")}
                 </span>
                 <pre
                   style={{
@@ -395,7 +397,7 @@ export function SystemErrorInspectorModal({
                   color: "var(--ink-soft, #64748b)",
                 }}
               >
-                <Terminal size={14} /> Server Stack Trace
+                <Terminal size={14} /> {t("auditLogs.inspector.stackTrace")}
               </div>
               {errorItem.stackTrace && (
                 <button
@@ -416,7 +418,7 @@ export function SystemErrorInspectorModal({
                   }}
                 >
                   {copiedTrace ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
-                  {copiedTrace ? "Copied" : "Copy Trace"}
+                  {copiedTrace ? t("auditLogs.inspector.copied") : t("auditLogs.inspector.copyTrace")}
                 </button>
               )}
             </div>
@@ -440,7 +442,7 @@ export function SystemErrorInspectorModal({
                   {errorItem.stackTrace}
                 </pre>
               ) : (
-                <span style={{ color: "#94a3b8" }}>No server stack trace was recorded for this entry.</span>
+                <span style={{ color: "#94a3b8" }}>{t("auditLogs.inspector.noStackTrace")}</span>
               )}
             </div>
           </div>
@@ -451,21 +453,21 @@ export function SystemErrorInspectorModal({
           <div className="inspector-modal-footer__group">
             <Button variant="secondary" onClick={handleCopyJson}>
               {copiedJson ? <Check size={14} style={{ marginRight: 4 }} /> : <Copy size={14} style={{ marginRight: 4 }} />}
-              {copiedJson ? "Copied Diagnostics" : "Copy Diagnostics"}
+              {copiedJson ? t("auditLogs.inspector.copiedDiagnostics") : t("auditLogs.inspector.copyDiagnostics")}
             </Button>
             {errorItem.resolvedAt ? (
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#16a34a", fontSize: "0.82rem", fontWeight: 600, padding: "0.3rem 0" }}>
-                <CheckCircle size={15} /> Resolved ({new Date(errorItem.resolvedAt).toLocaleTimeString()})
+                <CheckCircle size={15} /> {t("auditLogs.inspector.resolved")} ({new Date(errorItem.resolvedAt).toLocaleTimeString()})
               </span>
             ) : (
               <Button variant="secondary" onClick={() => void handleResolve()} busy={resolving}>
-                Mark as Resolved
+                {t("auditLogs.inspector.markAsResolved")}
               </Button>
             )}
           </div>
 
           <Button variant="primary" onClick={onClose}>
-            Close Inspector
+            {t("auditLogs.inspector.closeInspector")}
           </Button>
         </div>
       </div>

@@ -6,6 +6,32 @@ import { AppError } from "../utils/app-error.js";
 import { logger } from "../config/logger.js";
 import { reportUnhandledServerError } from "../services/unhandled-error.service.js";
 
+// Maps a Zod issue code to a stable, UI-localizable rule code. Keep the values
+// stable — the client renders friendly messages keyed by these codes.
+//
+// `isMissing` indicates the offending field was absent from the request body
+// (undefined), which maps to REQUIRED rather than INVALID_FORMAT. Zod v4 does
+// not expose a reliable `received` on invalid_type issues, so the middleware
+// derives this from the parsed body instead of parsing message text.
+function ruleCodeForIssue(issue: z.ZodIssue, isMissing: boolean): string {
+  switch (issue.code) {
+    case "invalid_type":
+      return isMissing ? "REQUIRED" : "INVALID_FORMAT";
+    case "too_small":
+      return "TOO_SHORT";
+    case "too_big":
+      return "TOO_LONG";
+    case "invalid_value":
+      return "INVALID_OPTION";
+    case "invalid_format":
+      return "INVALID_FORMAT";
+    case "custom":
+      return "CUSTOM";
+    default:
+      return "INVALID_FORMAT";
+  }
+}
+
 // Prisma error codes that represent an expected client-caused outcome. Modules
 // normally translate their own constraint violations into a domain message; this
 // map is the safety net so an untranslated one still reaches the frontend as a
@@ -32,14 +58,34 @@ export const errorMiddleware: ErrorRequestHandler = (
 
   if (err instanceof z.ZodError) {
     // fieldErrors stays under `errors` (unchanged contract); formErrors carries
-    // object-level issues that belong to no single field.
+    // object-level issues that belong to no single field. `errorCodes` maps the
+    // same fields/forms to stable rule codes (REQUIRED, TOO_SHORT, ...) so the
+    // client can render localized messages beside each input.
     const flattened = z.flattenError(err);
+
+    const fieldErrorCodes: Record<string, string[]> = {};
+    const formErrorCodes: string[] = [];
+    const body = req.body as Record<string, unknown> | undefined;
+    for (const issue of err.issues) {
+      const isMissing =
+        issue.path.length > 0 &&
+        (body === undefined || body[String(issue.path[0])] === undefined);
+      const rule = ruleCodeForIssue(issue, isMissing);
+      if (issue.path.length === 0) {
+        formErrorCodes.push(rule);
+      } else {
+        const field = String(issue.path[0]);
+        (fieldErrorCodes[field] ||= []).push(rule);
+      }
+    }
 
     res.status(400).json({
       success: false,
       message: "Validation failed",
       errors: flattened.fieldErrors,
       formErrors: flattened.formErrors,
+      errorCodes: fieldErrorCodes,
+      formErrorCodes,
     });
 
     return;

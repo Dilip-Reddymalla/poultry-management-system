@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import { fetchCompany, fetchFarms } from "../../api/resources.js";
@@ -24,6 +25,7 @@ import { CompanyShiftTimingsTab } from "./CompanyShiftTimingsTab.js";
 
 export function CompanyDetailPage(): React.ReactElement {
   const { id = "" } = useParams();
+  const { t } = useTranslation();
   const { can } = useAuth();
   const { notify } = useToast();
 
@@ -49,8 +51,8 @@ export function CompanyDetailPage(): React.ReactElement {
     return (
       <div className="stack">
         <PageHeader
-          title="Company"
-          back={{ to: "/companies", label: "All companies" }}
+          title={t("companies.detail.title")}
+          back={{ to: "/companies", label: t("companies.detail.allCompanies") }}
         />
         <Panel>
           <CardSkeleton />
@@ -63,12 +65,12 @@ export function CompanyDetailPage(): React.ReactElement {
     return (
       <div className="stack">
         <PageHeader
-          title="Company"
-          back={{ to: "/companies", label: "All companies" }}
+          title={t("companies.detail.title")}
+          back={{ to: "/companies", label: t("companies.detail.allCompanies") }}
         />
         <Panel>
           <ErrorState
-            error={company.error ?? new ApiError(404, "Company not found.")}
+            error={company.error ?? new ApiError(404, t("companies.detail.notFound"))}
             onRetry={company.reload}
           />
         </Panel>
@@ -81,7 +83,7 @@ export function CompanyDetailPage(): React.ReactElement {
       <PageHeader
         eyebrow={record.code}
         title={record.name}
-        back={{ to: "/companies", label: "All companies" }}
+        back={{ to: "/companies", label: t("companies.detail.allCompanies") }}
         actions={
           can("company:update") ? (
             <Button
@@ -90,7 +92,7 @@ export function CompanyDetailPage(): React.ReactElement {
                 setEditing(true);
               }}
             >
-              Edit
+              {t("common.edit")}
             </Button>
           ) : null
         }
@@ -102,41 +104,41 @@ export function CompanyDetailPage(): React.ReactElement {
           className={`button page-tab-nav__btn ${activeTab === "overview" ? "button--primary" : "button--ghost"}`}
           onClick={() => setActiveTab("overview")}
         >
-          Overview & Farms
+          {t("companies.detail.overviewTab")}
         </button>
         <button
           type="button"
           className={`button page-tab-nav__btn ${activeTab === "roles" ? "button--primary" : "button--ghost"}`}
           onClick={() => setActiveTab("roles")}
         >
-          Company Roles
+          {t("companies.detail.rolesTab")}
         </button>
         <button
           type="button"
           className={`button page-tab-nav__btn ${activeTab === "shifts" ? "button--primary" : "button--ghost"}`}
           onClick={() => setActiveTab("shifts")}
         >
-          Default Shift Schedules
+          {t("companies.detail.shiftsTab")}
         </button>
       </div>
 
       {activeTab === "overview" && (
         <>
           <div className="split">
-            <Panel title="Record">
+            <Panel title={t("companies.detail.recordPanel")}>
               <DetailList
                 items={[
                   {
-                    label: "Company code",
+                    label: t("companies.detail.companyCode"),
                     value: <span className="numeric">{record.code}</span>,
                   },
-                  { label: "Name", value: record.name },
+                  { label: t("common.name"), value: record.name },
                   {
-                    label: "Logo",
+                    label: t("companies.detail.logo"),
                     value: record.logoUrl ? (
                       <img
                         src={record.logoUrl}
-                        alt={`${record.name} logo`}
+                        alt={t("companies.detail.logoAlt", { name: record.name })}
                         style={{
                           maxHeight: "36px",
                           maxWidth: "120px",
@@ -146,11 +148,11 @@ export function CompanyDetailPage(): React.ReactElement {
                         }}
                       />
                     ) : (
-                      <span className="text-muted">None (using default app mark)</span>
+                      <span className="text-muted">{t("companies.detail.noLogo")}</span>
                     ),
                   },
                   {
-                    label: "Website",
+                    label: t("companies.detail.website"),
                     value: record.website ? (
                       <a
                         href={record.website.startsWith("http") ? record.website : `https://${record.website}`}
@@ -166,7 +168,7 @@ export function CompanyDetailPage(): React.ReactElement {
                     ),
                   },
                   {
-                    label: "Farms",
+                    label: t("companies.detail.farms"),
                     value: (
                       <span className="numeric">
                         {record.farmCount === undefined
@@ -181,7 +183,7 @@ export function CompanyDetailPage(): React.ReactElement {
           </div>
 
           {can("farm:view") ? (
-            <Panel eyebrow="Sites" title="Farms in this company" bleed>
+            <Panel eyebrow={t("companies.detail.sitesEyebrow")} title={t("companies.detail.farmsTitle")} bleed>
               {farms.loading ? (
                 <div className="panel__pad">
                   <CardSkeleton />
@@ -193,8 +195,8 @@ export function CompanyDetailPage(): React.ReactElement {
               ) : farmList.length === 0 ? (
                 <div className="panel__pad">
                   <EmptyState
-                    title="No farms yet"
-                    description="Add a farm to this company from the farms screen."
+                    title={t("companies.detail.noFarmsTitle")}
+                    description={t("companies.detail.noFarmsDescription")}
                   />
                 </div>
               ) : (
@@ -202,23 +204,23 @@ export function CompanyDetailPage(): React.ReactElement {
                   <table className="table">
                     <thead>
                       <tr>
-                        <th scope="col">Code</th>
-                        <th scope="col">Farm</th>
-                        <th scope="col">Status</th>
+                        <th scope="col">{t("companies.detail.codeColumn")}</th>
+                        <th scope="col">{t("common.farm")}</th>
+                        <th scope="col">{t("common.status")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {farmList.map((farm) => (
                         <tr key={farm.id}>
-                          <td className="numeric" data-label="Code">
+                          <td className="numeric" data-label={t("companies.detail.codeColumn")}>
                             {farm.code}
                           </td>
-                          <td data-label="Farm">
+                          <td data-label={t("common.farm")}>
                             <Link className="table__link" to={`/farms/${farm.id}`}>
                               {farm.name}
                             </Link>
                           </td>
-                          <td data-label="Status">
+                          <td data-label={t("common.status")}>
                             <StatusTag status={farm.status} />
                           </td>
                         </tr>
@@ -244,7 +246,7 @@ export function CompanyDetailPage(): React.ReactElement {
           onSaved={(updated) => {
             company.replace(updated);
             setEditing(false);
-            notify("success", "Company updated.");
+            notify("success", t("companies.detail.updateSuccess"));
           }}
         />
       ) : null}

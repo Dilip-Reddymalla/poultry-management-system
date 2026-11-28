@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { listSessions, revokeSession, logoutAll, type SessionInfo } from "../../api/auth.js";
 import { useToast } from "../../components/use-toast.js";
 import { Button } from "../../components/ui.js";
@@ -8,6 +9,7 @@ import { Button } from "../../components/ui.js";
  * individual sessions or log out of all devices.
  */
 export function ProfileSessionsPanel(): React.ReactElement {
+  const { t } = useTranslation();
   const { notify } = useToast();
   const [sessions, setSessions] = useState<SessionInfo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -19,7 +21,7 @@ export function ProfileSessionsPanel(): React.ReactElement {
       const res = await listSessions();
       setSessions(res.sessions);
     } catch {
-      notify("error", "Could not load sessions.");
+      notify("error", t("profile.sessions.loadFailed"));
     } finally {
       setLoading(false);
     }
@@ -33,10 +35,10 @@ export function ProfileSessionsPanel(): React.ReactElement {
     setBusyId(id);
     try {
       await revokeSession(id);
-      notify("success", "Session revoked.");
+      notify("success", t("profile.sessions.revoked"));
       await load();
     } catch {
-      notify("error", "Failed to revoke session.");
+      notify("error", t("profile.sessions.revokeFailed"));
     } finally {
       setBusyId(null);
     }
@@ -46,10 +48,10 @@ export function ProfileSessionsPanel(): React.ReactElement {
     setBusyId("*");
     try {
       await logoutAll();
-      notify("success", "Logged out of all sessions.");
+      notify("success", t("profile.sessions.logoutAllSuccess"));
       await load();
     } catch {
-      notify("error", "Failed to log out of all sessions.");
+      notify("error", t("profile.sessions.logoutAllFailed"));
     } finally {
       setBusyId(null);
     }
@@ -64,18 +66,17 @@ export function ProfileSessionsPanel(): React.ReactElement {
   return (
     <section className="ph-section">
       <div className="ph-section__header">
-        <h2 className="ph-section__title">Active sessions</h2>
+        <h2 className="ph-section__title">{t("profile.sessions.title")}</h2>
         <p className="ph-section__sub">
-          Devices currently signed in to this account. Revoke any session you no
-          longer recognize.
+          {t("profile.sessions.subtitle")}
         </p>
       </div>
 
       <div className="stack" style={{ gap: "0.75rem" }}>
         {loading ? (
-          <p className="muted">Loading sessions…</p>
+          <p className="muted">{t("profile.sessions.loading")}</p>
         ) : sessions.length === 0 ? (
-          <p className="muted">No active sessions.</p>
+          <p className="muted">{t("profile.sessions.none")}</p>
         ) : (
           sessions.map((s) => (
             <div
@@ -93,10 +94,13 @@ export function ProfileSessionsPanel(): React.ReactElement {
             >
               <div>
                 <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>
-                  🖥️ {s.deviceName ?? "Unknown device"}
+                  🖥️ {s.deviceName ?? t("profile.sessions.unknownDevice")}
                 </div>
                 <div className="muted" style={{ fontSize: "0.75rem" }}>
-                  Signed in {formatDate(s.createdAt)} · Expires {formatDate(s.expiresAt)}
+                  {t("profile.sessions.meta", {
+                    signedIn: formatDate(s.createdAt),
+                    expires: formatDate(s.expiresAt),
+                  })}
                 </div>
               </div>
               <Button
@@ -104,7 +108,7 @@ export function ProfileSessionsPanel(): React.ReactElement {
                 onClick={() => handleRevoke(s.id)}
                 busy={busyId === s.id}
               >
-                Revoke
+                {t("profile.sessions.revoke")}
               </Button>
             </div>
           ))
@@ -112,7 +116,7 @@ export function ProfileSessionsPanel(): React.ReactElement {
 
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
           <Button variant="secondary" onClick={handleLogoutAll} busy={busyId === "*"}>
-            Log out of all sessions
+            {t("profile.sessions.logoutAll")}
           </Button>
         </div>
       </div>

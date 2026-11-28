@@ -1,4 +1,5 @@
 import type { SnapshotPreviewData } from "./attendance-dashboard-types.js";
+import { useTranslation } from "react-i18next";
 
 export function SnapshotPreviewModal({
   preview,
@@ -7,6 +8,7 @@ export function SnapshotPreviewModal({
   preview: SnapshotPreviewData | null;
   onClose: () => void;
 }): React.ReactElement | null {
+  const { t } = useTranslation();
   if (!preview) return null;
 
   return (
@@ -40,7 +42,7 @@ export function SnapshotPreviewModal({
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
           <h3 id="snapshot-modal-title" style={{ fontSize: "1.1rem", margin: 0 }}>
-            {preview.title ?? (preview.score != null ? "Face Verification Snapshot" : "Profile Photo")}
+            {preview.title ?? (preview.score != null ? t("attendance.snapshot.faceSnapshot") : t("attendance.snapshot.profilePhoto"))}
           </h3>
           <button
             type="button"
@@ -54,7 +56,7 @@ export function SnapshotPreviewModal({
         <div style={{ textAlign: "center", marginBottom: "1rem" }}>
           <img
             src={preview.url}
-            alt={`Face snapshot of ${preview.name}`}
+            alt={t("attendance.snapshot.faceAlt", { name: preview.name })}
             style={{
               width: "100%",
               maxHeight: "320px",
@@ -65,7 +67,7 @@ export function SnapshotPreviewModal({
           />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.85rem" }}>
-          <span><strong>Person:</strong> {preview.name}</span>
+          <span><strong>{t("attendance.snapshot.person")}</strong> {preview.name}</span>
           {preview.score != null && (
             <span style={{ color: "var(--moss)", fontWeight: 600 }}>
               Confidence: {Math.round(preview.score)}%

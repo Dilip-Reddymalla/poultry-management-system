@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../../api/client.js";
 import {
@@ -55,6 +56,7 @@ export function WorkerFormDialog({
   onClose,
   onSaved,
 }: WorkerFormDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const editing = worker !== null;
 
   const [form, setForm] = useState<FormState>(() =>
@@ -130,11 +132,11 @@ export function WorkerFormDialog({
 
   return (
     <Dialog
-      title={editing ? "Edit worker" : "Add worker"}
+      title={editing ? t("workers.form.editTitle") : t("workers.form.addTitle")}
       description={
         editing
-          ? "Worker ID, farm and status are managed elsewhere."
-          : "Workers are recorded for attendance only. They never get a login."
+          ? t("workers.form.editDescription")
+          : t("workers.form.addDescription")
       }
       onClose={onClose}
     >
@@ -145,9 +147,9 @@ export function WorkerFormDialog({
         {editing ? null : (
           <TextField
             id="worker-id"
-            label="Worker ID"
+            label={t("workers.workerID")}
             value={form.workerId}
-            hint="The number on their card, for example WRK-021."
+            hint={t("workers.form.workerIdHint")}
             errors={error?.fieldErrors.workerId}
             onChange={field("workerId")}
           />
@@ -155,24 +157,24 @@ export function WorkerFormDialog({
 
         {editing ? null : farms.loading ? (
           <p className="field__hint">
-            <Spinner label="Loading farms" /> Loading farms…
+            <Spinner label={t("workers.form.loadingFarms")} /> {t("workers.form.loadingFarms")}
           </p>
         ) : (
           <SelectField
             id="worker-farm"
-            label="Farm"
+            label={t("common.farm")}
             required
             disabled={soleFarmId !== ""}
             value={effectiveFarmId}
             hint={
               soleFarmId
-                ? "Workers are added to your farm."
-                : "The farm this worker belongs to. It cannot be changed later."
+                ? t("workers.form.soleFarmHint")
+                : t("workers.form.farmHint")
             }
             errors={error?.fieldErrors.farmId}
             onChange={field("farmId")}
           >
-            <option value="">Select a farm</option>
+            <option value="">{t("workers.form.selectFarm")}</option>
             {farmOptions.map((farm) => (
               <option key={farm.id} value={farm.id}>
                 {farm.code} — {farm.name}
@@ -183,7 +185,7 @@ export function WorkerFormDialog({
 
         <TextField
           id="worker-name"
-          label="Full name"
+          label={t("workers.form.fullName")}
           required
           value={form.name}
           errors={error?.fieldErrors.name}
@@ -192,25 +194,25 @@ export function WorkerFormDialog({
 
         <PhoneField
           id="worker-phone"
-          label="Phone number"
+          label={t("common.phone")}
           value={form.phone}
-          hint="Optional. For contact only — workers do not sign in."
+          hint={t("workers.form.phoneHint")}
           errors={error?.fieldErrors.phone}
           onChange={(val) => setForm((curr) => ({ ...curr, phone: val }))}
         />
 
         <CameraPhotoInput
-          label="Worker Face Photo (Live / Upload)"
+          label={t("workers.form.photoLabel")}
           currentPhotoUrl={(worker as any)?.photoUrl}
           onChange={(file) => setPhotoFile(file)}
         />
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={busy}>
-            {editing ? "Save changes" : "Add worker"}
+            {editing ? t("workers.form.saveChanges") : t("workers.form.addTitle")}
           </Button>
         </div>
       </form>

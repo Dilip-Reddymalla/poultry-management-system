@@ -21,6 +21,7 @@ import type {
   PersonType,
 } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
+import { useTranslation } from "react-i18next";
 import { getCurrentShift } from "../../lib/shift-timing.js";
 import {
   getLastSelectedFarmId,
@@ -59,6 +60,7 @@ export function AttendanceEntryDialog({
   onSaved,
 }: AttendanceEntryDialogProps): React.ReactElement {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const pickFarm =
     user?.scope.level === "COMPANY" || user?.scope.level === "GLOBAL";
 
@@ -167,7 +169,7 @@ export function AttendanceEntryDialog({
       setError(
         new ApiError(
           0,
-          "⛔ Attendance Blocked: Location could not be acquired via GPS or IP Fallback. Please check connection and allow location access.",
+          t("attendance.entry.locationBlocked"),
         ),
       );
       return;
@@ -202,7 +204,7 @@ export function AttendanceEntryDialog({
       setError(
         caught instanceof ApiError
           ? caught
-          : new ApiError(0, "Something went wrong."),
+          : new ApiError(0, t("attendance.entry.somethingWrong")),
       );
     } finally {
       setBusy(false);
@@ -211,8 +213,8 @@ export function AttendanceEntryDialog({
 
   return (
     <Dialog
-      title="Record attendance"
-      description="Record attendance with GPS location. Shift determines uniqueness."
+      title={t("attendance.recordAttendance")}
+      description={t("attendance.entry.description")}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -235,7 +237,7 @@ export function AttendanceEntryDialog({
 
         <TextField
           id="attendance-date"
-          label="Date"
+          label={t("attendance.date")}
           type="date"
           required
           value={date}
@@ -255,15 +257,15 @@ export function AttendanceEntryDialog({
         {pickFarm && !soleFarmId ? (
           farms.loading ? (
             <p className="field__hint">
-              <Spinner label="Loading farms" /> Loading farms…
+              <Spinner label={t("attendance.entry.loadingFarms")} /> {t("attendance.entry.loadingFarms")}
             </p>
           ) : (
             <SelectField
               id="attendance-farm"
-              label="Farm"
+              label={t("common.farm")}
               required
               value={farmId}
-              hint="Pick the farm, then the person on it."
+              hint={t("attendance.entry.pickFarmHint")}
               onChange={(event) => {
                 const val = event.target.value;
                 setChosenFarmId(val);
@@ -271,7 +273,7 @@ export function AttendanceEntryDialog({
                 setPersonId("");
               }}
             >
-              <option value="">Select a farm</option>
+              <option value="">{t("attendance.entry.selectFarm")}</option>
               {farmOptions.map((farm) => (
                 <option key={farm.id} value={farm.id}>
                   {farm.code} — {farm.name}
@@ -283,30 +285,30 @@ export function AttendanceEntryDialog({
 
         <SelectField
           id="attendance-shed"
-          label="Shed"
+          label={t("attendance.shed")}
           value={shedId}
-          hint="Optional. Pick the shed this person is working in."
+          hint={t("attendance.entry.shedHint")}
           disabled={farmId === "" || sheds.loading}
           onChange={(event) => setShedId(event.target.value)}
         >
-          <option value="">No specific shed / General</option>
+          <option value="">{t("attendance.entry.noSpecificShed")}</option>
           {(sheds.data ?? [])
             .filter((s) => s.status !== "INACTIVE")
             .map((shed) => (
             <option key={shed.id} value={shed.id}>
               {shed.number.toLowerCase().includes("ac room")
-                ? "❄️ AC Room"
+                ? t("attendance.acRoom")
                 : shed.number.toLowerCase().startsWith("shed")
                 ? shed.number.replace("-", " ")
-                : `Shed ${shed.number}`}
-              {shed.status === "OCCUPIED" ? " (Occupied)" : ""}
+                : t("attendance.shedNumber", { number: shed.number })}
+              {shed.status === "OCCUPIED" ? t("attendance.entry.occupied") : ""}
             </option>
           ))}
         </SelectField>
 
         <div className="field">
-          <span className="field__label">Person</span>
-          <div className="segmented" role="group" aria-label="Person type">
+          <span className="field__label">{t("attendance.person")}</span>
+          <div className="segmented" role="group" aria-label={t("attendance.entry.personTypeAria")}>
             {PERSON_TABS.map((tab) => (
               <button
                 key={tab.type}
@@ -321,7 +323,7 @@ export function AttendanceEntryDialog({
                   switchType(tab.type);
                 }}
               >
-                {tab.label}
+                {tab.type === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker")}
               </button>
             ))}
           </div>
@@ -329,9 +331,9 @@ export function AttendanceEntryDialog({
 
         <TextField
           id="attendance-search"
-          label="Search person"
+          label={t("attendance.entry.searchPerson")}
           value={search}
-          placeholder="Type name or code..."
+          placeholder={t("attendance.entry.typeNameOrCode")}
           disabled={farmId === ""}
           onChange={(event) => setSearch(event.target.value)}
         />
@@ -340,26 +342,25 @@ export function AttendanceEntryDialog({
 
         {peopleLoading ? (
           <p className="field__hint">
-            <Spinner label="Loading people" /> Loading{" "}
-            {personType === "EMPLOYEE" ? "employees" : "workers"}…
+            <Spinner label={t("attendance.entry.loadingPeopleLabel")} /> {t("attendance.entry.loadingPeople", { type: personType === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker") })}
           </p>
         ) : (
           <SelectField
             id="attendance-person"
-            label={personType === "EMPLOYEE" ? "Employee" : "Worker"}
+            label={personType === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker")}
             required
             value={personId}
             errors={
               missingPerson
-                ? ["Pick who this record is for."]
+                ? [t("attendance.entry.pickWho")]
                 : (error?.fieldErrors?.employeeId ??
                   error?.fieldErrors?.workerId)
             }
             hint={
               farmId === ""
-                ? "Choose a farm first."
+                ? t("attendance.entry.chooseFarmFirst")
                 : people.length === 0
-                  ? "No available unrecorded people match."
+                  ? t("attendance.entry.noPeopleMatch")
                   : undefined
             }
             disabled={farmId === "" || people.length === 0}
@@ -369,7 +370,7 @@ export function AttendanceEntryDialog({
             }}
           >
             <option value="">
-              Select {personType === "EMPLOYEE" ? "an employee" : "a worker"}
+              {t("attendance.entry.selectPerson", { type: personType === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker") })}
             </option>
             {people.map((person) => (
               <option key={person.id} value={person.id}>
@@ -387,9 +388,9 @@ export function AttendanceEntryDialog({
 
         <TextField
           id="attendance-notes"
-          label="Notes"
+          label={t("attendance.entry.notes")}
           value={notes}
-          hint="Optional. A short reason for leave or a half day, for example."
+          hint={t("attendance.entry.notesHint")}
           errors={error?.fieldErrors?.notes}
           onChange={(event) => {
             setNotes(event.target.value);
@@ -398,7 +399,7 @@ export function AttendanceEntryDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button
             type="submit"
@@ -406,7 +407,7 @@ export function AttendanceEntryDialog({
             busy={busy || locationLoading}
             disabled={busy || locationLoading || latitude === null || longitude === null || (latitude === 0 && longitude === 0)}
           >
-            Save record
+            {t("attendance.entry.saveRecord")}
           </Button>
         </div>
       </form>

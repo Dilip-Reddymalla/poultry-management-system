@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiError } from "../../api/client.js";
 import {
   fetchCompanyShiftTimings,
@@ -24,6 +25,7 @@ interface CompanyShiftTimingsTabProps {
 }
 
 export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProps): React.ReactElement {
+  const { t } = useTranslation();
   const { can } = useAuth();
   const { notify } = useToast();
   const canManage = can("company:update");
@@ -60,11 +62,11 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
   return (
     <div className="stack" style={{ gap: "1.5rem" }}>
       <Panel
-        title="Company Default Shift Schedule"
-        eyebrow="Organization Defaults"
+        title={t("companies.shiftTimings.panelTitle")}
+        eyebrow={t("companies.shiftTimings.panelEyebrow")}
       >
         <p style={{ color: "var(--ink-muted, #64748b)", fontSize: "0.875rem", marginBottom: "1.25rem" }}>
-          Establish organization-wide standard shift hours. All farms belonging to this company will automatically use these hours unless individually customized.
+          {t("companies.shiftTimings.introText")}
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: "1rem" }}>
@@ -115,20 +117,20 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
                           : "var(--ink-muted, #64748b)",
                       }}
                     >
-                      {disabled ? "Disabled" : isCustom ? "Company Standard" : "System Preset"}
+                      {disabled ? t("companies.shiftTimings.disabled") : isCustom ? t("companies.shiftTimings.companyStandard") : t("companies.shiftTimings.systemPreset")}
                     </span>
                   </div>
 
                   <div style={{ margin: "1rem 0 0.5rem" }}>
                     <span style={{ fontSize: "0.75rem", color: "var(--ink-muted, #64748b)", textTransform: "uppercase", letterSpacing: "0.04em", display: "block" }}>
-                      Operating Window
+                      {t("companies.shiftTimings.operatingWindow")}
                     </span>
                     <strong style={{ fontSize: "1.1rem", color: "var(--ink, #1e293b)" }}>
                       {item.timeRange}
                     </strong>
                     {item.crossesMidnight && (
                       <span style={{ display: "block", fontSize: "0.72rem", color: "var(--clay, #d97706)", marginTop: "2px" }}>
-                        🌙 Crosses midnight boundary
+                        🌙 {t("companies.shiftTimings.crossesMidnight")}
                       </span>
                     )}
                   </div>
@@ -149,7 +151,7 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
                       variant="secondary"
                       onClick={() => setEditingShift(item)}
                     >
-                      Edit Standard
+                      {t("companies.shiftTimings.editStandard")}
                     </Button>
                   )}
                 </div>
@@ -167,7 +169,7 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
           onClose={() => setEditingShift(null)}
           onSaved={() => {
             setEditingShift(null);
-            notify("success", "Company standard shift timing updated.");
+            notify("success", t("companies.shiftTimings.updateSuccess"));
             timingsResource.reload();
           }}
         />
@@ -189,6 +191,7 @@ function CompanyShiftTimingDialog({
   onClose,
   onSaved,
 }: CompanyShiftTimingDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const [label, setLabel] = useState(item.label);
   const [startHour, setStartHour] = useState(item.startHour);
   const [startMinute, setStartMinute] = useState(item.startMinute);
@@ -247,7 +250,7 @@ function CompanyShiftTimingDialog({
       });
       onSaved();
     } catch (caught) {
-      setError(caught instanceof ApiError ? caught : new ApiError(0, "Failed to update shift timing."));
+      setError(caught instanceof ApiError ? caught : new ApiError(0, t("companies.shiftTimings.updateFailed")));
     } finally {
       setBusy(false);
     }
@@ -255,8 +258,8 @@ function CompanyShiftTimingDialog({
 
   return (
     <Dialog
-      title={`Configure ${item.label} (Company Default)`}
-      description="Update the default hours across all farms in this company."
+      title={t("companies.shiftTimings.configureTitle", { label: item.label })}
+      description={t("companies.shiftTimings.configureDescription")}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -264,7 +267,7 @@ function CompanyShiftTimingDialog({
 
         <TextField
           id="company-shift-label"
-          label="Display Label"
+          label={t("companies.shiftTimings.displayLabel")}
           value={label}
           required
           onChange={(e) => setLabel(e.target.value)}
@@ -273,7 +276,7 @@ function CompanyShiftTimingDialog({
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "1rem" }}>
           <div className="field">
             <label htmlFor="comp-shift-start" className="field__label">
-              Start Time
+              {t("companies.shiftTimings.startTime")}
             </label>
             <input
               id="comp-shift-start"
@@ -286,7 +289,7 @@ function CompanyShiftTimingDialog({
 
           <div className="field">
             <label htmlFor="comp-shift-end" className="field__label">
-              End Time
+              {t("companies.shiftTimings.endTime")}
             </label>
             <input
               id="comp-shift-end"
@@ -306,7 +309,7 @@ function CompanyShiftTimingDialog({
               onChange={(e) => setCrossesMidnight(e.target.checked)}
               style={{ accentColor: "var(--moss, #2e7d32)" }}
             />
-            <span>This shift crosses midnight (e.g. 7 PM to 4 AM)</span>
+            <span>{t("companies.shiftTimings.crossesMidnightLabel")}</span>
           </label>
 
           <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem", cursor: "pointer" }}>
@@ -316,16 +319,16 @@ function CompanyShiftTimingDialog({
               onChange={(e) => setIsEnabled(e.target.checked)}
               style={{ accentColor: "var(--moss, #2e7d32)" }}
             />
-            <span>Enable this shift as default for farms in this company</span>
+            <span>{t("companies.shiftTimings.enableLabel")}</span>
           </label>
         </div>
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" disabled={busy}>
-            {busy ? <Spinner label="Saving…" /> : "Save Company Default"}
+            {busy ? <Spinner label={t("companies.shiftTimings.saving")} /> : t("companies.shiftTimings.saveDefault")}
           </Button>
         </div>
       </form>

@@ -1,5 +1,6 @@
 import type { Shift } from "../../api/types.js";
 import { SHIFTS } from "../../api/types.js";
+import { useTranslation } from "react-i18next";
 import {
   SHIFT_TIMINGS,
   isTimeInShiftWindow,
@@ -18,17 +19,19 @@ interface ShiftChoiceProps {
 export function ShiftChoice({
   value,
   onChange,
-  label = "Shift",
+  label,
   errors,
   shiftRules = SHIFT_TIMINGS,
 }: ShiftChoiceProps): React.ReactElement {
+  const { t } = useTranslation();
+  const resolvedLabel = label ?? t("attendance.shift.label");
   const message = errors?.[0];
   const timingCheck = validateShiftTiming(value, new Date(), shiftRules);
 
   return (
     <div className="field">
-      <span className="field__label">{label}</span>
-      <div className="statuschoice" role="group" aria-label={label}>
+      <span className="field__label">{resolvedLabel}</span>
+      <div className="statuschoice" role="group" aria-label={resolvedLabel}>
         {SHIFTS.map((shift) => {
           const active = shift === value;
           const timing = shiftRules[shift] ?? SHIFT_TIMINGS[shift];
@@ -74,7 +77,7 @@ export function ShiftChoice({
                       borderRadius: "999px",
                     }}
                   >
-                    ● Live
+                    ● {t("attendance.shift.live")}
                   </span>
                 )}
                 {disabled && (
@@ -88,7 +91,7 @@ export function ShiftChoice({
                       borderRadius: "999px",
                     }}
                   >
-                    Off
+                    {t("attendance.shift.off")}
                   </span>
                 )}
               </div>
@@ -102,7 +105,7 @@ export function ShiftChoice({
       </div>
       {!timingCheck.allowed && (
         <p className="field__hint" style={{ color: "var(--clay, #d97706)", marginTop: "0.35rem" }}>
-          ⚠️ <strong>Note:</strong> {timingCheck.message}
+          ⚠️ <strong>{t("attendance.shift.note")}</strong> {timingCheck.message}
         </p>
       )}
       {message ? <p className="field__error">{message}</p> : null}

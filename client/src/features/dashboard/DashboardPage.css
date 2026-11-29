@@ -101,7 +101,7 @@ button.strip__cell:hover {
 }
 
 .strip__capacity {
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
 }
 

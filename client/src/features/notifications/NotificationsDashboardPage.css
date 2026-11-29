@@ -69,7 +69,7 @@
 
 .push-banner__error {
   color: #ef4444;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   margin-top: 4px;
 }
 
@@ -241,7 +241,7 @@
 }
 
 .notification-card__badge-new {
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 4px;
@@ -250,7 +250,7 @@
 }
 
 .notification-card__timestamp {
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
   margin-top: 2px;
   display: block;
@@ -277,7 +277,7 @@
   }
 
   .notification-card__actions .button {
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     padding: 0.35rem 0.75rem;
   }
 }
@@ -312,7 +312,7 @@
 }
 
 .notification-card__pill {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   background: var(--slate-soft, #e7e9e6);
   padding: 2px 8px;
   border-radius: 4px;

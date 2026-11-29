@@ -929,11 +929,11 @@
       "tabPresent": "🟢 హాజరు ({count})",
       "tabHalfDay": "🟠 సగం రోజు ({count})",
       "tabAbsent": "🔴 గైర్హాజరు ({count})",
-      "tabLeave": "⚪ సెలవు ({count})",
-      "tabFaceAi": "🤖 ఫేస్ AI ({count})",
-      "tabPending": "✍️ పెండింగ్ ({count})",
-      "tabIpFallback": "🌐 ఐపీ ఫాల్బ్యాక్ ({count})",
-      "tabOffset": "⚠️ ఆఫ్సెట్ ({count})",
+      "tabLeave": "సెలవు ({count})",
+      "tabFaceAi": "ఫేస్ AI ({count})",
+      "tabPending": "పెండింగ్ ({count})",
+      "tabIpFallback": "ఐపీ ఫాల్బ్యాక్ ({count})",
+      "tabOffset": "ఆఫ్సెట్ ({count})",
       "searchPlaceholder": "పేరు, కోడ్, నోట్స్ ద్వారా వెతకండి...",
       "filteredBy": "ద్వారా ఫిల్టర్ చేయబడింది:",
       "shedFilter": "షెడ్:",
@@ -2076,7 +2076,14 @@
     "http": "HTTP {{code}}"
   },
   "faceAttendance": {
-    "subtitle": "లైవ్ కెమెరా ముఖాలను క్యాప్చర్ చేయండి, షిఫ్ట్ విండో మరియు GPS స్థానాన్ని ధృవీకరించండి, మరియు హాజరును నమోదు చేయండి"
+    "subtitle": "లైవ్ కెమెరా ముఖాలను క్యాప్చర్ చేయండి, షిఫ్ట్ విండో మరియు GPS స్థానాన్ని ధృవీకరించండి, మరియు హాజరును నమోదు చేయండి",
+    "step": {
+      "ariaLabel": "ముఖ హాజరు పురోగతి",
+      "setup": "సెటప్",
+      "capture": "క్యాప్చర్",
+      "confirm": "ధృవీకరించండి",
+      "done": "పూర్తయింది"
+    }
   },
   "faceAttendanceControls": {
     "shiftTimingWarning": "షిఫ్ట్ సమయ హెచ్చరిక"

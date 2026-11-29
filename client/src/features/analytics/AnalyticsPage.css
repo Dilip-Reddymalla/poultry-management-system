@@ -273,7 +273,7 @@
 
 .analytics-highlight-card__badge {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 4px;
@@ -383,7 +383,7 @@
 
   .analytics-nav__btn {
     padding: 0 8px;
-    font-size: 0.76rem;
+    font-size: 0.8125rem;
     height: 32px;
     min-height: 32px;
   }
@@ -436,7 +436,7 @@
 
 .analytics-comparison-badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -489,7 +489,7 @@
 }
 
 .analytics-channel-col__tag {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -524,7 +524,7 @@
 }
 
 .analytics-channel-metric__label {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint);
 }
 
@@ -535,7 +535,7 @@
 .analytics-ratio-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
   margin-bottom: 6px;
   font-weight: 500;
@@ -629,7 +629,7 @@
 }
 
 .analytics-benchmark-box__label {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -646,7 +646,7 @@
 }
 
 .analytics-benchmark-box__sub {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
 }
 
@@ -666,7 +666,7 @@
 
 .analytics-delta-pill {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--moss);
   background: var(--moss-soft);
@@ -676,7 +676,7 @@
 }
 
 .analytics-delta-text {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint);
   margin: 0;
   line-height: 1.4;

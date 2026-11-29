@@ -39,7 +39,7 @@
   right: 2px;
   background: #ef4444;
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   border-radius: 10px;
   min-width: 18px;
@@ -133,7 +133,7 @@
 }
 
 .notification-bell__unread-chip {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   padding: 1px 7px;
   border-radius: 12px;
   background: var(--clay, #b06c2c);
@@ -170,7 +170,7 @@
   padding: 0.65rem 1rem;
   background: #fef3c7;
   border-bottom: 1px solid #fde68a;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -262,7 +262,7 @@
 }
 
 .notification-bell__item-time {
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint, #7b8a82);
   flex-shrink: 0;
 }
@@ -276,7 +276,7 @@
 }
 
 .notification-bell__item-body {
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft, #46574e);
   margin: 3px 0 0 0;
   line-height: 1.35;

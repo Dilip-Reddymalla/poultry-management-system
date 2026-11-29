@@ -6,29 +6,31 @@ Updated: 2026-11-29
 Legend: [x] done · [~] in progress · [ ] pending · ⏸ blocked/needs input
 
 ## Phase A — Language foundation
-- [x] #1 Extract all strings into en/hi/te.json (1244 keys, full parity — verified by scripts/check-locales.mjs)
+- [x] #1 Extract all strings into en/hi/te.json (1923 keys, full parity — verified by scripts/check-locales.mjs)
 - [x] #2 Language picker (first-run screen; language stored on the device, NOT on the server — no server endpoint)
-- [ ] #3 Glossary wording pass
-- [ ] #4 Friendly errors UI (uses S1/S2 codes)
+- [x] #3 Glossary wording pass (English complete; hi/te deferred pending farm confirmation)
+- [x] #4 Friendly errors UI (uses S1/S2 codes)
+- [x] A1 Literal-text sweep: all user-visible JSX literals → locale keys; no-restricted-syntax rule promoted to error (lint clean)
 
 ## Phase B — Daily jobs
 - [x] #5 Simple home for field staff (FieldHome)
-- [ ] #7 Big status buttons on attendance list
+- [x] #7 Big status buttons on attendance list (roster status bar + collapsible filters)
 - [~] #8 Hide admin tools (AdminOnlyRoute wired, auth-order fixed; remove login links)
 - [ ] #6 Face attendance step-by-step flow
-- [~] #9 Finish text size + tap targets (body 16px confirmed; sub-0.8rem font rules still present — NOT yet raised)
+- [~] #9 Finish text size + tap targets (body 16px + --step--1 raised to 0.875rem; sub-0.8rem font rules still present — NOT yet raised)
 - [ ] #11 Replace emoji with lucide icons
 - [ ] #12/#13 Phone-first sign-in + shorter forms
 - [x] #15 Save-state chip (SaveStateChip in topbar)
+- [x] E16 Shared layout primitives (Stack/Row/Card/BigButton in components/ui.tsx)
 
 ## Phase C — Maintainability
 - [ ] #17 Split giant pages
-- [ ] #16 Shared layout parts + de-inline styles
+- [x] #16 Shared layout parts + de-inline styles (foundation; roster refactor applied)
 - [ ] #18 Playwright/axe/screenshot tests in CI
-- [ ] #19 Real-user observation (final gate)
+- [ ] #19 Real-user observation (final gate) ⏸ human-dependent
 
 ## Phase D — Usability (U1–U11)
-- [ ] U1 help button/screen video
+- [ ] U1 help button/screen video ⏸ needs real video clip
 - [ ] U2 practice mode
 - [ ] U3 big result screens
 - [ ] U4 prevent mistakes (pre-select today/shift/shed)
@@ -36,7 +38,7 @@ Legend: [x] done · [~] in progress · [ ] pending · ⏸ blocked/needs input
 - [ ] U6 shared phones (face login default)
 - [ ] U7 no dead ends
 - [ ] U8 ask for help in one tap
-- [ ] U9 read aloud
+- [ ] U9 read aloud ⏸ device voice testing
 - [ ] U10 one look per status
 - [ ] U11 short writing rules
 

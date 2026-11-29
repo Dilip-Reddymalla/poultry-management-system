@@ -22,6 +22,7 @@ import { useFaceAiHealth } from "./face-attendance/useFaceAiHealth.js";
 import { FaceAiHealthBanners } from "./face-attendance/FaceAiHealthBanners.js";
 import { GpsGuidanceBanners } from "./face-attendance/GpsGuidanceBanners.js";
 import { FaceAttendanceControls } from "./face-attendance/FaceAttendanceControls.js";
+import { FaceStepper } from "./face-attendance/FaceStepper.js";
 import { FaceViewfinder } from "./face-attendance/FaceViewfinder.js";
 import { FaceAttendanceFeedback } from "./face-attendance/FaceAttendanceFeedback.js";
 import { FaceCard } from "./face-attendance/FaceCard.js";
@@ -622,6 +623,15 @@ export function FaceAttendancePage(): React.ReactElement {
   const confirmedCount = selections.filter((s) => s.personId).length;
   const shiftCheck = validateShiftTiming(selectedShift);
 
+  // Step-by-step progress phase: setup → capture → confirm → done.
+  const step = submitResult
+    ? 4
+    : result && result.faces.length > 0
+      ? 3
+      : cameraActive || imagePreviewUrl
+        ? 2
+        : 1;
+
   return (
     <div style={styles.page}>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -644,6 +654,9 @@ export function FaceAttendancePage(): React.ReactElement {
           {t("tour.replay")}
         </button>
       </div>
+
+      {/* Step-by-step progress indicator */}
+      <FaceStepper current={step} />
 
       {/* Face AI Circuit Breaker & Warm-up Banners */}
       <FaceAiHealthBanners

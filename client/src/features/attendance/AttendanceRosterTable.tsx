@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { CalendarCheck2, CalendarX2, Clock3, SlidersHorizontal } from "lucide-react";
+import { AlertTriangle, CalendarCheck2, CalendarX2, Clock3, Coffee, Hourglass, MapPinOff, ScanFace, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import type { Attendance, Shed, Shift } from "../../api/types.js";
 import { statusLabel, formatDate } from "../../lib/display.js";
 import { EmptyState, Panel, StatusTag, Button } from "../../components/ui.js";
@@ -93,6 +93,14 @@ export function AttendanceRosterTable({
     };
   }, [allRecords, dashboardShift]);
 
+  const filterTabs: { tab: string; label: string; icon: LucideIcon }[] = [
+    { tab: "LEAVE", label: t("attendance.roster.tabLeave", { count: tabCounts.leave }), icon: Coffee },
+    { tab: "FACE_AI", label: t("attendance.roster.tabFaceAi", { count: tabCounts.faceAi }), icon: ScanFace },
+    { tab: "PENDING", label: t("attendance.roster.tabPending", { count: tabCounts.pending }), icon: Hourglass },
+    { tab: "IP_FALLBACK", label: t("attendance.roster.tabIpFallback", { count: tabCounts.ipFallback }), icon: MapPinOff },
+    { tab: "GEOFENCE_EXCEEDED", label: t("attendance.roster.tabOffset", { count: tabCounts.geofenceExceeded }), icon: AlertTriangle },
+  ];
+
   return (
     <Panel bleed>
       {/* Big status buttons: the everyday way to narrow the list. */}
@@ -150,21 +158,16 @@ export function AttendanceRosterTable({
       {filtersOpen ? (
         <div id="roster-filters" className="roster-filters">
           <div className="roster-filters__row">
-            {[
-              ["LEAVE", t("attendance.roster.tabLeave", { count: tabCounts.leave })],
-              ["FACE_AI", t("attendance.roster.tabFaceAi", { count: tabCounts.faceAi })],
-              ["PENDING", t("attendance.roster.tabPending", { count: tabCounts.pending })],
-              ["IP_FALLBACK", t("attendance.roster.tabIpFallback", { count: tabCounts.ipFallback })],
-              ["GEOFENCE_EXCEEDED", t("attendance.roster.tabOffset", { count: tabCounts.geofenceExceeded })],
-            ].map(([tab, label]) => (
+            {filterTabs.map(({ tab, label, icon: Icon }) => (
               <button
-                key={String(tab)}
+                key={tab}
                 type="button"
                 className={`button ${activeTab === tab ? "button--primary" : "button--secondary"} button--sm`}
                 aria-pressed={activeTab === tab}
                 onClick={() => onTabChange(tab as typeof activeTab)}
               >
-                {String(label)}
+                <Icon size={15} aria-hidden="true" style={{ verticalAlign: "middle", marginRight: 5 }} />
+                {label}
               </button>
             ))}
           </div>

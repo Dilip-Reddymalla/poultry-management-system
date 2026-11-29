@@ -929,11 +929,11 @@
       "tabPresent": "🟢 उपस्थित ({count})",
       "tabHalfDay": "🟠 आधा दिन ({count})",
       "tabAbsent": "🔴 अनुपस्थित ({count})",
-      "tabLeave": "⚪ छुट्टी ({count})",
-      "tabFaceAi": "🤖 फेस AI ({count})",
-      "tabPending": "✍️ लंबित ({count})",
-      "tabIpFallback": "🌐 आईपी फ़ॉलबैक ({count})",
-      "tabOffset": "⚠️ ऑफ़सेट ({count})",
+      "tabLeave": "छुट्टी ({count})",
+      "tabFaceAi": "फेस AI ({count})",
+      "tabPending": "लंबित ({count})",
+      "tabIpFallback": "आईपी फ़ॉलबैक ({count})",
+      "tabOffset": "ऑफ़सेट ({count})",
       "searchPlaceholder": "नाम, कोड, नोट्स से खोजें...",
       "filteredBy": "फ़िल्टर किया गया:",
       "shedFilter": "शेड:",
@@ -2076,7 +2076,14 @@
     "http": "HTTP {{code}}"
   },
   "faceAttendance": {
-    "subtitle": "लाइव कैमरा चेहरे कैप्चर करें, शिफ्ट विंडो और GPS स्थान सत्यापित करें, और उपस्थिति दर्ज करें"
+    "subtitle": "लाइव कैमरा चेहरे कैप्चर करें, शिफ्ट विंडो और GPS स्थान सत्यापित करें, और उपस्थिति दर्ज करें",
+    "step": {
+      "ariaLabel": "फेस हाजिरी प्रगति",
+      "setup": "सेटअप",
+      "capture": "कैप्चर",
+      "confirm": "पुष्टि करें",
+      "done": "हो गया"
+    }
   },
   "faceAttendanceControls": {
     "shiftTimingWarning": "शिफ्ट समय चेतावनी"

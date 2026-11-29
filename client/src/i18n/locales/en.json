@@ -929,11 +929,11 @@
       "tabPresent": "🟢 Present ({count})",
       "tabHalfDay": "🟠 Half-Day ({count})",
       "tabAbsent": "🔴 Absent ({count})",
-      "tabLeave": "⚪ Leave ({count})",
-      "tabFaceAi": "🤖 Checked by face ({count})",
-      "tabPending": "✍️ Pending ({count})",
-      "tabIpFallback": "🌐 Location not found ({count})",
-      "tabOffset": "⚠️ Offset ({count})",
+      "tabLeave": "Leave ({count})",
+      "tabFaceAi": "Checked by face ({count})",
+      "tabPending": "Pending ({count})",
+      "tabIpFallback": "Location not found ({count})",
+      "tabOffset": "Offset ({count})",
       "searchPlaceholder": "Search by name, code, notes...",
       "filteredBy": "Filtered by:",
       "shedFilter": "Shed:",
@@ -2076,7 +2076,14 @@
     "http": "HTTP {{code}}"
   },
   "faceAttendance": {
-    "subtitle": "Capture live camera faces, verify shift window & GPS location, and mark attendance"
+    "subtitle": "Capture live camera faces, verify shift window & GPS location, and mark attendance",
+    "step": {
+      "ariaLabel": "Face attendance progress",
+      "setup": "Setup",
+      "capture": "Capture",
+      "confirm": "Confirm",
+      "done": "Done"
+    }
   },
   "faceAttendanceControls": {
     "shiftTimingWarning": "Shift Timing Warning"

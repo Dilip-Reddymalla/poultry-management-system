@@ -3,6 +3,15 @@
 Branch: `improvement/ui-ux-language-accessibility`
 Updated: 2026-11-29
 
+> **Current status** — client language & accessibility sweep largely landed (branch
+> `improvement/ui-ux-language-accessibility`). Done: Wave 0 B1–B5; Wave 1 #1/
+> #3(en)/#4 + A1 literal-text rule enforced (0 errors); Wave 2 #5/#7/#8/#15 +
+> E16 primitives; Wave 3 #9 (font floor 0.8125rem) + #11 (tab bar & KPI icons);
+> Wave 4 #12 (phone/OTP first). Green: typecheck, lint (0 err, 175 pre-existing
+> warnings), locale parity 1928 keys ×3, build. Remaining: #6 deep face flow
+> (large cards, no similarity scores), #11 leftover decorative emoji, #13 forms
+> polish, #17 page splits, #18 visual tests, #19 (blocked), U1–U11.
+
 Scope: the un-implemented items from the improvement plan, plus the three bugs found
 in review, in priority order. Server items marked as excluded are **not** in scope.
 

@@ -19,6 +19,7 @@ import {
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
 import { useResource } from "../../hooks/useResource.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { formatNumber } from "../../lib/display.js";
 import { setLastSelectedFarmId } from "../../lib/farm-selection.js";
@@ -83,7 +84,7 @@ export function FarmDetailPage(): React.ReactElement {
     } catch (caught) {
       notify(
         "error",
-        caught instanceof ApiError ? caught.message : t("error.somethingWentWrong"),
+        caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("error.somethingWentWrong"),
       );
     } finally {
       setStatusBusy(false);

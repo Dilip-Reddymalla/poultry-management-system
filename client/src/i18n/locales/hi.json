@@ -400,7 +400,9 @@
       "promotedFrom": "से प्रमोटेड",
       "updatedSuccess": "कर्मचारी अपडेट हो गया।",
       "loginCreated": "लॉगिन बन गया।",
-      "loginRoleUpdated": "लॉगिन रोल सफलतापूर्वक अपडेट हुआ।"
+      "loginRoleUpdated": "लॉगिन रोल सफलतापूर्वक अपडेट हुआ।",
+      "deactivatedSuccess": "{{name}} निष्क्रिय हो गया।",
+      "reactivatedSuccess": "{{name}} पुनः सक्रिय हो गया।"
     },
     "form": {
       "editTitle": "कर्मचारी एडिट करें",

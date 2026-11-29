@@ -20,6 +20,8 @@ import { ATTENDANCE_STATUSES } from "../../api/types.js";
 import { Button, Spinner } from "../../components/ui.js";
 import { Dialog } from "../../components/Dialog.js";
 import { useToast } from "../../components/use-toast.js";
+import { ApiError } from "../../api/client.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { useResource } from "../../hooks/useResource.js";
 import { useGeolocation } from "../../hooks/useGeolocation.js";
 import { statusLabel } from "../../lib/display.js";
@@ -253,7 +255,7 @@ export function BulkAttendanceDialog({
       }
       onSaved();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t("attendance.bulk.saveBulkFailed");
+      const message = err instanceof ApiError ? friendlyErrorMessage(err, t) : t("attendance.bulk.saveBulkFailed");
       notify("error", message);
       setSaving(false);
     }

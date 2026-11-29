@@ -15,6 +15,7 @@ import {
   StatusTag,
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { useResource } from "../../hooks/useResource.js";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "../../layout/PageHeader.js";
@@ -54,7 +55,7 @@ export function AttendanceDetailPage(): React.ReactElement {
     } catch (caught) {
       notify(
         "error",
-        caught instanceof ApiError ? caught.message : t("attendance.detail.somethingWrong"),
+        caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("attendance.detail.somethingWrong"),
       );
     } finally {
       setApproveBusy(false);

@@ -22,6 +22,8 @@ import {
   TableSkeleton,
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
+import { ApiError } from "../../api/client.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { WorkerFormDialog } from "./WorkerFormDialog.js";
@@ -443,7 +445,7 @@ export function WorkersPage(): React.ReactElement {
               setWorkerToDelete(null);
               workers.reload();
             } catch (caught: any) {
-              notify("error", caught?.message || t("workers.detail.failedToDelete"));
+              notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("workers.detail.failedToDelete"));
             } finally {
               setDeleteBusy(false);
             }

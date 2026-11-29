@@ -355,7 +355,7 @@ export function ErrorState({
         <p className="alert__title">
           {error.isForbidden ? t("error.notAvailableToRole") : t("error.couldNotLoad")}
         </p>
-        <p className="alert__text">{error.message}</p>
+        <p className="alert__text">{friendlyErrorMessage(error, t)}</p>
       </div>
       {onRetry && !error.isForbidden ? (
         <Button variant="secondary" onClick={onRetry}>

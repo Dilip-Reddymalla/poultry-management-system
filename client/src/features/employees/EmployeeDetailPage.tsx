@@ -21,6 +21,7 @@ import {
   StatusTag,
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { usePhotoViewer } from "../../components/PhotoViewer.js";
 import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
@@ -85,7 +86,7 @@ export function EmployeeDetailPage(): React.ReactElement {
     } catch (caught) {
       notify(
         "error",
-        caught instanceof ApiError ? caught.message : t("employees.failedToDelete"),
+        caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("employees.failedToDelete"),
       );
       setDeleteBusy(false);
       setConfirmingDelete(false);
@@ -105,13 +106,15 @@ export function EmployeeDetailPage(): React.ReactElement {
       employee.replace(updated);
       notify(
         "success",
-        active ? `${updated.name} deactivated.` : `${updated.name} reactivated.`,
+        active
+          ? t("employees.detail.deactivatedSuccess", { name: updated.name })
+          : t("employees.detail.reactivatedSuccess", { name: updated.name }),
       );
       setConfirmingStatus(false);
     } catch (caught) {
       notify(
         "error",
-        caught instanceof ApiError ? caught.message : t("error.somethingWentWrong"),
+        caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("error.somethingWentWrong"),
       );
     } finally {
       setStatusBusy(false);

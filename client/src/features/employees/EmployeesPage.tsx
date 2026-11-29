@@ -29,9 +29,11 @@ import {
   TableSkeleton,
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
+import { ApiError } from "../../api/client.js";
 import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { formatDate } from "../../lib/display.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { EmployeeFormDialog } from "./EmployeeFormDialog.js";
 import { ExcelImportDialog } from "../../components/ExcelImportDialog.js";
 import { useAutoSelectFarm } from "../../lib/farm-selection.js";
@@ -520,7 +522,7 @@ export function EmployeesPage(): React.ReactElement {
               setEmployeeToDelete(null);
               employees.reload();
             } catch (caught: any) {
-              notify("error", caught?.message || t("employees.failedToDelete"));
+              notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("employees.failedToDelete"));
             } finally {
               setDeleteBusy(false);
             }

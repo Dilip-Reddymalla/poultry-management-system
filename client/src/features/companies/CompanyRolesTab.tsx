@@ -39,6 +39,7 @@ import {
 } from "../../components/ui.js";
 import { ConfirmDialog } from "../../components/Dialog.js";
 import { useToast } from "../../components/use-toast.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { useResource } from "../../hooks/useResource.js";
 import { CompanyCustomRoleDialog } from "./CompanyCustomRoleDialog.js";
 import type { HierarchyItem } from "./hierarchy-utils.js";
@@ -257,7 +258,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
       notify("success", t("companies.roles.deleteSuccess", { name: role.name }));
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : t("companies.roles.deleteFailed"));
+      notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("companies.roles.deleteFailed"));
     } finally {
       setConfirmingDelete(null);
     }
@@ -290,7 +291,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
       notify("success", t("companies.roles.hierarchySaved"));
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : t("companies.roles.saveFailed"));
+      notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("companies.roles.saveFailed"));
     } finally {
       setIsSaving(false);
     }

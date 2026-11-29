@@ -22,6 +22,7 @@ import {
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
 import { useResource } from "../../hooks/useResource.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { CustomRoleDialog } from "./CustomRoleDialog.js";
 
 interface FarmRolesTabProps {
@@ -62,7 +63,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
       );
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : t("farms.roles.updateRoleFailed"));
+      notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("farms.roles.updateRoleFailed"));
     } finally {
       setTogglingRoleId(null);
     }
@@ -78,7 +79,7 @@ export function FarmRolesTab({ farmId }: FarmRolesTabProps): React.ReactElement 
       setRoleToDelete(null);
       configResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : t("farms.roles.deleteFailed"));
+      notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("farms.roles.deleteFailed"));
     } finally {
       setDeletingBusy(false);
     }

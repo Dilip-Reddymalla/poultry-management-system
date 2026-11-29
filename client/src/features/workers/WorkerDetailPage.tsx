@@ -16,6 +16,7 @@ import {
   StatusTag,
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 import { usePhotoViewer } from "../../components/PhotoViewer.js";
 import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
@@ -60,7 +61,7 @@ export function WorkerDetailPage(): React.ReactElement {
     } catch (caught) {
       notify(
         "error",
-        caught instanceof ApiError ? caught.message : t("workers.detail.failedToDelete"),
+        caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("workers.detail.failedToDelete"),
       );
       setDeleteBusy(false);
       setConfirmingDelete(false);
@@ -88,7 +89,7 @@ export function WorkerDetailPage(): React.ReactElement {
     } catch (caught) {
       notify(
         "error",
-        caught instanceof ApiError ? caught.message : t("error.somethingWentWrong"),
+        caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("error.somethingWentWrong"),
       );
     } finally {
       setStatusBusy(false);

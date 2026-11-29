@@ -400,7 +400,9 @@
       "promotedFrom": "నుంచి ప్రమోట్ అయ్యారు",
       "updatedSuccess": "ఉద్యోగి నవీకరించబడింది.",
       "loginCreated": "లాగిన్ సృష్టించబడింది.",
-      "loginRoleUpdated": "లాగిన్ రోల్ విజయవంతంగా నవీకరించబడింది."
+      "loginRoleUpdated": "లాగిన్ రోల్ విజయవంతంగా నవీకరించబడింది.",
+      "deactivatedSuccess": "{{name}} నిష్క్రియం చేయబడింది.",
+      "reactivatedSuccess": "{{name}} తిరిగి సక్రియం చేయబడింది."
     },
     "form": {
       "editTitle": "ఉద్యోగిని ఎడిట్ చేయండి",

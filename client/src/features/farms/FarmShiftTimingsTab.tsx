@@ -22,6 +22,7 @@ import {
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
 import { useResource } from "../../hooks/useResource.js";
+import { friendlyErrorMessage } from "../../lib/friendly-error.js";
 
 interface FarmShiftTimingsTabProps {
   farmId: string;
@@ -84,7 +85,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
           : t("farms.shiftTimings.autoAbsentDisabled"),
       );
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : t("farms.shiftTimings.autoAbsentUpdateFailed"));
+      notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("farms.shiftTimings.autoAbsentUpdateFailed"));
     } finally {
       setTogglingAutoAbsent(false);
     }
@@ -100,7 +101,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
       setCustomGrace(null);
       notify("success", t("farms.shiftTimings.autoAbsentUpdateSuccess", { minutes: effectiveGrace }));
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : t("farms.shiftTimings.graceUpdateFailed"));
+      notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("farms.shiftTimings.graceUpdateFailed"));
     } finally {
       setSavingGrace(false);
     }
@@ -115,7 +116,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
       notify("success", t("farms.shiftTimings.resetSuccess"));
       timingsResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : t("farms.shiftTimings.resetFailed"));
+      notify("error", caught instanceof ApiError ? friendlyErrorMessage(caught, t) : t("farms.shiftTimings.resetFailed"));
     } finally {
       setResettingShift(null);
     }

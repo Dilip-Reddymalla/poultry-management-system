@@ -1057,6 +1057,32 @@
       "saving": "सहेजा जा रहा है...",
       "markSelected": "चयनित चिह्नित करें ({{count}})"
     },
+    "export": {
+      "title": "हाजिरी निर्यात करें",
+      "description": "हाजिरी रिकॉर्ड को Excel स्प्रेडशीट के रूप में डाउनलोड करें।",
+      "scope": "निर्यात दायरा",
+      "allPeople": "सभी लोग (कर्मचारी और वर्कर)",
+      "employeesOnly": "केवल कर्मचारी",
+      "workersOnly": "केवल वर्कर",
+      "dateFilter": "तारीख फ़िल्टर",
+      "specificDay": "विशिष्ट दिन",
+      "dateRange": "तारीख सीमा",
+      "date": "तारीख",
+      "from": "से",
+      "to": "तक",
+      "farmOptional": "फार्म (वैकल्पिक)",
+      "allFarms": "सभी फार्म",
+      "failed": "निर्यात विफल रहा। कृपया पुनः प्रयास करें।",
+      "cancel": "रद्द करें",
+      "exporting": "निर्यात हो रहा है…",
+      "exportExcel": "Excel में निर्यात करें"
+    },
+    "markAbsentDialog": {
+      "title": "जो दर्ज नहीं हैं उन्हें अनुपस्थित मार्क करें",
+      "rosterDate": "रोस्टर तारीख"
+    },
+    "shedWorkforceTitle": "शेड कार्यबल आवंटन",
+    "allStations": "सभी स्टेशन",
     "detail": {
       "allAttendance": "सभी उपस्थिति",
       "correct": "सही करें",

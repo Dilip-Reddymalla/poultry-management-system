@@ -169,7 +169,7 @@ export function MarkUnmarkedAbsentDialog({
 
   return (
     <Dialog
-      title="Mark Unmarked as Absent"
+      title={t("attendance.markAbsentDialog.title")}
       description="Identify all active workers and employees with no attendance recorded for this shift and mark them as Absent in bulk."
       onClose={onClose}
     >
@@ -194,7 +194,7 @@ export function MarkUnmarkedAbsentDialog({
         <div className="filters">
           <TextField
             id="unmarked-date"
-            label="Roster Date"
+            label={t("attendance.markAbsentDialog.rosterDate")}
             type="date"
             required
             value={date}

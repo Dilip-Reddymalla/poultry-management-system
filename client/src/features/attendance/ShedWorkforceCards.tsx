@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Shift } from "../../api/types.js";
 import { formatNumber } from "../../lib/display.js";
 import { Panel } from "../../components/ui.js";
@@ -17,13 +18,14 @@ export function ShedWorkforceCards({
   dashboardShift: Shift | "";
   isMobile?: boolean;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const resolvedIsMobile = useIsMobile();
   const isMobile = isMobileProp ?? resolvedIsMobile;
 
   return (
     <Panel
-      title="Shed Workforce Allocation"
-      eyebrow={dashboardShift ? `${SHIFT_CONFIG[dashboardShift].label} Shift Stations` : "All Stations"}
+      title={t("attendance.shedWorkforceTitle")}
+      eyebrow={dashboardShift ? `${SHIFT_CONFIG[dashboardShift].label} Shift Stations` : t("attendance.allStations")}
       actions={
         selectedShedId !== "" ? (
           <button

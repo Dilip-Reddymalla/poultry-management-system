@@ -1057,6 +1057,32 @@
       "saving": "Saving...",
       "markSelected": "Mark Selected ({{count}})"
     },
+    "export": {
+      "title": "Export Attendance",
+      "description": "Download attendance records as an Excel spreadsheet.",
+      "scope": "Export Scope",
+      "allPeople": "All People (Employees & Workers)",
+      "employeesOnly": "Employees Only",
+      "workersOnly": "Workers Only",
+      "dateFilter": "Date Filter",
+      "specificDay": "Specific Day",
+      "dateRange": "Date Range",
+      "date": "Date",
+      "from": "From",
+      "to": "To",
+      "farmOptional": "Farm (Optional)",
+      "allFarms": "All Farms",
+      "failed": "Export failed. Please try again.",
+      "cancel": "Cancel",
+      "exporting": "Exporting…",
+      "exportExcel": "Export to Excel"
+    },
+    "markAbsentDialog": {
+      "title": "Mark Unmarked as Absent",
+      "rosterDate": "Roster Date"
+    },
+    "shedWorkforceTitle": "Shed Workforce Allocation",
+    "allStations": "All Stations",
     "detail": {
       "allAttendance": "All attendance",
       "correct": "Correct",

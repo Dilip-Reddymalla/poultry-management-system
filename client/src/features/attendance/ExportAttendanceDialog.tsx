@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import type { Farm } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
@@ -16,6 +17,7 @@ export function ExportAttendanceDialog({
 }: {
   onClose: () => void;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const [scope, setScope] = useState<"employees" | "workers" | "all">("all");
   const [dateMode, setDateMode] = useState<"day" | "range">("day");
   const [date, setDate] = useState(todayInputValue());
@@ -60,36 +62,36 @@ export function ExportAttendanceDialog({
       URL.revokeObjectURL(url);
       onClose();
     } catch {
-      setError("Export failed. Please try again.");
+      setError(t("attendance.export.failed"));
     } finally {
       setDownloading(false);
     }
   };
 
   return (
-    <Dialog title="Export Attendance" description="Download attendance records as an Excel spreadsheet." onClose={onClose}>
+    <Dialog title={t("attendance.export.title")} description={t("attendance.export.description")} onClose={onClose}>
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
         <label className="field-row">
-          <span className="label">Export Scope</span>
+          <span className="label">{t("attendance.export.scope")}</span>
           <select className="input select" value={scope} onChange={(e) => setScope(e.target.value as any)}>
-            <option value="all">All People (Employees & Workers)</option>
-            <option value="employees">Employees Only</option>
-            <option value="workers">Workers Only</option>
+            <option value="all">{t("attendance.export.allPeople")}</option>
+            <option value="employees">{t("attendance.export.employeesOnly")}</option>
+            <option value="workers">{t("attendance.export.workersOnly")}</option>
           </select>
         </label>
 
         <label className="field-row">
-          <span className="label">Date Filter</span>
+          <span className="label">{t("attendance.export.dateFilter")}</span>
           <select className="input select" value={dateMode} onChange={(e) => setDateMode(e.target.value as any)}>
-            <option value="day">Specific Day</option>
-            <option value="range">Date Range</option>
+            <option value="day">{t("attendance.export.specificDay")}</option>
+            <option value="range">{t("attendance.export.dateRange")}</option>
           </select>
         </label>
 
         {dateMode === "day" ? (
           <TextField
             id="export-date"
-            label="Date"
+            label={t("attendance.export.date")}
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
@@ -98,14 +100,14 @@ export function ExportAttendanceDialog({
           <div className="field-row">
             <TextField
               id="export-from"
-              label="From"
+              label={t("attendance.export.from")}
               type="date"
               value={from}
               onChange={(e) => setFrom(e.target.value)}
             />
             <TextField
               id="export-to"
-              label="To"
+              label={t("attendance.export.to")}
               type="date"
               value={to}
               onChange={(e) => setTo(e.target.value)}
@@ -114,9 +116,9 @@ export function ExportAttendanceDialog({
         )}
 
         <label className="field-row">
-          <span className="label">Farm (Optional)</span>
+          <span className="label">{t("attendance.export.farmOptional")}</span>
           <select className="input select" value={farmId} onChange={(e) => setFarmId(e.target.value)}>
-            <option value="">All Farms</option>
+            <option value="">{t("attendance.export.allFarms")}</option>
             {(farms.data ?? []).map((farm) => (
               <option key={farm.id} value={farm.id}>
                 {farm.code} — {farm.name}
@@ -136,10 +138,10 @@ export function ExportAttendanceDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={downloading}>
-            Cancel
+            {t("attendance.export.cancel")}
           </Button>
           <Button type="submit" variant="primary" busy={downloading}>
-            {downloading ? "Exporting…" : "Export to Excel"}
+            {downloading ? t("attendance.export.exporting") : t("attendance.export.exportExcel")}
           </Button>
         </div>
       </form>

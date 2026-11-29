@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { BarChart3, Rocket } from "lucide-react";
 import { ApiError } from "../api/client.js";
 import {
   downloadEmployeeTemplateUrl,
@@ -169,7 +170,7 @@ export function ExcelImportDialog({
                 style={{ display: "none" }}
                 onChange={handleFileSelect}
               />
-              <div style={{ fontSize: 32, marginBottom: 8 }}>📊</div>
+              <div style={{ marginBottom: 8 }}><BarChart3 size={40} aria-hidden="true" /></div>
               {selectedFile ? (
                 <div>
                   <strong style={{ color: "#166534" }}>{selectedFile.name}</strong>
@@ -198,7 +199,7 @@ export function ExcelImportDialog({
                 variant="primary"
                 disabled={!selectedFile || busy}
               >
-                {busy ? <Spinner label="Processing..." /> : "🚀 Upload & Import"}
+                {busy ? <Spinner label={t("excelImport.processing")} /> : <><Rocket size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("excelImport.uploadImport")}</>}
               </Button>
             </div>
           </form>

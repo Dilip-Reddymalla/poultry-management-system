@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   Columns,
+  Crown,
   Edit2,
   GripVertical,
   Layers,
@@ -598,7 +599,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                     ].filter(Boolean).join(" ")}
                     title={t("companies.roles.hierarchyPosition", { position: index + 1 })}
                   >
-                    {index === 0 ? "👑" : isPeer ? "🔗" : `#${index + 1}`}
+                    {index === 0 ? <Crown size={15} /> : isPeer ? <Link2 size={15} /> : `#${index + 1}`}
                   </div>
 
                   <div className="hierarchy-card__details">
@@ -609,7 +610,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
                       </span>
                       {isCustom && (
                         <span className="role-tag-badge role-tag-badge--custom">
-                          ✨ {t("companies.roles.customTag")}
+                          <Sparkles size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("companies.roles.customTag")}
                         </span>
                       )}
                     </h4>
@@ -764,10 +765,10 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
               <span className="roles-toolbar__stat-label">{t("companies.roles.statComposition")}</span>
               <div style={{ display: "flex", gap: "0.35rem", marginTop: "0.2rem" }}>
                 <span className="role-tag-badge role-tag-badge--standard">
-                  🛡️ {standardRolesCount} {t("companies.roles.standardWord")}
+                  <Shield size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {standardRolesCount} {t("companies.roles.standardWord")}
                 </span>
                 <span className="role-tag-badge role-tag-badge--custom">
-                  ✨ {customRolesCount} {t("companies.roles.customWord")}
+                  <Sparkles size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {customRolesCount} {t("companies.roles.customWord")}
                 </span>
               </div>
             </div>
@@ -775,7 +776,7 @@ export function CompanyRolesTab({ companyId }: CompanyRolesTabProps): React.Reac
             <div>
               <span className="roles-toolbar__stat-label">{t("companies.roles.statApexAuthority")}</span>
               <span style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--ink, #0f172a)", display: "flex", alignItems: "center", gap: "0.35rem", marginTop: "0.15rem" }}>
-                {t("companies.roles.companyAdmin")} <span className="role-tag-badge role-tag-badge--accent">🔒 {t("companies.roles.apex")}</span>
+                {t("companies.roles.companyAdmin")} <span className="role-tag-badge role-tag-badge--accent"><Lock size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("companies.roles.apex")}</span>
               </span>
             </div>
           </div>

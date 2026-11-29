@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Ban, ClipboardList, RefreshCw, WifiOff } from "lucide-react";
 import { OfflineIcon } from "../components/icons.js";
 import { useOfflineQueue } from "../hooks/useOfflineQueue.js";
 import "./Pwa.css";
@@ -23,13 +24,36 @@ export function OfflineNotice(): React.ReactElement | null {
       : t("offline.pending", { count: pendingCount })
     : t("offline.notice");
 
+  const inlineIcon = {
+    display: "inline-flex",
+    alignItems: "center",
+  };
+
   const shortLabel = online
     ? syncing
-      ? "🔄"
-      : `📋 ${pendingCount}`
+      ? <RefreshCw size={16} aria-hidden="true" />
+      : (
+          <span style={inlineIcon}>
+            <ClipboardList size={16} aria-hidden="true" style={{ marginRight: 4 }} />
+            {pendingCount}
+          </span>
+        )
     : pendingCount > 0
-      ? `❌📶 · 📋 ${pendingCount}`
-      : "❌📶";
+      ? (
+          <span style={inlineIcon}>
+            <Ban size={16} aria-hidden="true" style={{ marginRight: 4 }} />
+            <WifiOff size={16} aria-hidden="true" style={{ marginRight: 6 }} />
+            <span style={{ marginRight: 4 }}>·</span>
+            <ClipboardList size={16} aria-hidden="true" style={{ marginRight: 4 }} />
+            {pendingCount}
+          </span>
+        )
+      : (
+          <span style={inlineIcon}>
+            <Ban size={16} aria-hidden="true" style={{ marginRight: 4 }} />
+            <WifiOff size={16} aria-hidden="true" />
+          </span>
+        );
 
   return (
     <div

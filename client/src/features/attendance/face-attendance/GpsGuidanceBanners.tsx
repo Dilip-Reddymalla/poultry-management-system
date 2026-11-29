@@ -1,5 +1,6 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { Ban, Globe, Radio, Smartphone } from "lucide-react";
 import { styles } from "./face-attendance.styles.js";
 
 interface GpsGuidanceBannersProps {
@@ -48,7 +49,7 @@ export function GpsGuidanceBanners({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ fontSize: 22, lineHeight: 1 }}>🌐</span>
+          <span style={{ display: "inline-flex", alignItems: "center" }}><Globe size={22} aria-hidden="true" /></span>
           <div>
             <strong style={{ color: "#92400e", fontSize: 14, display: "block" }}>
               {t("attendance.face.gps.ipFallbackTitle")}
@@ -119,7 +120,7 @@ export function GpsGuidanceBanners({
             gap: 14,
           }}
         >
-          <span style={{ fontSize: 28, lineHeight: 1 }}>📱</span>
+          <span style={{ display: "inline-flex", alignItems: "center" }}><Smartphone size={28} aria-hidden="true" /></span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#92400e", fontSize: 15, display: "block", marginBottom: 6 }}>
               {isIOS ? t("attendance.face.gps.iphoneLocationOff") : t("attendance.face.gps.phoneLocationOff")}
@@ -187,7 +188,7 @@ export function GpsGuidanceBanners({
             gap: 14,
           }}
         >
-          <span style={{ fontSize: 28, lineHeight: 1 }}>🚫</span>
+          <span style={{ display: "inline-flex", alignItems: "center" }}><Ban size={28} aria-hidden="true" /></span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#991b1b", fontSize: 15, display: "block", marginBottom: 6 }}>
               {t("attendance.face.gps.permissionBlockedTitle")}
@@ -254,7 +255,7 @@ export function GpsGuidanceBanners({
             gap: 14,
           }}
         >
-          <span style={{ fontSize: 28, lineHeight: 1 }}>📡</span>
+          <span style={{ display: "inline-flex", alignItems: "center" }}><Radio size={28} aria-hidden="true" /></span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#1e40af", fontSize: 15, display: "block", marginBottom: 6 }}>
               {t("attendance.face.gps.timeoutTitle")}

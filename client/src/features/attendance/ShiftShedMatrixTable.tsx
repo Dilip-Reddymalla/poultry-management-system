@@ -260,7 +260,35 @@ export function ShiftShedMatrixTable({
                                     : "var(--clay, #c2410c)",
                                 }}
                               >
-                                {present > 0 ? `🟢 ${present}` : "🔴 0"}
+                                {present > 0 ? (
+                                  <>
+                                    <span
+                                      style={{
+                                        display: "inline-block",
+                                        width: 8,
+                                        height: 8,
+                                        borderRadius: "50%",
+                                        background: "#22c55e",
+                                        marginRight: 4,
+                                      }}
+                                    />
+                                    {present}
+                                  </>
+                                ) : (
+                                  <>
+                                    <span
+                                      style={{
+                                        display: "inline-block",
+                                        width: 8,
+                                        height: 8,
+                                        borderRadius: "50%",
+                                        background: "#ef4444",
+                                        marginRight: 4,
+                                      }}
+                                    />
+                                    0
+                                  </>
+                                )}
                                 {halfDay > 0 && (
                                   <span style={{ fontSize: "0.7rem", color: "var(--clay)" }}> +{halfDay}H</span>
                                 )}

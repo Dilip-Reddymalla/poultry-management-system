@@ -1,5 +1,6 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { AlertTriangle, CheckCircle2, Search } from "lucide-react";
 import type { FrameProcessResult } from "../../../api/face-attendance.api.js";
 import { styles } from "./face-attendance.styles.js";
 
@@ -64,7 +65,7 @@ export function FaceAttendanceFeedback({
             gap: 12,
           }}
         >
-          <span>⚠️ {error}</span>
+          <span><AlertTriangle size={15} style={{ verticalAlign: "middle", marginRight: 4 }} /> {error}</span>
           {(error.toLowerCase().includes("manual attendance") ||
             error.toLowerCase().includes("circuit breaker") ||
             error.toLowerCase().includes("unavailable") ||
@@ -101,8 +102,8 @@ export function FaceAttendanceFeedback({
             padding: "16px 20px",
           }}
         >
-          <span style={{ fontSize: 32, lineHeight: 1 }} aria-hidden="true">
-            ✅
+          <span style={{ display: "inline-flex", alignItems: "center" }} aria-hidden="true">
+            <CheckCircle2 size={32} />
           </span>
           <div>
             <strong style={{ fontSize: 18 }}>{t("attendance.face.feedback.marked", { count: submitResult.markedCount })}</strong>
@@ -126,7 +127,7 @@ export function FaceAttendanceFeedback({
             textAlign: "center",
           }}
         >
-          <div style={{ fontSize: 32, marginBottom: 8 }}>🔍</div>
+          <div style={{ marginBottom: 8 }}><Search size={32} aria-hidden="true" /></div>
           <div style={{ fontWeight: 700, color: "#92400e", fontSize: 16 }}>
             {t("attendance.face.feedback.noFacesTitle")}
           </div>
@@ -147,7 +148,7 @@ export function FaceAttendanceFeedback({
             textAlign: "center",
           }}
         >
-          <div style={{ fontSize: 32, marginBottom: 8 }}>⚠️</div>
+          <div style={{ marginBottom: 8 }}><AlertTriangle size={32} aria-hidden="true" /></div>
           <div style={{ fontWeight: 700, color: "#991b1b", fontSize: 16 }}>
             {t("attendance.face.feedback.cannotVerifyTitle")}
           </div>

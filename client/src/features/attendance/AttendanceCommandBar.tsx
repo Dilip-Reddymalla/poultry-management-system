@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { RefreshCw } from "lucide-react";
 import type { Shift, Farm } from "../../api/types.js";
 import { SHIFTS } from "../../api/types.js";
 import { formatDate, todayInputValue } from "../../lib/display.js";
@@ -143,7 +144,7 @@ export function AttendanceCommandBar({
               onClick={onRefresh}
               title="Refresh Attendance Data"
             >
-              🔄
+              <RefreshCw size={16} aria-hidden="true" />
             </button>
           </div>
         </div>

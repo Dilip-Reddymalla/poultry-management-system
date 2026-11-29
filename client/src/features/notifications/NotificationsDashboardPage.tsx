@@ -2,9 +2,12 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  AlertTriangle,
   CheckCircle,
-  Smartphone,
   ExternalLink,
+  Globe,
+  Info,
+  Smartphone,
 } from "lucide-react";
 import {
   fetchNotifications,
@@ -122,7 +125,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
               </div>
               {pushError && (
                 <div className="push-banner__error">
-                  ⚠️ {pushError}
+                  <AlertTriangle size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {pushError}
                 </div>
               )}
             </div>
@@ -150,7 +153,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                   // ignore audio failure
                 }
 
-                const notifTitle = "🚨 Server Alert: IP Fallback Audit";
+                const notifTitle = "Server Alert: IP Fallback Audit";
                 const notifBody = "10 attendance records require audit confirmation at Green Valley Farm.";
 
                 // 2. Always display instant in-app banner for visible foreground feedback
@@ -311,7 +314,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                 <div className="notification-card__main-row">
                   <div className="notification-card__header-left">
                     <span className="notification-card__category-icon">
-                      {isResolved ? "✅" : is500 ? "🚨" : isIp ? "🌐" : "ℹ️"}
+                      {isResolved ? <CheckCircle size={15} /> : is500 ? <AlertTriangle size={15} /> : isIp ? <Globe size={15} /> : <Info size={15} />}
                     </span>
                     <div className="notification-card__title-group">
                       <div className="notification-card__title-line">

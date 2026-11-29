@@ -2066,7 +2066,9 @@
     "errorReason": "Error Reason",
     "forEachRow": "for each row.",
     "downloadFailedRows": "📥 Download Failed Rows Excel ({{count}})",
-    "done": "Done"
+    "done": "Done",
+    "processing": "Processing...",
+    "uploadImport": "Upload & Import"
   },
   "login": {
     "usingMobileDevice": "Using a mobile device?",
@@ -2106,7 +2108,16 @@
     "selectFarmStart": "Select a farm and start the live camera to begin face recognition.",
     "uploadOff": "Upload (Off)",
     "markAttendance": "✅ Mark Attendance ({{count}})",
-    "gpsBlocked": "⛔ Attendance Blocked: Valid GPS Location access is strictly required. Please turn ON your device GPS / grant location permission and tap Refresh GPS."
+    "gpsBlocked": "⛔ Attendance Blocked: Valid GPS Location access is strictly required. Please turn ON your device GPS / grant location permission and tap Refresh GPS.",
+    "backCameraGroup": "Back Camera (Group View)",
+    "frontCameraSelfie": "Front Camera (Selfie)",
+    "backCameraGroupHint": "Back Camera (Tap Fullscreen for Group Photo) — Position workers across the frame",
+    "frontCameraPortraitHint": "Front Camera (Portrait) — Position face clearly inside the frame",
+    "andClick": " and click ",
+    "retake": "Retake",
+    "start": "Start",
+    "analyzing": "Analyzing…",
+    "capture": "Capture"
   },
   "shedWorkforceCards": {
     "clearShed": "Clear Shed ✕",

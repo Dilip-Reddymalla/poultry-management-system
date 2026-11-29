@@ -8,6 +8,7 @@ import {
   CheckIcon,
   EggIcon,
 } from "../components/icons.js";
+import { Bell, Lightbulb, Smartphone, Wifi, Zap } from "lucide-react";
 import "./InstallPage.css";
 
 export function InstallPage(): React.ReactElement {
@@ -108,7 +109,7 @@ export function InstallPage(): React.ReactElement {
 
                 {promptUnavailableMessage && (
                   <div className="install-alert-banner">
-                    💡 {t("install.alertPrefix")} <strong>{t("install.addToHomeScreenQuote")}</strong> {t("install.alertOr")} <strong>{t("install.installAppQuote")}</strong> {t("install.alertSuffix")}
+                    <Lightbulb size={15} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("install.alertPrefix")} <strong>{t("install.addToHomeScreenQuote")}</strong> {t("install.alertOr")} <strong>{t("install.installAppQuote")}</strong> {t("install.alertSuffix")}
                   </div>
                 )}
               </div>
@@ -233,28 +234,28 @@ export function InstallPage(): React.ReactElement {
               <h2 className="install-benefits__heading">{t("install.whyTitle")}</h2>
               <div className="install-benefits__grid">
                 <div className="benefit-item">
-                  <span className="benefit-item__icon">⚡</span>
+                  <span className="benefit-item__icon"><Zap size={18} aria-hidden="true" /></span>
                   <div>
                     <h4>{t("install.benefitStartupTitle")}</h4>
                     <p>{t("install.benefitStartupDesc")}</p>
                   </div>
                 </div>
                 <div className="benefit-item">
-                  <span className="benefit-item__icon">📶</span>
+                  <span className="benefit-item__icon"><Wifi size={18} aria-hidden="true" /></span>
                   <div>
                     <h4>{t("install.benefitOfflineTitle")}</h4>
                     <p>{t("install.benefitOfflineDesc")}</p>
                   </div>
                 </div>
                 <div className="benefit-item">
-                  <span className="benefit-item__icon">📱</span>
+                  <span className="benefit-item__icon"><Smartphone size={18} aria-hidden="true" /></span>
                   <div>
                     <h4>{t("install.benefitFullscreenTitle")}</h4>
                     <p>{t("install.benefitFullscreenDesc")}</p>
                   </div>
                 </div>
                 <div className="benefit-item">
-                  <span className="benefit-item__icon">🔔</span>
+                  <span className="benefit-item__icon"><Bell size={18} aria-hidden="true" /></span>
                   <div>
                     <h4>{t("install.benefitNotifyTitle")}</h4>
                     <p>{t("install.benefitNotifyDesc")}</p>

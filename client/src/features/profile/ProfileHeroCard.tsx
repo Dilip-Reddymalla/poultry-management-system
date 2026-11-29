@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Camera } from "lucide-react";
 import type { SessionUser } from "../../api/types.js";
 import { initials } from "../../lib/display.js";
 import { usePhotoViewer } from "../../components/PhotoViewer.js";
@@ -126,7 +127,7 @@ export function ProfileHeroCard({
                     gap: "0.4rem",
                   }}
                 >
-                  📷 {t("profile.updatePhoto", { defaultValue: "Update photo" })}
+                  <Camera size={16} aria-hidden="true" /> {t("profile.updatePhoto", { defaultValue: "Update photo" })}
                 </button>
               )}
               {!user.isSystemAdmin && onChangePassword && (

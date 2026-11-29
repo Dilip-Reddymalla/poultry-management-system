@@ -230,7 +230,7 @@ export function AuditLogsPage(): React.ReactElement {
             background: activeTab === "system-errors" ? "#ef4444" : "rgba(239, 68, 68, 0.06)",
           }}
         >
-          <AlertTriangle size={17} /> 🚨 {t("auditLogs.page.systemErrorsTab")}
+          <AlertTriangle size={17} /> {t("auditLogs.page.systemErrorsTab")}
         </button>
       </div>
 

@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Bot, Globe, MapPin, PartyPopper } from "lucide-react";
 import { useAuth } from "../../auth/use-auth.js";
 import { ApiError } from "../../api/client.js";
 import { friendlyErrorMessage } from "../../lib/friendly-error.js";
@@ -762,7 +763,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <span style={{ fontSize: "1.75rem" }}>🎉</span>
+                  <span style={{ display: "inline-flex", alignItems: "center" }}><PartyPopper size={30} aria-hidden="true" /></span>
                   <div>
                     <div
                       style={{
@@ -1232,7 +1233,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                 }}
                                 title={t("attendanceApprovals.openCoordTitle")}
                               >
-                                📍 {record.latitude.toFixed(4)},{" "}
+                                <MapPin size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {record.latitude.toFixed(4)},{" "}
                                 {record.longitude.toFixed(4)} ↗
                               </a>
                             ) : (
@@ -1531,7 +1532,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       gap: 6,
                     }}
                   >
-                    <span>🌐</span> {t("attendanceApprovals.ipFallbackTitle")}
+                    <span style={{ display: "inline-flex", alignItems: "center" }}><Globe size={15} /></span> {t("attendanceApprovals.ipFallbackTitle")}
                   </div>
                   <p style={{ fontSize: "0.8rem", color: "var(--clay)", margin: "4px 0 0" }}>
                     {t("attendanceApprovals.ipFallbackBody")}
@@ -1560,7 +1561,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       gap: 6,
                     }}
                   >
-                    <span>🤖</span> {t("attendanceApprovals.checkedByFaceTitle")}
+                    <span style={{ display: "inline-flex", alignItems: "center" }}><Bot size={15} /></span> {t("attendanceApprovals.checkedByFaceTitle")}
                   </div>
                   <div style={{ fontSize: "0.8rem", color: "#1f4d8f", marginTop: 4 }}>
                     {t("attendanceApprovals.confidenceMatch")}{" "}

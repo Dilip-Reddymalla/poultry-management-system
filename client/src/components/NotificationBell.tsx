@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Bell, X } from "lucide-react";
+import { AlertTriangle, Bell, CheckCircle2, Globe, Info, X } from "lucide-react";
 import {
   fetchNotifications,
   markNotificationRead,
@@ -230,7 +230,7 @@ export function NotificationBell(): React.ReactElement {
                   >
                     <div className="notification-bell__item-row">
                       <span className="notification-bell__item-icon">
-                        {isError ? "🚨" : isResolved ? "✅" : isIpFallback ? "🌐" : "ℹ️"}
+                        {isError ? <AlertTriangle size={14} /> : isResolved ? <CheckCircle2 size={14} /> : isIpFallback ? <Globe size={14} /> : <Info size={14} />}
                       </span>
                       <div className="notification-bell__item-content">
                         <div className="notification-bell__item-top">

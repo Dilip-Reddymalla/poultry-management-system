@@ -1,6 +1,7 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { Camera, ClipboardList, Home } from "lucide-react";
 
 import { useAuth } from "../../auth/use-auth.js";
 
@@ -19,7 +20,7 @@ export function FirstRunGuide(): React.ReactElement {
     steps.push(
       <li className="guide__item" key="record">
         <Link className="button button--secondary" to="/attendance/face">
-          📸 {t("guide.stepRecord")}
+          <Camera size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepRecord")}
         </Link>
       </li>,
     );
@@ -28,7 +29,7 @@ export function FirstRunGuide(): React.ReactElement {
     steps.push(
       <li className="guide__item" key="check">
         <Link className="button button--secondary" to="/attendance">
-          📋 {t("guide.stepCheck")}
+          <ClipboardList size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepCheck")}
         </Link>
       </li>,
     );
@@ -37,7 +38,7 @@ export function FirstRunGuide(): React.ReactElement {
     steps.push(
       <li className="guide__item" key="shed">
         <Link className="button button--secondary" to="/sheds">
-          🏠 {t("guide.stepShed")}
+          <Home size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepShed")}
         </Link>
       </li>,
     );

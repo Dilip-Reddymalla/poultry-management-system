@@ -1,6 +1,7 @@
 import type React from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AlertTriangle, Camera, Folder, Maximize, RefreshCw, Square, Video, X } from "lucide-react";
 import type { FrameProcessResult } from "../../../api/face-attendance.api.js";
 import type { FaceSelection } from "./face-attendance.types.js";
 import { styles, statusColor } from "./face-attendance.styles.js";
@@ -69,7 +70,7 @@ export function FaceViewfinder({
 
   return (
     <div style={styles.card}>
-      {cameraError && <div style={styles.error}>⚠️ {cameraError}</div>}
+      {cameraError && <div style={styles.error}><AlertTriangle size={15} style={{ verticalAlign: "middle", marginRight: 4 }} /> {cameraError}</div>}
 
       {cameraActive && (
         <div
@@ -124,11 +125,11 @@ export function FaceViewfinder({
                   gap: 6,
                 }}
               >
-                ✕ <span>{t("faceViewfinder.exitFullscreen")}</span>
+                <X size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <span>{t("faceViewfinder.exitFullscreen")}</span>
               </button>
 
               <div style={{ fontSize: 13, fontWeight: 600, color: "#e0e7ff", textAlign: "center" }}>
-                {facingMode === "environment" ? "📸 Back Camera (Group View)" : "📷 Front Camera (Selfie)"}
+                {facingMode === "environment" ? <><Camera size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceViewfinder.backCameraGroup")}</> : <><Camera size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceViewfinder.frontCameraSelfie")}</>}
               </div>
 
               <button
@@ -148,7 +149,7 @@ export function FaceViewfinder({
                   gap: 4,
                 }}
               >
-                🔄 <span>{t("faceViewfinder.switch")}</span>
+                <RefreshCw size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <span>{t("faceViewfinder.switch")}</span>
               </button>
             </div>
           )}
@@ -232,7 +233,7 @@ export function FaceViewfinder({
                 }}
                 title="Expand camera to full mobile screen (Ideal for group attendance)"
               >
-                <span>⛶</span> {t("faceViewfinder.fullscreen")}
+                <Maximize size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceViewfinder.fullscreen")}
               </button>
             )}
 
@@ -287,7 +288,7 @@ export function FaceViewfinder({
                   cursor: "pointer",
                 }}
               >
-                ⏹ {t("faceViewfinder.stop")}
+                <Square size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceViewfinder.stop")}
               </button>
 
               {/* Shutter Capture Button */}
@@ -312,7 +313,7 @@ export function FaceViewfinder({
                   transition: "transform 0.15s ease",
                 }}
               >
-                <span style={{ fontSize: 24 }}>📸</span>
+                <Camera size={28} aria-hidden="true" />
               </button>
 
               <button
@@ -329,7 +330,7 @@ export function FaceViewfinder({
                   cursor: "pointer",
                 }}
               >
-                ✕ {t("faceViewfinder.close")}
+                <X size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceViewfinder.close")}
               </button>
             </div>
           )}
@@ -337,9 +338,9 @@ export function FaceViewfinder({
           {!isFullscreen && (
             <p style={{ fontSize: 13, color: "#6b7280", marginTop: 8 }}>
               {facingMode === "environment"
-                ? "📸 Back Camera (Tap Fullscreen for Group Photo) — Position workers across the frame"
-                : "📷 Front Camera (Portrait) — Position face clearly inside the frame"}
-              {" and click "}
+                ? <><Camera size={13} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceViewfinder.backCameraGroupHint")}</>
+                : <><Camera size={13} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceViewfinder.frontCameraPortraitHint")}</>}
+              {t("faceViewfinder.andClick")}
               <strong>{t("faceViewfinder.captureRecognize")}</strong>.
             </p>
           )}
@@ -552,7 +553,7 @@ export function FaceViewfinder({
             border: "2px dashed #d1d5db",
           }}
         >
-          <div style={{ fontSize: 48, marginBottom: 12 }}>🎥</div>
+          <div style={{ marginBottom: 12 }}><Video size={48} aria-hidden="true" /></div>
           <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 6 }}>
             {t("faceViewfinder.liveCameraReady")}
           </h3>
@@ -582,7 +583,7 @@ export function FaceViewfinder({
             style={{ ...styles.btn, ...styles.btnPrimary, padding: "12px 24px", fontSize: 15 }}
             onClick={() => onStartCamera()}
           >
-            {imagePreviewUrl ? "📸 Retake" : "🎥 Start"}
+            {imagePreviewUrl ? <><Camera size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("faceViewfinder.retake")}</> : <><Video size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("faceViewfinder.start")}</>}
           </button>
         ) : (
           <>
@@ -603,7 +604,7 @@ export function FaceViewfinder({
               title={!hasValidLocation ? "GPS location is required before taking attendance" : undefined}
             >
               {processing && <span style={styles.spinner} />}
-              {processing ? "Analyzing…" : "📸 Capture"}
+              {processing ? t("faceViewfinder.analyzing") : <><Camera size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("faceViewfinder.capture")}</>}
             </button>
             <button
               style={{ ...styles.btn, background: "#1e1b4b", color: "#c7d2fe", border: "1px solid #4338ca" }}
@@ -611,7 +612,7 @@ export function FaceViewfinder({
               title="Expand viewfinder to full mobile screen (great for group photos)"
               aria-label="Expand Fullscreen"
             >
-              ⛶ <span>{t("faceViewfinder.fullscreen")}</span>
+              <Maximize size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <span>{t("faceViewfinder.fullscreen")}</span>
             </button>
             <button
               style={{ ...styles.btn, background: "#e0e7ff", color: "#3730a3" }}
@@ -619,14 +620,14 @@ export function FaceViewfinder({
               title="Switch between front and back camera"
               aria-label={facingMode === "user" ? "Use Back Cam" : "Use Front Cam"}
             >
-              🔄 <span>{facingMode === "user" ? "Back" : "Front"}</span>
+              <RefreshCw size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <span>{facingMode === "user" ? "Back" : "Front"}</span>
             </button>
             <button
               style={{ ...styles.btn, background: "#fee2e2", color: "#991b1b" }}
               onClick={onStopCamera}
               aria-label="Stop Camera"
             >
-              ⏹ <span>{t("faceViewfinder.stop")}</span>
+              <Square size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <span>{t("faceViewfinder.stop")}</span>
             </button>
           </>
         )}
@@ -644,7 +645,7 @@ export function FaceViewfinder({
           disabled={true}
           title="Image upload is disabled for attendance. Live camera capture is required to verify real-time presence."
         >
-          📁 {t("faceViewfinder.uploadOff")}
+          <Folder size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("faceViewfinder.uploadOff")}
         </button>
 
         {result && liveFaces.length > 0 && (

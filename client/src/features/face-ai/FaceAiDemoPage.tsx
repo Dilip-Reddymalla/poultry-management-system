@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { AlertTriangle, Camera, CheckCircle, Cog, Hourglass, Lock, Search, Timer, User } from "lucide-react";
 
 import {
   analyzeDemoFrame,
@@ -321,14 +322,14 @@ export function FaceAiDemoPage(): React.ReactElement {
         {/* Rate limit / Busy alert banners */}
         {busyMessage && (
           <div className="face-demo-alert face-demo-alert--busy">
-            <span style={{ fontSize: "1.2rem" }}>⏳</span>
+            <span><Hourglass size={18} aria-hidden="true" /></span>
             <span>{busyMessage}</span>
           </div>
         )}
 
         {rateLimitSeconds !== null && (
           <div className="face-demo-alert face-demo-alert--ratelimit">
-            <span style={{ fontSize: "1.2rem" }}>⏱️</span>
+            <span><Timer size={18} aria-hidden="true" /></span>
             <span>
               <strong>{t("faceDemo.rateLimitReached")}</strong> {t("faceDemo.rateLimitSubmitPre")}{" "}
               <strong>{rateLimitSeconds}s</strong>. {!user && t("faceDemo.rateLimitSignIn")}
@@ -338,7 +339,7 @@ export function FaceAiDemoPage(): React.ReactElement {
 
         {errorMessage && (
           <div className="face-demo-alert face-demo-alert--ratelimit">
-            <span>⚠️</span>
+            <span><AlertTriangle size={16} aria-hidden="true" /></span>
             <span>{errorMessage}</span>
           </div>
         )}
@@ -415,7 +416,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                   <img src={previewUrl} alt="Preview" className="face-demo-preview" />
                 ) : (
                   <div>
-                    <div style={{ fontSize: "2rem", marginBottom: "8px" }}>📸</div>
+                    <div style={{ marginBottom: "8px" }}><Camera size={40} aria-hidden="true" /></div>
                     <div style={{ fontWeight: 600, color: "var(--ink)", marginBottom: "4px" }}>
                       {t("faceDemo.dropImage")}
                     </div>
@@ -520,7 +521,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                 <div className="face-demo-chips">
                   {sessionInfo.enrolledDemoFaces.map((f) => (
                     <span key={f.id} className="face-demo-chip">
-                      👤 {f.label}
+                      <User size={12} aria-hidden="true" style={{ marginRight: 4 }} /> {f.label}
                     </span>
                   ))}
                 </div>
@@ -548,7 +549,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                   fontSize: "0.9rem",
                 }}
               >
-                <div style={{ fontSize: "2.5rem", marginBottom: "8px" }}>🔍</div>
+                <div style={{ marginBottom: "8px" }}><Search size={44} aria-hidden="true" /></div>
                 <p style={{ margin: 0, fontWeight: 500 }}>{t("faceDemo.noFrameAnalyzed")}</p>
                 <p style={{ margin: "4px 0 0 0", fontSize: "0.8rem" }}>
                   {t("faceDemo.noFrameHint")}
@@ -558,7 +559,7 @@ export function FaceAiDemoPage(): React.ReactElement {
 
             {analyzing && (
               <div style={{ textAlign: "center", padding: "3rem 1rem", color: "var(--ink-soft)" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "8px" }}>⚙️</div>
+                <div style={{ marginBottom: "8px" }}><Cog size={36} aria-hidden="true" /></div>
                 <p style={{ margin: 0, fontWeight: 600 }}>{t("faceDemo.executingInference")}</p>
                 <p style={{ margin: "4px 0 0 0", fontSize: "0.8rem", color: "var(--ink-faint)" }}>
                   {t("faceDemo.evaluatingEmbeddings")}
@@ -647,7 +648,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                       {face.demoMatches && face.demoMatches.length > 0 ? (
                         <div className="match-result-box">
                           <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--moss)", marginBottom: "4px" }}>
-                            ✅ {t("faceDemo.matchFound")}
+                            <CheckCircle size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("faceDemo.matchFound")}
                           </div>
                           <div style={{ fontSize: "0.85rem", color: "var(--ink)" }}>
                             {t("faceDemo.subject")}: <strong>{face.demoMatches[0]?.label}</strong> ({(
@@ -677,7 +678,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                     marginTop: "12px",
                   }}
                 >
-                  🔒 <strong>{t("faceDemo.privacyAssurance")}</strong> {t("faceDemo.privacyBody")}
+                  <Lock size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <strong>{t("faceDemo.privacyAssurance")}</strong> {t("faceDemo.privacyBody")}
                 </div>
               </div>
             )}

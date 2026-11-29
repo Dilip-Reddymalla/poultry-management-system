@@ -12,6 +12,7 @@ import type { Farm, Worker, WorkerStatus } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
 import { ConfirmDialog } from "../../components/Dialog.js";
 import { PlusIcon, SearchIcon } from "../../components/icons.js";
+import { BarChart3 } from "lucide-react";
 import {
   Button,
   EmptyState,
@@ -154,7 +155,7 @@ export function WorkersPage(): React.ReactElement {
                 variant="secondary"
                 onClick={() => setImportingExcel(true)}
               >
-                📊 {t("common.importExcel")}
+                <BarChart3 size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("common.importExcel")}
               </Button>
               <Button
                 variant="primary"

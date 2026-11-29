@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { FileText, IdCard, User } from "lucide-react";
 
 interface Props {
   photoUrl?: string | null | undefined;
@@ -21,7 +22,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
               <img src={photoUrl} alt={employeeName} className="ph-doc-card__img" />
             ) : (
               <div className="ph-doc-card__placeholder">
-                <span className="ph-doc-card__placeholder-icon" aria-hidden="true">👤</span>
+                <span className="ph-doc-card__placeholder-icon" aria-hidden="true"><User size={26} /></span>
               </div>
             )}
           </div>
@@ -34,7 +35,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
         {/* Backup letter placeholder */}
         <div className="ph-doc-card ph-doc-card--locked">
           <div className="ph-doc-card__preview ph-doc-card__preview--placeholder">
-            <span className="ph-doc-card__placeholder-icon" aria-hidden="true">📄</span>
+            <span className="ph-doc-card__placeholder-icon" aria-hidden="true"><FileText size={26} /></span>
           </div>
           <div className="ph-doc-card__info">
             <p className="ph-doc-card__title">{t("profile.documents.backupLetter")}</p>
@@ -45,7 +46,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
         {/* ID card placeholder */}
         <div className="ph-doc-card ph-doc-card--locked">
           <div className="ph-doc-card__preview ph-doc-card__preview--placeholder">
-            <span className="ph-doc-card__placeholder-icon" aria-hidden="true">🪪</span>
+            <span className="ph-doc-card__placeholder-icon" aria-hidden="true"><IdCard size={26} /></span>
           </div>
           <div className="ph-doc-card__info">
             <p className="ph-doc-card__title">{t("profile.documents.idCard")}</p>

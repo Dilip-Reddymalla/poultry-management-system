@@ -16,6 +16,7 @@ import type {
 import { ATTENDANCE_STATUSES, SHIFTS } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
 import { CameraIcon, MoreIcon } from "../../components/icons.js";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import {
   Button,
   EmptyState,
@@ -364,7 +365,7 @@ export function AttendancePage({
                               setMarkingUnmarkedAbsent(true);
                             }}
                           >
-                            ⚠️ {t("attendance.markUnmarkedAbsent")}
+                            <AlertTriangle size={15} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("attendance.markUnmarkedAbsent")}
                           </button>
                         </>
                       ) : null}
@@ -542,11 +543,11 @@ export function AttendancePage({
                 {t("common.all", { defaultValue: "All" })}
               </button>
               {ATTENDANCE_STATUSES.map((value) => {
-                const statusDot: Record<AttendanceStatus, string> = {
-                  PRESENT: "🟢",
-                  ABSENT: "🔴",
-                  HALF_DAY: "🟡",
-                  LEAVE: "⚪",
+                const statusDot: Record<AttendanceStatus, React.ReactNode> = {
+                  PRESENT: <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: "#22c55e" }} />,
+                  ABSENT: <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: "#ef4444" }} />,
+                  HALF_DAY: <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: "#f59e0b" }} />,
+                  LEAVE: <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: "#cbd5e1" }} />,
                 };
                 return (
                   <button
@@ -659,7 +660,7 @@ export function AttendancePage({
                         {record.shed?.number ? (
                           <span>· {t("attendance.shedNumber", { number: record.shed.number })}</span>
                         ) : null}
-                        {record.approvedAt ? <span>· ✅</span> : null}
+                        {record.approvedAt ? <span>· <CheckCircle2 size={14} style={{ verticalAlign: "middle" }} /></span> : null}
                       </div>
                     </div>
                     <StatusTag status={record.status} />

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { RefreshCw, User } from "lucide-react";
 import { Button } from "./ui.js";
 
 interface CameraPhotoInputProps {
@@ -198,7 +199,7 @@ export function CameraPhotoInput({
               variant="secondary"
               onClick={toggleCamera}
             >
-              🔄 {facingMode === "user" ? "Use Back Cam" : "Use Front Cam"}
+              <RefreshCw size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {facingMode === "user" ? "Use Back Cam" : "Use Front Cam"}
             </Button>
             <Button
               type="button"
@@ -270,7 +271,7 @@ export function CameraPhotoInput({
                 color: "#9ca3af",
               }}
             >
-              👤
+              <User size={36} aria-hidden="true" />
             </div>
           )}
 

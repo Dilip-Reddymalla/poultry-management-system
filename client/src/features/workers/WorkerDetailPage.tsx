@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { PartyPopper, Star } from "lucide-react";
 
 import { ApiError } from "../../api/client.js";
 import { deleteWorker, fetchWorker, setWorkerActive } from "../../api/resources.js";
@@ -160,7 +161,7 @@ export function WorkerDetailPage(): React.ReactElement {
                   setPromoting(true);
                 }}
               >
-                ⭐ {t("workers.promoteWorker", "Promote to Employee")}
+                <Star size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("workers.promoteWorker", "Promote to Employee")}
               </Button>
             ) : null}
             {canToggle ? (
@@ -202,7 +203,7 @@ export function WorkerDetailPage(): React.ReactElement {
           }}
         >
           <span style={{ fontWeight: 600, color: "#6d28d9", fontSize: "0.92rem" }}>
-            🎉 {t("workers.detail.promotedBannerTitle")} — {record.promotedToEmployee.name} ({record.promotedToEmployee.employeeId})
+            <PartyPopper size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("workers.detail.promotedBannerTitle")} — {record.promotedToEmployee.name} ({record.promotedToEmployee.employeeId})
           </span>
           <Link
             to={`/employees/${record.promotedToEmployee.id}`}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import { Camera, Globe } from "lucide-react";
 
 import { ApiError } from "../../api/client.js";
 import { approveAttendance, fetchAttendanceRecord } from "../../api/resources.js";
@@ -215,7 +216,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                           }}
                         >
                           {record.locationSource === "IP_FALLBACK"
-                            ? `🌐 ${t("attendance.detail.ipFallback")} ${record.ipAddress ? `(${record.ipAddress})` : ""}`
+                            ? <><Globe size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />{t("attendance.detail.ipFallback")} {record.ipAddress ? `(${record.ipAddress})` : ""}</>
                             : t("attendance.detail.gpsVerified")}
                         </span>
                         {record.accuracy && (
@@ -247,7 +248,7 @@ export function AttendanceDetailPage(): React.ReactElement {
                             }}
                           >
                             {record.verificationMode === "FACE_AI"
-                              ? `📸 ${t("attendance.detail.faceAi")} ${record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}`
+                              ? <><Camera size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />{t("attendance.detail.faceAi")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}</>
                               : record.verificationMode}
                           </span>
                           {record.snapshotUrl && (

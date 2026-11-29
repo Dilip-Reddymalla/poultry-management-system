@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Camera } from "lucide-react";
 
 import { updateProfilePhoto } from "../../api/auth.js";
 import { ApiError } from "../../api/client.js";
@@ -51,10 +52,13 @@ export function UpdateProfilePhotoDialog({
 
   return (
     <Dialog
-      title={`📷 ${t("profile.updatePhoto", { defaultValue: "Update photo" })}`}
+      title={t("profile.updatePhoto", { defaultValue: "Update photo" })}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 8 }}>
+          <Camera size={24} aria-hidden="true" />
+        </div>
         <FormAlert error={error} />
 
         <CameraPhotoInput

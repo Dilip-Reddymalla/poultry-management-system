@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { AlertTriangle, BarChart3, Brain, Search, Turtle, type LucideIcon } from "lucide-react";
 
 /* ─── Phase thresholds (ms) ─────────────────────────────────────────────── */
 const PHASE_EXTENDED  = 1500;   // show rotating messages + progress
@@ -8,10 +9,10 @@ const PHASE_SLOW      = 5000;   // amber "slow connection" banner
 const PHASE_VERY_SLOW = 10000;  // red warning + retry hint
 
 /* ─── Status messages for the extended phase ────────────────────────────── */
-const STEP_MESSAGES = [
-  { icon: "🔍", textKey: "attendance.face.processing.detectingFaces" },
-  { icon: "🧠", textKey: "attendance.face.processing.matchingIdentities" },
-  { icon: "📊", textKey: "attendance.face.processing.scoringConfidence" },
+const STEP_MESSAGES: { icon: LucideIcon; textKey: string }[] = [
+  { icon: Search, textKey: "attendance.face.processing.detectingFaces" },
+  { icon: Brain, textKey: "attendance.face.processing.matchingIdentities" },
+  { icon: BarChart3, textKey: "attendance.face.processing.scoringConfidence" },
 ];
 
 /* ─── Mobile detection helper ───────────────────────────────────────────── */
@@ -284,7 +285,7 @@ export function FaceProcessingOverlay({
                 transition: "border-color 0.3s, box-shadow 0.3s",
               }}
             >
-              <span style={{ fontSize: iconSize }}>{step.icon}</span>
+              <span style={{ display: "inline-flex", alignItems: "center" }}><step.icon size={iconSize} aria-hidden="true" /></span>
               <span
                 style={{
                   color: "#e0e7ff",
@@ -358,7 +359,7 @@ export function FaceProcessingOverlay({
               border: "1px solid rgba(251,191,36,0.4)",
             }}
           >
-            <span style={{ fontSize: warnIcon, flexShrink: 0 }}>🐢</span>
+            <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}><Turtle size={warnIcon} aria-hidden="true" /></span>
             <span style={{ color: "#fef3c7", fontSize: warnText, fontWeight: 600, lineHeight: 1.3 }}>
               {mobile
                 ? t("attendance.face.processing.slowMobile")
@@ -386,7 +387,7 @@ export function FaceProcessingOverlay({
               border: "1px solid rgba(239,68,68,0.5)",
             }}
           >
-            <span style={{ fontSize: warnIcon, flexShrink: 0 }}>⚠️</span>
+            <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}><AlertTriangle size={warnIcon} aria-hidden="true" /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <span style={{ color: "#fecaca", fontSize: warnText, fontWeight: 600, display: "block", lineHeight: 1.3 }}>
                 {mobile

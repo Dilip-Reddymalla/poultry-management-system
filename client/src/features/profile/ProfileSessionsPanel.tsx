@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Monitor } from "lucide-react";
 import { listSessions, revokeSession, logoutAll, type SessionInfo } from "../../api/auth.js";
 import { useToast } from "../../components/use-toast.js";
 import { Button } from "../../components/ui.js";
@@ -94,7 +95,7 @@ export function ProfileSessionsPanel(): React.ReactElement {
             >
               <div>
                 <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>
-                  🖥️ {s.deviceName ?? t("profile.sessions.unknownDevice")}
+                  <Monitor size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {s.deviceName ?? t("profile.sessions.unknownDevice")}
                 </div>
                 <div className="muted" style={{ fontSize: "0.75rem" }}>
                   {t("profile.sessions.meta", {

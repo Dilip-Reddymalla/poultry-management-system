@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { AlertTriangle, CalendarCheck2, CalendarX2, Clock3, Coffee, Hourglass, MapPinOff, ScanFace, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { AlertTriangle, CalendarCheck2, CalendarDays, CalendarX2, Clock, Clock3, Coffee, Globe, Hourglass, MapPinOff, ScanFace, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import type { Attendance, Shed, Shift } from "../../api/types.js";
 import { statusLabel, formatDate } from "../../lib/display.js";
 import { EmptyState, Panel, StatusTag, Button } from "../../components/ui.js";
@@ -315,7 +315,7 @@ export function AttendanceRosterTable({
                 {/* Meta row: Date & Shift & Station & Time */}
                 <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", flexWrap: "wrap", fontSize: "0.72rem" }}>
                   <span className="tag" style={{ background: "var(--surface-sunk)", fontWeight: 600, fontSize: "0.7rem", padding: "1px 6px" }}>
-                    📅 {formatDate(record.date)}
+                    <CalendarDays size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {formatDate(record.date)}
                   </span>
 
                   <span
@@ -347,7 +347,7 @@ export function AttendanceRosterTable({
 
                   {record.createdAt && (
                     <span className="muted" style={{ fontSize: "0.7rem", marginLeft: "auto", fontWeight: 500, whiteSpace: "nowrap" }}>
-                      🕒 {new Date(record.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      <Clock size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {new Date(record.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </span>
                   )}
                 </div>
@@ -368,7 +368,7 @@ export function AttendanceRosterTable({
                             padding: "1px 4px",
                           }}
                         >
-                          📸 {record.confidenceScore ? `${Math.round(record.confidenceScore)}%` : t("attendance.roster.faceAi")}
+                          <ScanFace size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {record.confidenceScore ? `${Math.round(record.confidenceScore)}%` : t("attendance.roster.faceAi")}
                         </span>
                         {record.snapshotUrl && (
                           <button
@@ -576,7 +576,7 @@ export function AttendanceRosterTable({
                               fontWeight: 600,
                             }}
                           >
-                            📸 {t("attendance.roster.faceAi")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
+                            <ScanFace size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("attendance.roster.faceAi")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
                           </span>
                           {record.snapshotUrl && (
                             <button
@@ -634,7 +634,7 @@ export function AttendanceRosterTable({
                           }}
                           title={`${t("attendance.roster.ipAddressPrefix")} ${record.ipAddress || t("attendance.roster.unknown")}, ${t("attendance.roster.accuracyPrefix")} ±${record.accuracy ? Math.round(record.accuracy > 1000 ? record.accuracy / 1000 : record.accuracy) + (record.accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m")) : t("attendance.roster.na")}`}
                         >
-                          🌐 {t("attendance.roster.ipFallback")} {record.ipAddress ? `(${record.ipAddress})` : ""} ↗
+                          <Globe size={13} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("attendance.roster.ipFallback")} {record.ipAddress ? `(${record.ipAddress})` : ""} ↗
                         </a>
                       ) : record.latitude != null && record.longitude != null ? (
                         <a

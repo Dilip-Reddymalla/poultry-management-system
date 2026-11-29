@@ -1,6 +1,7 @@
 import type React from "react";
 import { Button, Spinner } from "../../components/ui.js";
 import { useTranslation } from "react-i18next";
+import { Globe, MapPin, Wifi } from "lucide-react";
 import type { LocationSource } from "../../hooks/useGeolocation.js";
 
 interface LocationStatusAlertProps {
@@ -78,7 +79,7 @@ export function LocationStatusAlert({
       >
         <div style={{ flex: 1, minWidth: 220 }}>
           <span>
-            🌐 <strong>{t("attendance.location.ipFallbackActive")}</strong> {t("attendance.location.inferredFromNetworkIp")}{" "}
+            <Globe size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <strong>{t("attendance.location.ipFallbackActive")}</strong> {t("attendance.location.inferredFromNetworkIp")}{" "}
             {ipAddress ? `(${ipAddress})` : ""}
             {accuracy ? ` (±${Math.round(accuracy > 1000 ? accuracy / 1000 : accuracy)}${accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m")})` : ""}.
           </span>
@@ -210,7 +211,7 @@ export function LocationStatusAlert({
         }}
       >
         <span>
-          {isExact ? "📍" : "📶"} <strong>{label}:</strong> {latitude.toFixed(6)}, {longitude.toFixed(6)}
+          {isExact ? <MapPin size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> : <Wifi size={14} style={{ verticalAlign: "middle", marginRight: 4 }} />} <strong>{label}:</strong> {latitude.toFixed(6)}, {longitude.toFixed(6)}
           {accuracy ? ` (±${Math.round(accuracy)}m)` : ""}
         </span>
         {onRetry && (

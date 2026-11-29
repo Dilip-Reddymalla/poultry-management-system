@@ -7,6 +7,7 @@ import { ApiError } from "../../api/client.js";
 import type { FaceAccount } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
 import { EggIcon } from "../../components/icons.js";
+import { AlertTriangle, Camera, RefreshCw } from "lucide-react";
 import { Button, FormAlert } from "../../components/ui.js";
 import { LanguageSwitcher } from "../../i18n/LanguageSwitcher.js";
 import { OfflineNotice } from "../../pwa/OfflineNotice.js";
@@ -200,7 +201,7 @@ export function FaceLoginPage(): React.ReactElement {
             <LanguageSwitcher />
           </div>
 
-          <h1 className="signin__title">📷 {t("auth.faceLogin.title")}</h1>
+          <h1 className="signin__title"><Camera size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("auth.faceLogin.title")}</h1>
 
           <OfflineNotice />
           <AuthMethodTabs />
@@ -241,7 +242,7 @@ export function FaceLoginPage(): React.ReactElement {
             <>
               {cameraError ? (
                 <div className="alert alert--error" role="alert">
-                  <span>⚠️ {cameraError}</span>
+                  <span><AlertTriangle size={15} style={{ verticalAlign: "middle", marginRight: 4 }} /> {cameraError}</span>
                   <button
                     type="button"
                     className="linkbutton"
@@ -297,7 +298,7 @@ export function FaceLoginPage(): React.ReactElement {
                     fontSize: 14,
                   }}
                 >
-                  🔄
+                  <RefreshCw size={16} />
                 </button>
               </div>
 
@@ -311,7 +312,7 @@ export function FaceLoginPage(): React.ReactElement {
                 }}
                 style={{ width: "100%", minHeight: 52, fontSize: "1.05rem" }}
               >
-                📸 {t("auth.faceLogin.unlockButton")}
+                <Camera size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("auth.faceLogin.unlockButton")}
               </Button>
             </>
           )}

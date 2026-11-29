@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Moon, Sun, Sunrise, Timer, type LucideIcon } from "lucide-react";
 import { ApiError } from "../../api/client.js";
 import {
   fetchCompanyShiftTimings,
@@ -52,11 +53,11 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
     );
   }
 
-  const shiftIcons: Record<Shift, string> = {
-    MORNING_SHIFT: "🌅",
-    AFTERNOON_SHIFT: "☀️",
-    NIGHT_SHIFT: "🌙",
-    OVERTIME: "⏱️",
+  const shiftIcons: Record<Shift, LucideIcon> = {
+    MORNING_SHIFT: Sunrise,
+    AFTERNOON_SHIFT: Sun,
+    NIGHT_SHIFT: Moon,
+    OVERTIME: Timer,
   };
 
   return (
@@ -73,6 +74,7 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
           {shifts.map((item) => {
             const isCustom = item.source === "COMPANY";
             const disabled = item.isEnabled === false;
+            const ShiftIcon = shiftIcons[item.shift];
 
             return (
               <div
@@ -92,7 +94,7 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.5rem" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      <span style={{ fontSize: "1.4rem" }}>{shiftIcons[item.shift]}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center" }}><ShiftIcon size={22} aria-hidden="true" /></span>
                       <div>
                         <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 600 }}>{item.label}</h3>
                         <span style={{ fontSize: "0.72rem", color: "var(--ink-muted, #64748b)" }}>{item.shift}</span>
@@ -130,7 +132,7 @@ export function CompanyShiftTimingsTab({ companyId }: CompanyShiftTimingsTabProp
                     </strong>
                     {item.crossesMidnight && (
                       <span style={{ display: "block", fontSize: "0.72rem", color: "var(--clay, #d97706)", marginTop: "2px" }}>
-                        🌙 {t("companies.shiftTimings.crossesMidnight")}
+                        <Moon size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("companies.shiftTimings.crossesMidnight")}
                       </span>
                     )}
                   </div>

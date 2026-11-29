@@ -347,23 +347,36 @@ export function BulkAttendanceDialog({
           compact
         />
 
-        <div className="filters">
-          <label className="filters__field">
-            {t("attendance.bulk.personType")}
-            <select
-              className="input select"
-              value={personType}
-              onChange={(e) => {
-                setPersonType(e.target.value as PersonType);
+        <div className="field">
+          <span className="field__label">{t("attendance.bulk.personType")}</span>
+          <div className="segmented" role="group" aria-label={t("attendance.bulk.personType")}>
+            <button
+              type="button"
+              className={personType === "EMPLOYEE" ? "segmented__item segmented__item--active" : "segmented__item"}
+              aria-pressed={personType === "EMPLOYEE"}
+              onClick={() => {
+                setPersonType("EMPLOYEE");
                 setSelectedIds(new Set());
               }}
             >
-              <option value="EMPLOYEE">{t("attendance.bulk.employees")}</option>
-              <option value="WORKER">{t("attendance.bulk.workers")}</option>
-            </select>
-          </label>
-          <label className="filters__field">
-            {t("attendance.bulk.search")}
+              {t("attendance.bulk.employees")}
+            </button>
+            <button
+              type="button"
+              className={personType === "WORKER" ? "segmented__item segmented__item--active" : "segmented__item"}
+              aria-pressed={personType === "WORKER"}
+              onClick={() => {
+                setPersonType("WORKER");
+                setSelectedIds(new Set());
+              }}
+            >
+              {t("attendance.bulk.workers")}
+            </button>
+          </div>
+        </div>
+        <div>
+          <label>
+            <span className="field__label">{t("attendance.bulk.search")}</span>
             <input
               type="text"
               className="input"
@@ -372,8 +385,10 @@ export function BulkAttendanceDialog({
               onChange={(e) => setSearch(e.target.value)}
             />
           </label>
-          <label className="filters__field">
-            {t("attendance.bulk.statusToApply")}
+        </div>
+        <div>
+          <label>
+            <span className="field__label">{t("attendance.bulk.statusToApply")}</span>
             <select
               className="input select"
               value={status}

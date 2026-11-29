@@ -18,13 +18,13 @@ Legend: [x] done · [~] in progress · [ ] pending · ⏸ blocked/needs input
 - [x] #8 Hide admin tools (AdminOnlyRoute wired, auth-order fixed; sidebar role/permission gating verified; no stray field-facing admin links)
 - [~] #6 Face attendance step-by-step (FaceStepper progress rail added; large photo/name cards + no-similarity-scores still TODO)
 - [x] #9 Finish text size + tap targets (body 16px; --step--1 = 0.875rem; all 63 sub-0.8rem font rules raised to 0.8125rem)
-- [~] #11 Replace emoji with lucide icons (tab bar, KPI grid, dashboard KPI cards done; remaining decorative emoji across pages still TODO)
-- [~] #12/#13 Phone-first sign-in + shorter forms (OTP/phone tab now first; PhoneField + inputMode="numeric" OTP present; email+password unchanged for managers)
+- [~] #11 Replace emoji with lucide icons (tab bar, KPI grid, roster tabs, dashboard KPI cards, PWA/auth/profile/notifications/etc. done; minor decorative glyphs remain)
+- [x] #12 Phone-first + Face-first sign-in (Face is now the first/primary auth tab; OTP next, password last; OTP uses PhoneField + inputMode="numeric")
 - [x] #15 Save-state chip (SaveStateChip in topbar)
 - [x] E16 Shared layout primitives (Stack/Row/Card/BigButton in components/ui.tsx)
 
 ## Phase C — Maintainability
-- [ ] #17 Split giant pages
+- [~] #17 Split giant pages (Approvals: extracted ~373-line inspection modal into AttendanceApprovalsInspectionModal; page 1737→1408)
 - [x] #16 Shared layout parts + de-inline styles (foundation; roster refactor applied)
 - [ ] #18 Playwright/axe/screenshot tests in CI
 - [ ] #19 Real-user observation (final gate) ⏸ human-dependent

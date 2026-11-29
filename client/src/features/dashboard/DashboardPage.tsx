@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Building2, Egg, Tractor, Users } from "lucide-react";
 
 import { fetchEmployees, fetchFarms, fetchSheds } from "../../api/resources.js";
 import type { Shed } from "../../api/types.js";
@@ -32,7 +33,7 @@ function Kpi({
   label: string;
   value: string;
   detail?: string;
-  icon?: string;
+  icon?: React.ReactNode;
   tone?: "moss" | "clay";
 }): React.ReactElement {
   return (
@@ -155,7 +156,7 @@ export function DashboardPage(): React.ReactElement {
             onClick={() => navigate("/attendance/face")}
           >
             <CameraIcon className="button__icon" />
-            <span className="button__label">📸 {t("attendance.faceAttendance")}</span>
+            <span className="button__label">{t("attendance.faceAttendance")}</span>
           </Button>
         </section>
       ) : null}
@@ -182,7 +183,7 @@ export function DashboardPage(): React.ReactElement {
             <Kpi
               label={t("dashboard.kpi.activeEmployees")}
               value={formatNumber(employees.data?.pagination.total ?? 0)}
-              icon="👷"
+              icon={<Users size={18} />}
               tone="moss"
             />
           )
@@ -197,7 +198,7 @@ export function DashboardPage(): React.ReactElement {
             <Kpi
               label={t("dashboard.kpi.activeFarms")}
               value={formatNumber(activeFarms.length)}
-              icon="🏠"
+              icon={<Building2 size={18} />}
             />
           )
         ) : null}
@@ -213,13 +214,13 @@ export function DashboardPage(): React.ReactElement {
                 label={t("dashboard.kpi.shedsAvailable")}
                 value={formatNumber(available.length)}
                 detail={t("dashboard.kpi.shedsAvailableDetail", { total: formatNumber(shedList.length) })}
-                icon="🟢"
+                icon={<Tractor size={18} />}
                 tone="moss"
               />
               <Kpi
                 label={t("dashboard.kpi.birdCapacity")}
                 value={formatNumber(capacity)}
-                icon="🐔"
+                icon={<Egg size={18} />}
                 tone="clay"
               />
             </>

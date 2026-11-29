@@ -4,6 +4,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/use-auth.js";
+import { Home, User, ClipboardList, Camera } from "lucide-react";
 import { MenuIcon, SignOutIcon } from "../components/icons.js";
 import { Button } from "../components/ui.js";
 import { useToast } from "../components/use-toast.js";
@@ -152,7 +153,7 @@ export function AppLayout(): React.ReactElement {
                 isActive ? "mobile-tabbar__item mobile-tabbar__item--active" : "mobile-tabbar__item"
               }
             >
-              <span aria-hidden="true">🏠</span>
+              <Home size={20} aria-hidden="true" />
               <span>{t("nav.dashboard")}</span>
             </NavLink>
             {can("attendance:create") ? (
@@ -162,7 +163,7 @@ export function AppLayout(): React.ReactElement {
                   isActive ? "mobile-tabbar__item mobile-tabbar__item--active" : "mobile-tabbar__item"
                 }
               >
-                <span aria-hidden="true">📸</span>
+                <Camera size={20} aria-hidden="true" />
                 <span>{t("nav.faceAttendance")}</span>
               </NavLink>
             ) : null}
@@ -174,7 +175,7 @@ export function AppLayout(): React.ReactElement {
                   isActive ? "mobile-tabbar__item mobile-tabbar__item--active" : "mobile-tabbar__item"
                 }
               >
-                <span aria-hidden="true">📋</span>
+                <ClipboardList size={20} aria-hidden="true" />
                 <span>{t("nav.attendanceList")}</span>
               </NavLink>
             ) : null}
@@ -184,7 +185,7 @@ export function AppLayout(): React.ReactElement {
                 isActive ? "mobile-tabbar__item mobile-tabbar__item--active" : "mobile-tabbar__item"
               }
             >
-              <span aria-hidden="true">👤</span>
+              <User size={20} aria-hidden="true" />
               <span>{t("nav.myProfile")}</span>
             </NavLink>
           </nav>

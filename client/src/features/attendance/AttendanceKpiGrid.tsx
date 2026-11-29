@@ -2,6 +2,7 @@ import type { Shift } from "../../api/types.js";
 import { SHIFT_CONFIG, type AttendanceMetrics } from "./attendance-dashboard-types.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { useTranslation } from "react-i18next";
+import { Briefcase, CheckCircle2, Globe, Hourglass, ScanFace, Tractor, TrendingUp, UserX } from "lucide-react";
 
 export function AttendanceKpiGrid({
   metrics,
@@ -93,7 +94,7 @@ export function AttendanceKpiGrid({
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.rate")}</span>
-              <span style={{ fontSize: "0.9rem" }}>📈</span>
+              <TrendingUp size={16} aria-hidden="true" style={{ color: "var(--moss)" }} />
             </div>
             <div style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--moss)", lineHeight: 1.1 }}>
               {metrics.attendanceRate}%
@@ -128,7 +129,7 @@ export function AttendanceKpiGrid({
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.presentTitle")}</span>
-              <span style={{ fontSize: "0.9rem" }}>🟢</span>
+              <CheckCircle2 size={16} aria-hidden="true" style={{ color: "var(--moss)" }} />
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.3rem" }}>
               <span style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--ink)", lineHeight: 1.1 }}>
@@ -141,7 +142,7 @@ export function AttendanceKpiGrid({
               )}
             </div>
             <span className="muted" style={{ fontSize: "0.68rem" }}>
-              👔 {metrics.presentEmployees} · 🚜 {metrics.presentWorkers}
+              <Briefcase size={13} aria-hidden="true" style={{ verticalAlign: "middle", marginRight: 3 }} /> {metrics.presentEmployees} · <Tractor size={13} aria-hidden="true" style={{ verticalAlign: "middle", marginRight: 3 }} /> {metrics.presentWorkers}
             </span>
           </div>
 
@@ -161,7 +162,7 @@ export function AttendanceKpiGrid({
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.absencesTitle")}</span>
-              <span style={{ fontSize: "0.9rem" }}>🔴</span>
+              <UserX size={16} aria-hidden="true" style={{ color: "var(--rust)" }} />
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.3rem" }}>
               <span style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--rust)", lineHeight: 1.1 }}>
@@ -196,7 +197,7 @@ export function AttendanceKpiGrid({
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.faceAiTitle")}</span>
-              <span style={{ fontSize: "0.9rem" }}>📸</span>
+              <ScanFace size={16} aria-hidden="true" style={{ color: "#1f4d8f" }} />
             </div>
             <div style={{ fontSize: "1.4rem", fontWeight: 700, color: "#1f4d8f", lineHeight: 1.1 }}>
               {metrics.faceAiCount}
@@ -222,7 +223,7 @@ export function AttendanceKpiGrid({
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.pendingTitle")}</span>
-              <span style={{ fontSize: "0.9rem" }}>✍️</span>
+              <Hourglass size={16} aria-hidden="true" style={{ color: metrics.pendingApprovalCount > 0 ? "var(--clay)" : "var(--moss)" }} />
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: "1.4rem", fontWeight: 700, color: metrics.pendingApprovalCount > 0 ? "var(--clay)" : "var(--moss)", lineHeight: 1.1 }}>
@@ -262,7 +263,7 @@ export function AttendanceKpiGrid({
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.ipFallbackTitle")}</span>
-                <span style={{ fontSize: "0.9rem" }}>🌐</span>
+                <Globe size={16} aria-hidden="true" style={{ color: "#d97706" }} />
               </div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <span style={{ fontSize: "1.4rem", fontWeight: 700, color: "#d97706", lineHeight: 1.1 }}>

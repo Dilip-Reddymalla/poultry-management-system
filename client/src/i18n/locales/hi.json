@@ -47,7 +47,10 @@
     "approved": "मंजूर",
     "of": "में",
     "all": "सभी",
-    "fullName": "पूरा नाम"
+    "fullName": "पूरा नाम",
+    "signedOut": "लॉग आउट हो गया।",
+    "added": "{{name}} जोड़ा गया।",
+    "deleted": "{{name}} डिलीट हो गया।"
   },
   "status": {
     "active": "सक्रिय",
@@ -394,7 +397,10 @@
       "promotedFromTitle": "फार्म वर्कर से प्रमोटेड",
       "viewWorkerRecord": "पिछला वर्कर रिकॉर्ड देखें →",
       "careerOrigin": "मूल पद",
-      "promotedFrom": "से प्रमोटेड"
+      "promotedFrom": "से प्रमोटेड",
+      "updatedSuccess": "कर्मचारी अपडेट हो गया।",
+      "loginCreated": "लॉगिन बन गया।",
+      "loginRoleUpdated": "लॉगिन रोल सफलतापूर्वक अपडेट हुआ।"
     },
     "form": {
       "editTitle": "कर्मचारी एडिट करें",
@@ -509,6 +515,17 @@
       "graceBuffer": "ग्रेस बफर (शिफ्ट खत्म होने के बाद मिनट)",
       "graceHint": "डिफ़ॉल्ट: 5 मिनट। उदाहरण: अगर सुबह की शिफ्ट 13:00 बजे खत्म होती है, तो ऑटो-अनुपस्थित 13:05 पर 5-मिनट बफर के साथ मार्क करेगा।",
       "saveChanges": "बदलाव सेव करें"
+    },
+    "shiftTimings": {
+      "updateSuccess": "शिफ्ट टाइमिंग सफलतापूर्वक अपडेट हुई।",
+      "updateFailed": "शिफ्ट टाइमिंग अपडेट नहीं हो सकी।",
+      "resetSuccess": "शिफ्ट टाइमिंग कंपनी/सिस्टम डिफ़ॉल्ट पर रीसेट हुई।",
+      "resetFailed": "शिफ्ट टाइमिंग रीसेट नहीं हो सकी।",
+      "autoAbsentUpdateSuccess": "ऑटो-अनुपस्थित कटऑफ बफर +{{minutes}} मिनट पर अपडेट हुआ।",
+      "autoAbsentUpdateFailed": "ऑटो-अनुपस्थित स्थिति अपडेट नहीं हो सकी।",
+      "graceUpdateFailed": "ग्रेस बफर अपडेट नहीं हो सका।",
+      "autoAbsentEnabled": "इस फार्म के लिए स्वतः अनुपस्थित कटऑफ सक्षम हो गए।",
+      "autoAbsentDisabled": "इस फार्म के लिए स्वतः अनुपस्थित कटऑफ अक्षम हो गए।"
     },
     "roles": {
       "toggleEnabled": "{{name}} अब इस फार्म के लिए सक्षम है।",
@@ -643,7 +660,8 @@
       "approveIpSuccess": "{{count}} रिकॉर्ड स्वीकृत किए गए जहाँ लोकेशन नहीं मिला।",
       "approveIpFailed": "ये रिकॉर्ड स्वीकृत नहीं हुए।",
       "recorded": "हाजिरी दर्ज हो गई।",
-      "bulkRecorded": "बल्क हाजिरी दर्ज हो गई।"
+      "bulkRecorded": "बल्क हाजिरी दर्ज हो गई।",
+      "markedAbsent": "{{count}} लोग अनुपस्थित दर्ज किए गए।"
     },
     "confirm": {
       "approveAllTitle": "सभी लंबित स्वीकृत करें?",

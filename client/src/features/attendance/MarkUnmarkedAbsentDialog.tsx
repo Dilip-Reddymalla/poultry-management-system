@@ -9,6 +9,7 @@ import {
 import type { Farm, Shed, Shift } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
 import { Button, FormAlert, SelectField, Spinner, TextField } from "../../components/ui.js";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/use-auth.js";
 import { useToast } from "../../components/use-toast.js";
 import { useResource } from "../../hooks/useResource.js";
@@ -43,6 +44,7 @@ export function MarkUnmarkedAbsentDialog({
 }: MarkUnmarkedAbsentDialogProps): React.ReactElement {
   const { user } = useAuth();
   const { notify } = useToast();
+  const { t } = useTranslation();
   const showFarm = user?.scope.level === "COMPANY" || user?.scope.level === "GLOBAL";
 
   const [date, setDate] = useState(defaultDate);
@@ -152,7 +154,7 @@ export function MarkUnmarkedAbsentDialog({
         setLastSelectedShedId(shedId, farmId);
       }
 
-      notify("success", res.message || `Marked ${res.markedCount} people as Absent.`);
+      notify("success", res.message || t("attendance.toast.markedAbsent", { count: res.markedCount }));
       onSaved();
     } catch (caught: unknown) {
       setError(

@@ -47,7 +47,10 @@
     "approved": "Approved",
     "of": "of",
     "all": "All",
-    "fullName": "Full name"
+    "fullName": "Full name",
+    "signedOut": "Signed out.",
+    "added": "{{name}} added.",
+    "deleted": "{{name}} deleted."
   },
   "status": {
     "active": "Active",
@@ -394,7 +397,10 @@
       "promotedFromTitle": "Promoted from Farm Worker",
       "viewWorkerRecord": "View Historical Worker Record →",
       "careerOrigin": "Origin",
-      "promotedFrom": "Promoted from"
+      "promotedFrom": "Promoted from",
+      "updatedSuccess": "Employee updated.",
+      "loginCreated": "Login created.",
+      "loginRoleUpdated": "Login role updated successfully."
     },
     "form": {
       "editTitle": "Edit employee",
@@ -509,6 +515,17 @@
       "graceBuffer": "Grace Buffer (Minutes after shift end)",
       "graceHint": "Default: 5 minutes. Example: If morning shift ends at 13:00, auto-absent marks at 13:05 with a 5-minute buffer.",
       "saveChanges": "Save changes"
+    },
+    "shiftTimings": {
+      "updateSuccess": "Shift timing updated successfully.",
+      "updateFailed": "Failed to update shift timing.",
+      "resetSuccess": "Shift timing reset to company/system default.",
+      "resetFailed": "Failed to reset shift timing.",
+      "autoAbsentUpdateSuccess": "Auto-absent cutoff buffer updated to +{{minutes}} minutes.",
+      "autoAbsentUpdateFailed": "Failed to update auto-absent status.",
+      "graceUpdateFailed": "Failed to update grace buffer.",
+      "autoAbsentEnabled": "Automatic absent cutoffs enabled for this farm.",
+      "autoAbsentDisabled": "Automatic absent cutoffs disabled for this farm."
     },
     "roles": {
       "toggleEnabled": "{{name}} is now enabled for this farm.",
@@ -643,7 +660,8 @@
       "approveIpSuccess": "Approved {{count}} records where the location was not found.",
       "approveIpFailed": "Failed to approve these records.",
       "recorded": "Attendance recorded.",
-      "bulkRecorded": "Bulk attendance recorded."
+      "bulkRecorded": "Bulk attendance recorded.",
+      "markedAbsent": "Marked {{count}} people as absent."
     },
     "confirm": {
       "approveAllTitle": "Approve all pending?",

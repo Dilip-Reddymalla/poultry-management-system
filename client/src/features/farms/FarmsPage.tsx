@@ -144,7 +144,7 @@ export function FarmsPage(): React.ReactElement {
           }}
           onSaved={(farm) => {
             setCreating(false);
-            notify("success", `${farm.name} added.`);
+            notify("success", t("common.added", { name: farm.name }));
             farms.reload();
           }}
         />

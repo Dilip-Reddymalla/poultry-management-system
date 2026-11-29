@@ -131,7 +131,7 @@ export function CompaniesPage(): React.ReactElement {
           }}
           onSaved={(company) => {
             setCreating(false);
-            notify("success", `${company.name} added.`);
+            notify("success", t("common.added", { name: company.name }));
             companies.reload();
           }}
         />

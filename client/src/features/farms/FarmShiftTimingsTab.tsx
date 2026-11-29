@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiError } from "../../api/client.js";
 import {
   fetchFarm,
@@ -41,6 +42,7 @@ function formatCutoffTime(endHour: number, endMinute: number, graceMinutes: numb
 export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React.ReactElement {
   const { can } = useAuth();
   const { notify } = useToast();
+  const { t } = useTranslation();
   const canManage = can("farm:update");
 
   const farmResource = useResource<Farm>(
@@ -78,11 +80,11 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
       notify(
         "success",
         nextVal
-          ? "Automatic absent cutoffs enabled for this farm."
-          : "Automatic absent cutoffs disabled for this farm.",
+          ? t("farms.shiftTimings.autoAbsentEnabled")
+          : t("farms.shiftTimings.autoAbsentDisabled"),
       );
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : "Failed to update auto-absent status.");
+      notify("error", caught instanceof ApiError ? caught.message : t("farms.shiftTimings.autoAbsentUpdateFailed"));
     } finally {
       setTogglingAutoAbsent(false);
     }
@@ -96,9 +98,9 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
       const updated = await updateFarm(farmId, { autoAbsentGraceMinutes: effectiveGrace });
       farmResource.replace(updated);
       setCustomGrace(null);
-      notify("success", `Auto-absent cutoff buffer updated to +${effectiveGrace} minutes.`);
+      notify("success", t("farms.shiftTimings.autoAbsentUpdateSuccess", { minutes: effectiveGrace }));
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : "Failed to update grace buffer.");
+      notify("error", caught instanceof ApiError ? caught.message : t("farms.shiftTimings.graceUpdateFailed"));
     } finally {
       setSavingGrace(false);
     }
@@ -110,10 +112,10 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
 
     try {
       await resetFarmShiftTiming(farmId, shift);
-      notify("success", "Shift timing reset to company/system default.");
+      notify("success", t("farms.shiftTimings.resetSuccess"));
       timingsResource.reload();
     } catch (caught) {
-      notify("error", caught instanceof ApiError ? caught.message : "Failed to reset shift timing.");
+      notify("error", caught instanceof ApiError ? caught.message : t("farms.shiftTimings.resetFailed"));
     } finally {
       setResettingShift(null);
     }
@@ -464,7 +466,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
           onClose={() => setEditingShift(null)}
           onSaved={() => {
             setEditingShift(null);
-            notify("success", "Shift timing updated successfully.");
+            notify("success", t("farms.shiftTimings.updateSuccess"));
             timingsResource.reload();
           }}
         />

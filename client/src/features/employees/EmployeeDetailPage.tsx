@@ -80,7 +80,7 @@ export function EmployeeDetailPage(): React.ReactElement {
 
     try {
       await deleteEmployee(record.id);
-      notify("success", `${record.name} deleted.`);
+      notify("success", t("common.deleted", { name: record.name }));
       navigate("/employees");
     } catch (caught) {
       notify(
@@ -356,7 +356,7 @@ export function EmployeeDetailPage(): React.ReactElement {
           onSaved={(updated) => {
             employee.replace(updated);
             setEditing(false);
-            notify("success", "Employee updated.");
+            notify("success", t("employees.detail.updatedSuccess"));
           }}
         />
       ) : null}
@@ -369,7 +369,7 @@ export function EmployeeDetailPage(): React.ReactElement {
           }}
           onProvisioned={() => {
             setProvisioning(false);
-            notify("success", "Login created.");
+            notify("success", t("employees.detail.loginCreated"));
             employee.reload();
           }}
         />
@@ -384,7 +384,7 @@ export function EmployeeDetailPage(): React.ReactElement {
           onSaved={(updated) => {
             employee.replace(updated);
             setChangingRole(false);
-            notify("success", "Login role updated successfully.");
+            notify("success", t("employees.detail.loginRoleUpdated"));
           }}
         />
       ) : null}

@@ -170,7 +170,7 @@ export function EmployeesPage(): React.ReactElement {
 
   function handleCreated(employee: Employee): void {
     setCreating(false);
-    notify("success", `${employee.name} added.`);
+    notify("success", t("common.added", { name: employee.name }));
     employees.reload();
   }
 
@@ -516,7 +516,7 @@ export function EmployeesPage(): React.ReactElement {
             setDeleteBusy(true);
             try {
               await deleteEmployee(employeeToDelete.id);
-              notify("success", `${employeeToDelete.name} deleted.`);
+              notify("success", t("common.deleted", { name: employeeToDelete.name }));
               setEmployeeToDelete(null);
               employees.reload();
             } catch (caught: any) {

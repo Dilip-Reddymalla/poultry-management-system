@@ -66,7 +66,7 @@ export function AppLayout(): React.ReactElement {
 
     try {
       await signOut();
-      notify("info", "Signed out.");
+      notify("info", t("common.signedOut"));
       navigate("/login", { replace: true });
     } finally {
       setSigningOut(false);

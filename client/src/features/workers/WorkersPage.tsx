@@ -411,7 +411,7 @@ export function WorkersPage(): React.ReactElement {
           }}
           onSaved={(worker) => {
             setCreating(false);
-            notify("success", `${worker.name} added.`);
+            notify("success", t("common.added", { name: worker.name }));
             workers.reload();
           }}
         />

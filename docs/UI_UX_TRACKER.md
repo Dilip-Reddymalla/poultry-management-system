@@ -15,11 +15,11 @@ Legend: [x] done · [~] in progress · [ ] pending · ⏸ blocked/needs input
 ## Phase B — Daily jobs
 - [x] #5 Simple home for field staff (FieldHome)
 - [x] #7 Big status buttons on attendance list (roster status bar + collapsible filters)
-- [~] #8 Hide admin tools (AdminOnlyRoute wired, auth-order fixed; remove login links)
-- [ ] #6 Face attendance step-by-step flow
-- [~] #9 Finish text size + tap targets (body 16px + --step--1 raised to 0.875rem; sub-0.8rem font rules still present — NOT yet raised)
-- [ ] #11 Replace emoji with lucide icons
-- [ ] #12/#13 Phone-first sign-in + shorter forms
+- [x] #8 Hide admin tools (AdminOnlyRoute wired, auth-order fixed; sidebar role/permission gating verified; no stray field-facing admin links)
+- [~] #6 Face attendance step-by-step (FaceStepper progress rail added; large photo/name cards + no-similarity-scores still TODO)
+- [x] #9 Finish text size + tap targets (body 16px; --step--1 = 0.875rem; all 63 sub-0.8rem font rules raised to 0.8125rem)
+- [~] #11 Replace emoji with lucide icons (tab bar, KPI grid, dashboard KPI cards done; remaining decorative emoji across pages still TODO)
+- [~] #12/#13 Phone-first sign-in + shorter forms (OTP/phone tab now first; PhoneField + inputMode="numeric" OTP present; email+password unchanged for managers)
 - [x] #15 Save-state chip (SaveStateChip in topbar)
 - [x] E16 Shared layout primitives (Stack/Row/Card/BigButton in components/ui.tsx)
 

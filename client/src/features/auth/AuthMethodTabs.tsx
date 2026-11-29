@@ -6,8 +6,8 @@ export function AuthMethodTabs(): React.ReactElement {
   const { t } = useTranslation();
 
   const tabs = [
-    { to: "/login", icon: "🔑", label: t("auth.methodTabs.password") },
     { to: "/otp-login", icon: "📱", label: t("auth.methodTabs.otp") },
+    { to: "/login", icon: "🔑", label: t("auth.methodTabs.password") },
     { to: "/face-login", icon: "📷", label: t("auth.methodTabs.face") },
   ];
 

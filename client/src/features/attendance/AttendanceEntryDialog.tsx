@@ -244,6 +244,7 @@ export function AttendanceEntryDialog({
           error={locationError}
           onRetry={retryGps}
           onUseFallback={useFallbackLocation}
+          simple
         />
 
         <TextField

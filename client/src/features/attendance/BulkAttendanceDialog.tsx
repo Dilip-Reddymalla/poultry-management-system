@@ -279,6 +279,7 @@ export function BulkAttendanceDialog({
           error={locationError}
           onRetry={retryGps}
           onUseFallback={useFallbackLocation}
+          simple
         />
 
         <div className="filters">

@@ -16,8 +16,20 @@ interface LocationStatusAlertProps {
   error: string | null;
   onRetry?: () => void;
   onUseFallback?: () => void;
+  /**
+   * Compact, plain-language mode used in the single/bulk entry modals so field
+   * staff see a simple "location ready / getting location / could not get
+   * location" status instead of raw coordinates, accuracy and IP-fallback
+   * jargon. The GPS requirement and approval flags are unchanged.
+   */
+  simple?: boolean;
 }
 
+/**
+ * Geolocation status indicator. In full mode it surfaces the technical detail
+ * (coordinates, accuracy, IP fallback source). In `simple` mode it shows a
+ * one-line plain-language status that still enforces the same location rules.
+ */
 export function LocationStatusAlert({
   latitude,
   longitude,
@@ -30,12 +42,148 @@ export function LocationStatusAlert({
   error,
   onRetry,
   onUseFallback,
+  simple = false,
 }: LocationStatusAlertProps): React.ReactElement | null {
   const { t } = useTranslation();
   const hasValidLocation = Boolean(
     latitude !== null && longitude !== null && (latitude !== 0 || longitude !== 0),
   );
 
+  // ── Simple mode: one-line plain language ─────────────────────────────
+  if (simple) {
+    if (loading) {
+      return (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            padding: "10px 12px",
+            background: "#f0f9ff",
+            border: "1px solid #bae6fd",
+            borderRadius: 8,
+            fontSize: 13,
+            color: "#0369a1",
+            marginBottom: 12,
+          }}
+        >
+          <Spinner label={t("attendance.location.simpleAcquiring")} />
+          <span>{t("attendance.location.simpleAcquiring")}</span>
+        </div>
+      );
+    }
+
+    // IP fallback active (will be flagged for approval)
+    if (hasValidLocation && (locationSource === "IP_FALLBACK" || ipFallbackActive)) {
+      return (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 8,
+            padding: "8px 12px",
+            background: "#fffbeb",
+            border: "1px solid #fde68a",
+            borderRadius: 8,
+            fontSize: 13,
+            color: "#92400e",
+            marginBottom: 12,
+          }}
+        >
+          <span>
+            <Globe size={14} style={{ verticalAlign: "middle", marginRight: 4 }} />{" "}
+            <strong>{t("attendance.location.simpleFallback")}</strong>{" "}
+            {t("attendance.location.simpleFallbackNote")}
+          </span>
+          {onRetry && (
+            <Button
+              type="button"
+              variant="ghost"
+              style={{ padding: "4px 10px", fontSize: 12, background: "#fff", border: "1px solid #f59e0b", color: "#b45309", fontWeight: 600 }}
+              onClick={onRetry}
+            >
+              {t("attendance.location.simpleRetry")}
+            </Button>
+          )}
+        </div>
+      );
+    }
+
+    // GPS failed — show plain error + retry + optional approximate-location button
+    if (!hasValidLocation && (error || canUseFallback)) {
+      return (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            padding: "10px 12px",
+            background: "#fef2f2",
+            border: "1px solid #fecaca",
+            borderRadius: 8,
+            fontSize: 13,
+            color: "#991b1b",
+            marginBottom: 12,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+            <strong>{t("attendance.location.simpleError")}</strong>
+            {onRetry && (
+              <Button type="button" variant="ghost" style={{ padding: "4px 10px", fontSize: 12, background: "#fff", border: "1px solid #fca5a5", color: "#991b1b", fontWeight: 600 }} onClick={onRetry}>
+                {t("attendance.location.simpleRetry")}
+              </Button>
+            )}
+          </div>
+          {canUseFallback && onUseFallback && (
+            <Button
+              type="button"
+              variant="ghost"
+              style={{ alignSelf: "flex-start", padding: "6px 14px", fontSize: 12, fontWeight: 700, background: "#d97706", color: "#fff", border: "none", borderRadius: 6 }}
+              onClick={onUseFallback}
+            >
+              {t("attendance.location.simpleUseNetwork")}
+            </Button>
+          )}
+        </div>
+      );
+    }
+
+    // GPS success — plain positive confirmation
+    if (hasValidLocation && latitude !== null && longitude !== null) {
+      return (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "8px 12px",
+            background: "#f0fdf4",
+            border: "1px solid #bbf7d0",
+            borderRadius: 8,
+            fontSize: 13,
+            color: "#166534",
+            marginBottom: 12,
+          }}
+        >
+          <span>
+            <MapPin size={14} style={{ verticalAlign: "middle", marginRight: 4 }} />{" "}
+            <strong>{t("attendance.location.simpleOk")}</strong>
+          </span>
+          {onRetry && (
+            <button type="button" style={{ background: "transparent", border: "none", color: "#15803d", fontSize: 12, cursor: "pointer", textDecoration: "underline" }} onClick={onRetry}>
+              {t("attendance.location.refresh")}
+            </button>
+          )}
+        </div>
+      );
+    }
+
+    return null;
+  }
+
+  // ── Full mode: original detailed status ───────────────────────────────
   if (loading) {
     return (
       <div

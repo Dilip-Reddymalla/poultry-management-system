@@ -1188,7 +1188,15 @@
       "gpsVerified": "GPS Verified:",
       "cachedGps": "Cached GPS Fix:",
       "networkFix": "Network/Wi-Fi Fix:",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "simpleAcquiring": "Getting your location…",
+      "simpleOk": "✅ Location verified",
+      "simpleFallback": "⚠️ Using approximate location",
+      "simpleFallbackNote": "This record will be sent for approval.",
+      "simpleError": "⚠️ Couldn't get your location",
+      "simpleRetry": "Retry",
+      "simpleUseNetwork": "Use approximate location",
+      "simpleRefreshing": "Refreshing location…"
     },
     "correction": {
       "title": "Correct attendance",

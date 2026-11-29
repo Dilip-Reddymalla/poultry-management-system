@@ -45,7 +45,9 @@
     "promoted": "प्रमोटेड",
     "pending": "पेंडिंग",
     "approved": "मंजूर",
-    "of": "में"
+    "of": "में",
+    "all": "सभी",
+    "fullName": "पूरा नाम"
   },
   "status": {
     "active": "सक्रिय",
@@ -117,7 +119,9 @@
     "sectionMain": "मुख्य",
     "sectionAttendance": "हाजिरी",
     "sectionManage": "प्रबंधन",
-    "sectionAccount": "खाता"
+    "sectionAccount": "खाता",
+    "sections": "अनुभाग",
+    "notifications": "सूचनाएँ"
   },
   "guide": {
     "title": "त्वरित शुरुआत",
@@ -379,6 +383,7 @@
       "description": "रजिस्टर बनाना शुरू करने के लिए पहला कर्मचारी जोड़ें।"
     },
     "importCompleted": "कर्मचारी इम्पोर्ट पूरा हो गया।",
+    "joiningDate": "शामिल होने की तारीख",
     "deleteTitle": "{{name}} को डिलीट करें?",
     "deleteDescription": "कर्मचारी और उनके रिकॉर्ड डिलीट होंगे। यह वापस नहीं होगा।",
     "deleteConfirmLabel": "कर्मचारी डिलीट करें",
@@ -1153,6 +1158,9 @@
     "pageEyebrow": "अकाउंट",
     "pageTitle": "कंपनियाँ",
     "pageDescription": "वे संस्थाएँ जो फार्म चलाती हैं।",
+    "addCompany": "कंपनी जोड़ें",
+    "noCompaniesYet": "अभी कोई कंपनी नहीं",
+    "noCompaniesDesc": "कंपनी जोड़ें, फिर उससे जुड़े फार्म जोड़ें।",
     "roles": {
       "catalogTitle": "रोल्स कैटलॉग",
       "roleCount": "{{count}} रोल्स",
@@ -1426,5 +1434,11 @@
     "saved": "सेव हो गया",
     "sending": "भेजा जा रहा है…",
     "waiting": "इंटरनेट की प्रतीक्षा ({{count}})"
+  },
+  "notifications": {
+    "autoAbsentReminder": {
+      "title": "हाजिरी अनुस्मारक",
+      "body": "आपने {{farm}} पर {{shift}} की हाजिरी नहीं दर्ज की है। शिफ्ट खत्म होने से पहले दर्ज करें, ताकि स्वतः अनुपस्थित न चिह्नित हों।"
+    }
   }
 }

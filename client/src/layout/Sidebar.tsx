@@ -52,7 +52,7 @@ const NAV_ITEMS: NavItem[] = [
   { section: "attendance", to: "/attendance/face", labelKey: "nav.faceAttendance", permission: "attendance:create", operationalOnly: true, icon: PeopleIcon },
 
   { section: "account", to: "/audit-logs", labelKey: "nav.auditLogs", systemAdminOnly: true, icon: CalendarIcon },
-  { section: "account", to: "/notifications", labelKey: "Notifications", icon: BellIcon },
+  { section: "account", to: "/notifications", labelKey: "nav.notifications", icon: BellIcon },
   { section: "account", to: "/profile", labelKey: "nav.myProfile", icon: ProfileIcon },
 ];
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   CheckCircle,
   Smartphone,
@@ -16,11 +17,13 @@ import { useAuth } from "../../auth/use-auth.js";
 import { useToast } from "../../components/use-toast.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { Panel, Button, EmptyState } from "../../components/ui.js";
+import { notificationText } from "../../lib/notification-i18n.js";
 import "./NotificationsDashboardPage.css";
 
 export function NotificationsDashboardPage(): React.ReactElement {
   const { user } = useAuth();
   const { notify } = useToast();
+  const { t } = useTranslation();
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [total, setTotal] = useState(0);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -313,7 +316,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                     <div className="notification-card__title-group">
                       <div className="notification-card__title-line">
                         <strong style={{ fontWeight: isUnread ? 700 : 600 }}>
-                          {item.title}
+                          {notificationText(item, t).title}
                         </strong>
                         {isResolved ? (
                           <span
@@ -383,7 +386,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                 </div>
 
                 <div className="notification-card__body">
-                  {item.body}
+                  {notificationText(item, t).body}
                 </div>
 
                 {/* Metadata Pill Breakdown (if present) */}

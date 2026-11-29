@@ -102,11 +102,23 @@ export function RequirePermission({
 
 /**
  * Admin-only screens (audit logs, analytics, the Face AI sandbox) are for
- * System Admins and company-level executives. Field roles get a clear "not
- * available" state rather than a forbidden/redirect loop.
+ * System Admins and company-level executives.
+ *
+ * Auth is checked first: a logged-out visitor is sent to sign in (the same
+ * behaviour as ProtectedRoute) rather than shown the English "not available"
+ * screen. Only an authenticated non-admin sees the access-denied state.
  */
 export function AdminOnlyRoute(): React.ReactElement {
-  const { user } = useAuth();
+  const { status, user } = useAuth();
+  const location = useLocation();
+
+  if (status === "loading") {
+    return <SessionSplash />;
+  }
+
+  if (status === "anonymous") {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
 
   const isAdmin = Boolean(
     user?.isSystemAdmin || user?.scope.level === "COMPANY",

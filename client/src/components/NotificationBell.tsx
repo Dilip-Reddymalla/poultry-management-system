@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Bell, X } from "lucide-react";
 import {
   fetchNotifications,
@@ -8,6 +9,7 @@ import {
   type NotificationItem,
 } from "../api/notifications.js";
 import { usePushSubscription } from "../hooks/usePushSubscription.js";
+import { notificationText } from "../lib/notification-i18n.js";
 import "./NotificationBell.css";
 
 function formatRelativeTime(dateString: string): string {
@@ -26,6 +28,7 @@ function formatRelativeTime(dateString: string): string {
 }
 
 export function NotificationBell(): React.ReactElement {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -235,7 +238,7 @@ export function NotificationBell(): React.ReactElement {
                             className="notification-bell__item-title"
                             style={{ fontWeight: isUnread ? 700 : 500 }}
                           >
-                            {item.title}
+                            {notificationText(item, t).title}
                             {isResolved && (
                               <span
                                 style={{
@@ -260,7 +263,7 @@ export function NotificationBell(): React.ReactElement {
                           )}
                           {isUnread && <span className="notification-bell__item-dot" />}
                         </div>
-                        <p className="notification-bell__item-body">{item.body}</p>
+                        <p className="notification-bell__item-body">{notificationText(item, t).body}</p>
                       </div>
                     </div>
                   </Link>

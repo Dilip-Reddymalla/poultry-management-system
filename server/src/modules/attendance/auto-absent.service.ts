@@ -412,10 +412,17 @@ export async function processAutoAbsentReminders(
           userId: uid,
           category: "SYSTEM_ALERT",
           priority: "HIGH",
+          // English text is the fallback for push/service-worker display. The
+          // in-app renderer translates via metadata.i18nKey when present, so a
+          // Telugu/Hindi user sees the reminder in their own language.
           title: "Attendance reminder",
           body: `You haven't marked ${SHIFT_LABELS[shift]} attendance yet on ${farm.name}. Please record it before the shift ends to avoid being auto-marked absent.`,
           linkUrl: "/attendance/face",
-          metadata,
+          metadata: {
+            ...metadata,
+            i18nKey: "notifications.autoAbsentReminder",
+            i18nParams: { shift: SHIFT_LABELS[shift], farm: farm.name },
+          },
         });
         summary.remindersSent++;
       }

@@ -45,7 +45,9 @@
     "promoted": "Promoted",
     "pending": "Pending",
     "approved": "Approved",
-    "of": "of"
+    "of": "of",
+    "all": "All",
+    "fullName": "Full name"
   },
   "status": {
     "active": "Active",
@@ -117,7 +119,9 @@
     "sectionMain": "Main",
     "sectionAttendance": "Attendance",
     "sectionManage": "Manage",
-    "sectionAccount": "Account"
+    "sectionAccount": "Account",
+    "sections": "Sections",
+    "notifications": "Notifications"
   },
   "guide": {
     "title": "Quick start",
@@ -379,6 +383,7 @@
       "description": "Add an employee to get started."
     },
     "importCompleted": "Employee import completed.",
+    "joiningDate": "Joining date",
     "deleteTitle": "Delete {{name}}?",
     "deleteDescription": "This deletes the employee and their records. Cannot be undone.",
     "deleteConfirmLabel": "Delete employee",
@@ -1153,6 +1158,9 @@
     "pageEyebrow": "Account",
     "pageTitle": "Companies",
     "pageDescription": "The organisations that own the farms.",
+    "addCompany": "Add company",
+    "noCompaniesYet": "No companies yet",
+    "noCompaniesDesc": "Add a company, then add the farms that belong to it.",
     "roles": {
       "catalogTitle": "Roles Catalog",
       "roleCount": "{{count}} roles",
@@ -1426,5 +1434,11 @@
     "saved": "Saved",
     "sending": "Sending…",
     "waiting": "Waiting for internet ({{count}})"
+  },
+  "notifications": {
+    "autoAbsentReminder": {
+      "title": "Attendance reminder",
+      "body": "You haven't marked {{shift}} attendance yet on {{farm}}. Please record it before the shift ends to avoid being auto-marked absent."
+    }
   }
 }

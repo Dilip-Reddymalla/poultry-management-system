@@ -9,7 +9,8 @@
     "icons:generate": "node scripts/generate-pwa-icons.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "check:locales": "node scripts/check-locales.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

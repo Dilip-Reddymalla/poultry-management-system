@@ -45,7 +45,9 @@
     "promoted": "ప్రమోట్ చేయబడింది",
     "pending": "పెండింగ్",
     "approved": "ఆమోదించబడింది",
-    "of": "లో"
+    "of": "లో",
+    "all": "అన్నీ",
+    "fullName": "పూర్తి పేరు"
   },
   "status": {
     "active": "చురుకైన",
@@ -117,7 +119,9 @@
     "sectionMain": "ప్రధాన",
     "sectionAttendance": "హాజరు",
     "sectionManage": "నిర్వహణ",
-    "sectionAccount": "ఖాతా"
+    "sectionAccount": "ఖాతా",
+    "sections": "విభాగాలు",
+    "notifications": "నోటిఫికేషన్లు"
   },
   "guide": {
     "title": "శీఘ్ర ప్రారంభం",
@@ -379,6 +383,7 @@
       "description": "రిజిస్టర్ తయారు చేయడం మొదలుపెట్టడానికి మొదటి ఉద్యోగిని యాడ్ చేయండి."
     },
     "importCompleted": "ఉద్యోగుల ఇంపోర్ట్ పూర్తయింది.",
+    "joiningDate": "చేరిన తేదీ",
     "deleteTitle": "{{name}}ను తొలగించాలా?",
     "deleteDescription": "ఉద్యోగి మరియు రికార్డులు తొలగిపోతాయి. తిరిగి రాదు.",
     "deleteConfirmLabel": "ఉద్యోగిని తొలగించండి",
@@ -1153,6 +1158,9 @@
     "pageEyebrow": "అకౌంట్",
     "pageTitle": "కంపెనీలు",
     "pageDescription": "ఫారాలను నిర్వహించే సంస్థలు.",
+    "addCompany": "కంపెనీ జోడించండి",
+    "noCompaniesYet": "ఇంకా కంపెనీలు లేవు",
+    "noCompaniesDesc": "కంపెనీ జోడించండి, తర్వాత దానికి చెందిన ఫారాలను జోడించండి.",
     "roles": {
       "catalogTitle": "రోల్స్ కేటలాగ్",
       "roleCount": "{{count}} రోల్స్",
@@ -1426,5 +1434,11 @@
     "saved": "సేవ్ అయింది",
     "sending": "పంపుతోంది…",
     "waiting": "ఇంటర్నెట్ కోసం వేచి ఉంది ({{count}})"
+  },
+  "notifications": {
+    "autoAbsentReminder": {
+      "title": "హాజరు రిమైండర్",
+      "body": "మీరు {{farm}}లో {{shift}} హాజరు నమోదు చేయలేదు. షిఫ్ట్ ముగిసేలోపు నమోదు చేయండి, లేకపోతే స్వయంచాలకంగా గైర్హాజరుగా గుర్తించబడతారు."
+    }
   }
 }

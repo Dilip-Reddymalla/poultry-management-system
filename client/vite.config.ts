@@ -95,4 +95,15 @@ export default defineConfig({
   css: {
     transformer: 'lightningcss',
   },
+  server: {
+    proxy: {
+      // Mirror the production Vercel rewrite so the service worker's relative
+      // /api calls (e.g. push-subscription renewal) reach the backend in dev
+      // instead of returning the SPA HTML.
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+      },
+    },
+  },
 })

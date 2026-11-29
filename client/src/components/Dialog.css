@@ -47,6 +47,14 @@
   padding-top: var(--space-2);
 }
 
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 @media (max-width: 560px) {
   /*
    * Dialogs become bottom sheets: within thumb reach, and the on-screen
@@ -67,12 +75,14 @@
       calc(var(--space-5) + env(safe-area-inset-bottom));
   }
 
-  .dialog__footer {
+  .dialog__footer,
+  .dialog__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .dialog__footer .button {
+  .dialog__footer .button,
+  .dialog__actions .button {
     width: 100%;
   }
 }

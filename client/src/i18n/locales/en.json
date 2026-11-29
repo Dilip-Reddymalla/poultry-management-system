@@ -1070,6 +1070,8 @@
       "name": "Name",
       "code": "Code",
       "phone": "Phone",
+      "selectAll": "Select all",
+      "peopleCount": "{{count}} people",
       "saving": "Saving...",
       "markSelected": "Mark Selected ({{count}})"
     },

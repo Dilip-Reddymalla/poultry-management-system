@@ -38,6 +38,7 @@ import {
 
 import { ShiftChoice } from "./ShiftChoice.js";
 import { LocationStatusAlert } from "./LocationStatusAlert.js";
+import { AttendanceAvatar } from "./AttendanceAvatar.js";
 
 interface BulkAttendanceDialogProps {
   defaultDate: string;
@@ -151,6 +152,7 @@ export function BulkAttendanceDialog({
             name: e.name,
             code: e.employeeId ?? "—",
             phone: e.phone,
+            photoUrl: e.photoUrl,
           }))
       : (workers.data?.workers || [])
           .filter((w) => !markedWorkerSet.has(w.id))
@@ -160,6 +162,7 @@ export function BulkAttendanceDialog({
             name: w.name,
             code: w.workerId ?? "—",
             phone: w.phone,
+            photoUrl: w.photoUrl,
           }));
 
   // Client-side search filtering for instant responsive UI
@@ -423,47 +426,78 @@ export function BulkAttendanceDialog({
                 : t("attendance.bulk.noAvailable", { type: personType === "EMPLOYEE" ? t("attendance.bulk.typeEmployees") : t("attendance.bulk.typeWorkers") })}
             </p>
           ) : (
-            <table className="table">
-              <thead>
-                <tr>
-                  <th style={{ width: "40px" }}>
+            <ul className="bulk-people" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              <li
+                className="bulk-people__row bulk-people__row--head"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  padding: "0.35rem 0.5rem",
+                  fontSize: "0.78rem",
+                  fontWeight: 700,
+                  color: "var(--ink-soft)",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={
+                    displayedPeople.length > 0 &&
+                    displayedPeople.every((p) => selectedIds.has(p.id))
+                  }
+                  onChange={(e) => handleSelectAll(e.target.checked)}
+                  aria-label={t("attendance.bulk.selectAll")}
+                  style={{ margin: 0, accentColor: "var(--moss)" }}
+                />
+                <span>{t("attendance.bulk.selectAll")}</span>
+              </li>
+              {displayedPeople.map((person) => {
+                const selected = selectedIds.has(person.id);
+                return (
+                  <li
+                    key={person.id}
+                    onClick={() => handleSelect(person.id, !selected)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.6rem",
+                      padding: "0.4rem 0.5rem",
+                      borderRadius: "var(--radius-sm, 6px)",
+                      cursor: "pointer",
+                      background: selected ? "var(--moss-soft)" : "transparent",
+                    }}
+                  >
                     <input
                       type="checkbox"
-                      checked={
-                        displayedPeople.length > 0 &&
-                        displayedPeople.every((p) => selectedIds.has(p.id))
-                      }
-                      onChange={(e) => handleSelectAll(e.target.checked)}
+                      checked={selected}
+                      onChange={(e) => {
+                        e.stopPropagation();
+                        handleSelect(person.id, e.target.checked);
+                      }}
+                      style={{ margin: 0, accentColor: "var(--moss)" }}
                     />
-                  </th>
-                  <th>{t("attendance.bulk.name")}</th>
-                  <th>{t("attendance.bulk.code")}</th>
-                  <th>{t("attendance.bulk.phone")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {displayedPeople.map((person) => (
-                  <tr key={person.id}>
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={selectedIds.has(person.id)}
-                        onChange={(e) => handleSelect(person.id, e.target.checked)}
-                      />
-                    </td>
-                    <td>
-                      <strong>{person.name}</strong>
-                    </td>
-                    <td>
-                      <span className="muted">{person.code}</span>
-                    </td>
-                    <td>
-                      <span className="muted">{person.phone || "—"}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    <AttendanceAvatar
+                      photoUrl={person.photoUrl}
+                      name={person.name}
+                      type={person.type}
+                      size={36}
+                      noPreview
+                    />
+                    <span style={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
+                      <span style={{ display: "block", fontWeight: 600, fontSize: "0.9rem", lineHeight: 1.2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {person.name}
+                      </span>
+                      <span style={{ display: "block", fontSize: "0.78rem", color: "var(--ink-soft)", marginTop: 1 }}>
+                        {person.code}
+                        {person.phone ? ` · ${person.phone}` : ""}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
 

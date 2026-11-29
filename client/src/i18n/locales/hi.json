@@ -1070,6 +1070,8 @@
       "name": "नाम",
       "code": "कोड",
       "phone": "फ़ोन",
+      "selectAll": "सभी चुनें",
+      "peopleCount": "{{count}} लोग",
       "saving": "सहेजा जा रहा है...",
       "markSelected": "चयनित चिह्नित करें ({{count}})"
     },

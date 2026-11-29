@@ -373,7 +373,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
   return (
     <>
       <div className="stack" style={{ gap: isMobile ? "0.85rem" : "1.25rem" }}>
-      <PageHeader title="Attendance Approvals" />
+      <PageHeader title={t("attendance.approvalsTitle")} />
 
       {/* KPI Insight Metric Cards */}
       <div

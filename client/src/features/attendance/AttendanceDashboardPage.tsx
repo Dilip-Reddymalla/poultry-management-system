@@ -754,7 +754,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
       ) : (
         <PageHeader
           eyebrow="Operations"
-          title="Live Attendance"
+          title={t("attendance.liveTitle")}
           actions={
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
               <Button

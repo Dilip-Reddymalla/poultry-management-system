@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiError } from "../../api/client.js";
 import {
   createFarmCustomRole,
@@ -28,6 +29,7 @@ export function CustomRoleDialog({
   onClose,
   onSaved,
 }: CustomRoleDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const isEditing = Boolean(role);
   const permissionsResource = useResource<Permission[]>("permissions", () => fetchPermissions());
 
@@ -108,8 +110,8 @@ export function CustomRoleDialog({
 
   return (
     <Dialog
-      title={isEditing ? `Edit Custom Role: ${role?.name}` : "Create Custom Role"}
-      description="Define a specialized operational role with custom permissions for this farm."
+      title={isEditing ? t("farms.customRole.editTitle", { name: role?.name }) : t("farms.customRole.createTitle")}
+      description={t("farms.customRole.description")}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -118,26 +120,26 @@ export function CustomRoleDialog({
 
         <TextField
           id="custom-role-name"
-          label="Role Name"
+          label={t("farms.customRole.nameLabel")}
           required
           value={name}
-          placeholder="e.g. Broiler Health Specialist"
+          placeholder={t("farms.customRole.namePlaceholder")}
           errors={error?.fieldErrors.name}
           onChange={(event) => setName(event.target.value)}
         />
 
         <TextField
           id="custom-role-desc"
-          label="Description (Optional)"
+          label={t("farms.customRole.descriptionLabel")}
           value={description}
-          placeholder="Brief summary of duties and responsibilities"
+          placeholder={t("farms.customRole.descriptionPlaceholder")}
           errors={error?.fieldErrors.description}
           onChange={(event) => setDescription(event.target.value)}
         />
 
         <div className="field">
           <label htmlFor="custom-role-rank" className="field__label">
-            Hierarchy Rank: <strong>{rank}</strong>
+            {t("farms.customRole.rankLabel")}: <strong>{rank}</strong>
           </label>
           <input
             id="custom-role-rank"
@@ -150,18 +152,18 @@ export function CustomRoleDialog({
             style={{ width: "100%", accentColor: "var(--moss, #2e7d32)" }}
           />
           <span className="field__hint">
-            Defines supervisory rank (Worker is 10, Supervisor is 50, Incharge is 60, DGM is 80).
+            {t("farms.customRole.rankHint")}
           </span>
         </div>
 
         <div className="field">
           <span className="field__label">
-            Role Permissions ({selectedPermissionIds.size} selected)
+            {t("farms.customRole.permissionsLabel", { count: selectedPermissionIds.size })}
           </span>
 
           {permissionsResource.loading ? (
             <p className="field__hint">
-              <Spinner label="Loading permissions" /> Loading permissions…
+              <Spinner label={t("farms.customRole.loadingPermissions")} /> {t("farms.customRole.loadingPermissions")}…
             </p>
           ) : (
             <div
@@ -221,7 +223,7 @@ export function CustomRoleDialog({
                           fontWeight: 600,
                         }}
                       >
-                        {allSelected ? "Deselect All" : "Select All"}
+                        {allSelected ? t("farms.customRole.deselectAll") : t("farms.customRole.selectAll")}
                       </button>
                     </div>
 
@@ -281,10 +283,10 @@ export function CustomRoleDialog({
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" variant="primary" disabled={busy || !name.trim()}>
-            {busy ? <Spinner label="Saving…" /> : isEditing ? "Save Changes" : "Create Role"}
+            {busy ? <Spinner label={t("farms.customRole.saving")} /> : isEditing ? t("farms.customRole.saveChanges") : t("farms.customRole.createRole")}
           </Button>
         </div>
       </form>

@@ -145,25 +145,25 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
   return (
     <div className="stack" style={{ gap: "1.5rem" }}>
       <Panel
-        title="Automated Absent Marking"
-        eyebrow="Attendance Policy"
+        title={t("farms.shiftTimings.absentMarkingTitle")}
+        eyebrow={t("farms.shiftTimings.absentMarkingEyebrow")}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
           <div style={{ maxWidth: "620px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontWeight: 600, fontSize: "0.95rem" }}>
-              <span>Auto-Absent Status:</span>
+              <span>{t("farms.shiftTimings.autoAbsentStatusLabel")}</span>
               {isAutoAbsentOn ? (
                 <span className="tag" style={{ background: "var(--moss-soft)", color: "var(--moss)", fontWeight: 700 }}>
-                  ● Active (Enabled)
+                  {t("farms.shiftTimings.activeEnabled")}
                 </span>
               ) : (
                 <span className="tag" style={{ background: "var(--rust-soft, #fee2e2)", color: "var(--rust, #dc2626)", fontWeight: 700 }}>
-                  ○ Disabled
+                  {t("farms.shiftTimings.disabled")}
                 </span>
               )}
             </div>
             <p style={{ color: "var(--ink-muted, #64748b)", fontSize: "0.85rem", marginTop: "0.4rem", marginBottom: 0, lineHeight: 1.45 }}>
-              When enabled, active employees and workers without recorded attendance are automatically marked as <strong>ABSENT</strong> after each shift end time plus the configured grace buffer.
+              {t("farms.shiftTimings.autoAbsentDescription")}
             </p>
           </div>
           {canManage && (
@@ -173,7 +173,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
               onClick={handleToggleAutoAbsent}
               style={{ minWidth: "160px" }}
             >
-              {isAutoAbsentOn ? "Turn Off Auto-Absent" : "Turn On Auto-Absent"}
+              {isAutoAbsentOn ? t("farms.shiftTimings.turnOffAutoAbsent") : t("farms.shiftTimings.turnOnAutoAbsent")}
             </Button>
           )}
         </div>
@@ -191,10 +191,10 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
             <div>
               <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "0.95rem", fontWeight: 600 }}>
-                Shift End Grace Buffer
+                {t("farms.shiftTimings.graceBufferTitle")}
               </h4>
               <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--ink-muted, #64748b)" }}>
-                Extra time allowed after the shift closes before unrecorded staff are marked absent.
+                {t("farms.shiftTimings.graceBufferDescription")}
               </p>
             </div>
 
@@ -207,7 +207,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                     onClick={() => setCustomGrace(null)}
                     disabled={savingGrace}
                   >
-                    Reset
+                    {t("farms.shiftTimings.reset")}
                   </Button>
                 )}
                 <Button
@@ -217,7 +217,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                   disabled={!isGraceDirty}
                   onClick={handleSaveGrace}
                 >
-                  Save Buffer
+                  {t("farms.shiftTimings.saveBuffer")}
                 </Button>
               </div>
             )}
@@ -239,14 +239,14 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
               style={{ width: "85px", textAlign: "center", fontWeight: 700, fontSize: "1rem" }}
             />
             <span style={{ fontSize: "0.875rem", color: "var(--ink-muted, #64748b)", fontWeight: 500 }}>
-              minutes after shift ends
+              {t("farms.shiftTimings.minutesAfterShiftEnds")}
             </span>
 
             {/* Quick Presets */}
             {canManage && (
               <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", marginLeft: "auto", flexWrap: "wrap" }}>
                 <span style={{ fontSize: "0.78rem", color: "var(--ink-muted, #64748b)", marginRight: "0.25rem" }}>
-                  Presets:
+                  {t("farms.shiftTimings.presets")}
                 </span>
                 {[0, 5, 10, 15, 30, 60].map((preset) => {
                   const isSelected = effectiveGrace === preset;
@@ -268,7 +268,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                         transition: "all 0.15s ease",
                       }}
                     >
-                      {preset === 0 ? "0m (Immediate)" : preset === 5 ? "5m (Default)" : `${preset}m`}
+                      {preset === 0 ? t("farms.shiftTimings.zeroMinImmediate") : preset === 5 ? t("farms.shiftTimings.fiveMinDefault") : `${preset}m`}
                     </button>
                   );
                 })}
@@ -279,7 +279,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
           {/* Live Cutoff Schedule Preview */}
           <div style={{ marginTop: "1.25rem", borderTop: "1px solid var(--line, #e2e8f0)", paddingTop: "1rem" }}>
             <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--ink-muted, #64748b)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-              Calculated Auto-Absent Cutoff Times
+              {t("farms.shiftTimings.calculatedCutoffTitle")}
             </span>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.75rem", marginTop: "0.5rem" }}>
               {shifts
@@ -305,7 +305,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                           <span>{s.label}</span>
                         </div>
                         <div style={{ fontSize: "0.72rem", color: "var(--ink-muted, #64748b)", marginTop: "2px" }}>
-                          Ends {formatCutoffTime(s.endHour, s.endMinute, 0)}
+                          {t("farms.shiftTimings.ends", { time: formatCutoffTime(s.endHour, s.endMinute, 0) })}
                         </div>
                       </div>
                       <div style={{ textAlign: "right" }}>
@@ -313,7 +313,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                           {cutoffTime}
                         </div>
                         <span style={{ fontSize: "0.68rem", color: isAutoAbsentOn ? "var(--moss, #2e7d32)" : "var(--rust, #dc2626)" }}>
-                          {isAutoAbsentOn ? `+${effectiveGrace}m buffer` : "Paused"}
+                          {isAutoAbsentOn ? t("farms.shiftTimings.bufferSuffix", { minutes: effectiveGrace }) : t("farms.shiftTimings.paused")}
                         </span>
                       </div>
                     </div>
@@ -325,11 +325,11 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
       </Panel>
 
       <Panel
-        title="Shift Schedule & Working Hours"
-        eyebrow="Operating Windows"
+        title={t("farms.shiftTimings.scheduleTitle")}
+        eyebrow={t("farms.shiftTimings.scheduleEyebrow")}
       >
         <p style={{ color: "var(--ink-muted, #64748b)", fontSize: "0.875rem", marginBottom: "1.25rem" }}>
-          Configure working windows and attendance punch boundaries for each shift on this farm. Timings not customized here automatically inherit your company defaults.
+          {t("farms.shiftTimings.scheduleDescription")}
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: "1rem" }}>
@@ -388,25 +388,25 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                       }}
                     >
                       {disabled
-                        ? "Disabled"
+                        ? t("farms.shiftTimings.disabledTag")
                         : isCustom
-                        ? "Farm Override"
+                        ? t("farms.shiftTimings.farmOverride")
                         : isCompany
-                        ? "Company Default"
-                        : "System Default"}
+                        ? t("farms.shiftTimings.companyDefault")
+                        : t("farms.shiftTimings.systemDefault")}
                     </span>
                   </div>
 
                   <div style={{ margin: "1rem 0 0.5rem" }}>
                     <span style={{ fontSize: "0.75rem", color: "var(--ink-muted, #64748b)", textTransform: "uppercase", letterSpacing: "0.04em", display: "block" }}>
-                      Allowed Window
+                      {t("farms.shiftTimings.allowedWindow")}
                     </span>
                     <strong style={{ fontSize: "1.1rem", color: "var(--ink, #1e293b)" }}>
                       {item.timeRange}
                     </strong>
                     {item.crossesMidnight && (
                       <span style={{ display: "block", fontSize: "0.72rem", color: "var(--clay, #d97706)", marginTop: "2px" }}>
-                        🌙 Crosses midnight boundary
+                        {t("farms.shiftTimings.crossesMidnight")}
                       </span>
                     )}
                   </div>
@@ -436,11 +436,11 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                         textDecoration: "underline",
                       }}
                     >
-                      {isResetting ? "Resetting…" : "Reset to Default"}
+                      {isResetting ? t("farms.shiftTimings.resetting") : t("farms.shiftTimings.resetToDefault")}
                     </button>
                   ) : (
                     <span style={{ fontSize: "0.75rem", color: "var(--ink-muted, #94a3b8)" }}>
-                      Standard schedule
+                      {t("farms.shiftTimings.standardSchedule")}
                     </span>
                   )}
 
@@ -449,7 +449,7 @@ export function FarmShiftTimingsTab({ farmId }: FarmShiftTimingsTabProps): React
                       variant="secondary"
                       onClick={() => setEditingShift(item)}
                     >
-                      Configure
+                      {t("farms.shiftTimings.configure")}
                     </Button>
                   )}
                 </div>
@@ -489,6 +489,7 @@ function ShiftTimingDialog({
   onClose,
   onSaved,
 }: ShiftTimingDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const [label, setLabel] = useState(item.label);
   const [startHour, setStartHour] = useState(item.startHour);
   const [startMinute, setStartMinute] = useState(item.startMinute);
@@ -556,8 +557,8 @@ function ShiftTimingDialog({
 
   return (
     <Dialog
-      title={`Configure ${item.label}`}
-      description="Set custom working hours for this shift. Workers punching outside this window will be flagged."
+      title={t("farms.shiftTimings.dialogTitle", { label: item.label })}
+      description={t("farms.shiftTimings.dialogDescription")}
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
@@ -565,7 +566,7 @@ function ShiftTimingDialog({
 
         <TextField
           id="shift-label"
-          label="Display Label"
+          label={t("farms.shiftTimings.displayLabel")}
           value={label}
           required
           onChange={(e) => setLabel(e.target.value)}
@@ -574,7 +575,7 @@ function ShiftTimingDialog({
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "1rem" }}>
           <div className="field">
             <label htmlFor="shift-start" className="field__label">
-              Start Time
+              {t("farms.shiftTimings.startTime")}
             </label>
             <input
               id="shift-start"
@@ -587,7 +588,7 @@ function ShiftTimingDialog({
 
           <div className="field">
             <label htmlFor="shift-end" className="field__label">
-              End Time
+              {t("farms.shiftTimings.endTime")}
             </label>
             <input
               id="shift-end"
@@ -607,7 +608,7 @@ function ShiftTimingDialog({
               onChange={(e) => setCrossesMidnight(e.target.checked)}
               style={{ accentColor: "var(--moss, #2e7d32)" }}
             />
-            <span>This shift crosses midnight (e.g. 7 PM to 4 AM)</span>
+            <span>{t("farms.shiftTimings.crossesMidnightLabel")}</span>
           </label>
 
           <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem", cursor: "pointer" }}>
@@ -617,16 +618,16 @@ function ShiftTimingDialog({
               onChange={(e) => setIsEnabled(e.target.checked)}
               style={{ accentColor: "var(--moss, #2e7d32)" }}
             />
-            <span>Enable this shift for attendance recording on this farm</span>
+            <span>{t("farms.shiftTimings.enableForRecording")}</span>
           </label>
         </div>
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("farms.shiftTimings.cancel")}
           </Button>
           <Button type="submit" variant="primary" disabled={busy}>
-            {busy ? <Spinner label="Saving…" /> : "Save Schedule"}
+            {busy ? <Spinner label={t("farms.shiftTimings.saving")} /> : t("farms.shiftTimings.saveSchedule")}
           </Button>
         </div>
       </form>

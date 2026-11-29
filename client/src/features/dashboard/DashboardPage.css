@@ -216,6 +216,21 @@ button.strip__cell:hover {
   flex-shrink: 0;
 }
 
+/* The first-run "what to do" buttons read flat as plain white-outline
+ * secondary buttons. Give them the app's moss tint so they echo the brand
+ * accent (the same soft-tint treatment used for action chips elsewhere) while
+ * staying clearly secondary to the solid quick-action button. */
+.guide__item .button--secondary {
+  border-color: color-mix(in srgb, var(--moss) 40%, var(--line));
+  background-color: var(--moss-soft);
+  color: var(--moss);
+}
+
+.guide__item .button--secondary:hover:not(:disabled) {
+  border-color: var(--moss);
+  background-color: var(--surface);
+}
+
 @media (max-width: 560px) {
   .guide {
     flex-direction: column;

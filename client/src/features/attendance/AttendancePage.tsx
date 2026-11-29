@@ -1,14 +1,16 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   fetchAttendance,
   fetchFarms,
+  fetchSheds,
   type AttendanceListResponse,
 } from "../../api/resources.js";
 import type {
   AttendanceStatus,
   Farm,
+  Shed,
   Shift,
 } from "../../api/types.js";
 import { ATTENDANCE_STATUSES, SHIFTS } from "../../api/types.js";
@@ -29,6 +31,10 @@ import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { formatDate, statusLabel, todayInputValue } from "../../lib/display.js";
 import { useAutoSelectFarm } from "../../lib/farm-selection.js";
+import {
+  getLastSelectedShedFarmId,
+  getLastSelectedShedId,
+} from "../../lib/shed-selection.js";
 import { SHIFT_ICONS } from "../../lib/shift-timing.js";
 import { AttendanceEntryDialog } from "./AttendanceEntryDialog.js";
 import { BulkAttendanceDialog } from "./BulkAttendanceDialog.js";
@@ -106,6 +112,28 @@ export function AttendancePage({
   const status = (params.get("status") || "") as AttendanceStatus | "";
   const search = params.get("q") || "";
   const page = Number(params.get("page")) || 1;
+
+  // Shed filter. If the user hasn't explicitly chosen one, fall back to the
+  // shed they last used while marking attendance (if it still belongs to this
+  // farm) so the roster opens on their usual shed.
+  const explicitShedId = params.get("shedId") || "";
+  const sheds = useResource<Shed[]>(
+    `attendance-sheds:${farmId}`,
+    (signal) => fetchSheds(farmId ? { farmId } : {}, signal),
+    { enabled: !personMode },
+  );
+  const shedOptions = sheds.data ?? [];
+  const storedShed = getLastSelectedShedId();
+  const storedShedFarm = getLastSelectedShedFarmId();
+  // The effective farm for the stored-shed match: explicit URL farm, or the
+  // user's implicit farm when farm-scoped (no farm picker shown).
+  const effectiveFarmId = farmId || user?.scope?.farmId || "";
+  const storedShedValid =
+    storedShed !== "" &&
+    storedShedFarm === effectiveFarmId &&
+    shedOptions.some((s) => s.id === storedShed);
+  const shedId = explicitShedId || (storedShedValid ? storedShed : "");
+  const usingStoredShed = shedId !== "" && explicitShedId === "";
   const setPage = useCallback(
     (v: number) => {
       setParams(
@@ -228,6 +256,7 @@ export function AttendancePage({
         limit: PAGE_SIZE, 
         date, 
         farmId, 
+        ...(shedId !== "" ? { shedId } : {}),
         ...(status !== "" ? { status } : {}), 
         ...(shift !== "" ? { shift } : {}),
         ...(search !== "" ? { search } : {}),
@@ -241,7 +270,19 @@ export function AttendancePage({
     (signal) => fetchAttendance(query, signal),
   );
 
-  const rows = attendance.data?.attendance ?? [];
+  const rawRows = attendance.data?.attendance ?? [];
+
+  // Auto-detect the attendance the current user recorded and surface it first.
+  const rows = useMemo(() => {
+    if (!user?.id) return rawRows;
+    return [...rawRows].sort((a, b) => {
+      const aMine = a.recordedById === user.id;
+      const bMine = b.recordedById === user.id;
+      if (aMine && !bMine) return -1;
+      if (!aMine && bMine) return 1;
+      return 0;
+    });
+  }, [rawRows, user?.id]);
 
   function handleSaved(): void {
     setCreating(false);
@@ -434,6 +475,37 @@ export function AttendancePage({
               </label>
             ) : null}
 
+            {!personMode && shedOptions.length > 0 ? (
+              <label className="filters__field" title="Filter by shed">
+                <span className="visually-hidden">Shed</span>
+                <select
+                  className="input select"
+                  value={shedId}
+                  onChange={(event) => {
+                    updateFilters({ shedId: event.target.value });
+                  }}
+                >
+                  <option value="">All Sheds</option>
+                  {shedOptions
+                    .filter((s) => s.status !== "INACTIVE")
+                    .map((shed) => (
+                      <option key={shed.id} value={shed.id}>
+                        {shed.number.toLowerCase().includes("ac room")
+                          ? t("attendance.acRoom")
+                          : shed.number.toLowerCase().startsWith("shed")
+                          ? shed.number.replace("-", " ")
+                          : t("attendance.shedNumber", { number: shed.number })}
+                      </option>
+                    ))}
+                </select>
+                {usingStoredShed ? (
+                  <span className="tag" style={{ marginLeft: "0.4rem", background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.72rem", whiteSpace: "nowrap" }}>
+                    ✦ from your marking
+                  </span>
+                ) : null}
+              </label>
+            ) : null}
+
             <div className="segmented" role="group" aria-label={t("attendance.shift.label")}>
               <button
                 type="button"
@@ -574,7 +646,14 @@ export function AttendancePage({
                       />
                     </span>
                     <div className="photo-roster__info">
-                      <div className="photo-roster__name">{record.person.name}</div>
+                      <div className="photo-roster__name">
+                        {record.person.name}
+                        {user?.id && record.recordedById === user.id ? (
+                          <span className="tag" style={{ marginLeft: "0.35rem", background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.65rem", padding: "0 4px" }}>
+                            My
+                          </span>
+                        ) : null}
+                      </div>
                       <div className="photo-roster__meta">
                         <span>{SHIFT_ICONS[record.shift]}</span>
                         {record.shed?.number ? (
@@ -623,7 +702,14 @@ export function AttendancePage({
                             size={32}
                           />
                           <div>
-                            <div>{record.person.name}</div>
+                            <div>
+                              {record.person.name}
+                              {user?.id && record.recordedById === user.id ? (
+                                <span className="tag" style={{ marginLeft: "0.35rem", background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.62rem", padding: "0 4px" }}>
+                                  My
+                                </span>
+                              ) : null}
+                            </div>
                             <span className="table__sub numeric">
                               {record.person.type === "EMPLOYEE"
                                 ? t("attendance.employee")

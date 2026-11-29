@@ -29,6 +29,10 @@ import { useTranslation } from "react-i18next";
 import {
   getLastSelectedFarmId,
 } from "../../lib/farm-selection.js";
+import {
+  setLastSelectedShedId,
+  useLastShedPreference,
+} from "../../lib/shed-selection.js";
 
 import { ShiftChoice } from "./ShiftChoice.js";
 import { LocationStatusAlert } from "./LocationStatusAlert.js";
@@ -56,7 +60,6 @@ export function BulkAttendanceDialog({
   const [chosenFarmId, setChosenFarmId] = useState(
     defaultFarmId || getLastSelectedFarmId() || "",
   );
-  const [shedId, setShedId] = useState("");
   const [status, setStatus] = useState<AttendanceStatus>("PRESENT");
   const [search, setSearch] = useState("");
   const [saving, setSaving] = useState(false);
@@ -86,6 +89,11 @@ export function BulkAttendanceDialog({
   const sheds = useResource<Shed[]>(
     `sheds:picker:${farmId}`,
     () => fetchSheds(farmId ? { farmId } : {})
+  );
+
+  const { shedId, setShedId } = useLastShedPreference(
+    farmId,
+    sheds.data ?? [],
   );
 
   const markedIds = useResource(
@@ -211,6 +219,10 @@ export function BulkAttendanceDialog({
       });
 
       const saved = await bulkCreateAttendanceWithOffline({ records });
+
+      if (farmId) {
+        setLastSelectedShedId(shedId, farmId);
+      }
 
       if (saved.queued) {
         notify(

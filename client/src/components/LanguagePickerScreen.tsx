@@ -21,6 +21,10 @@ export function LanguagePickerScreen(): React.ReactElement {
     } catch {
       // ignore storage errors
     }
+    // The language choice is read once at App mount, so a plain state update will
+    // not leave the picker. Force a full navigation to the login page, which
+    // reloads the app and re-evaluates the stored language flag.
+    window.location.assign("/login");
   };
 
   const languages = [

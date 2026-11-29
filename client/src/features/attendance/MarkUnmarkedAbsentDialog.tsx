@@ -19,6 +19,10 @@ import { getCurrentShift } from "../../lib/shift-timing.js";
 import {
   getLastSelectedFarmId,
 } from "../../lib/farm-selection.js";
+import {
+  setLastSelectedShedId,
+  useLastShedPreference,
+} from "../../lib/shed-selection.js";
 
 import { ApiError } from "../../api/client.js";
 
@@ -46,7 +50,6 @@ export function MarkUnmarkedAbsentDialog({
   const [chosenFarmId, setChosenFarmId] = useState(
     defaultFarmId || getLastSelectedFarmId() || "",
   );
-  const [shedId, setShedId] = useState("");
   const [target, setTarget] = useState<"ALL" | "EMPLOYEES" | "WORKERS">("ALL");
   const [notes, setNotes] = useState("Marked absent (Roster cutoff)");
   const [busy, setBusy] = useState(false);
@@ -77,6 +80,11 @@ export function MarkUnmarkedAbsentDialog({
     `sheds:picker:${farmId}`,
     () => fetchSheds(farmId ? { farmId } : {}),
     { enabled: farmId !== "" }
+  );
+
+  const { shedId, setShedId } = useLastShedPreference(
+    farmId,
+    sheds.data ?? [],
   );
 
   // Live preview query for unmarked summary
@@ -139,6 +147,10 @@ export function MarkUnmarkedAbsentDialog({
         longitude,
         ...(notes.trim() ? { notes: notes.trim() } : {}),
       });
+
+      if (farmId) {
+        setLastSelectedShedId(shedId, farmId);
+      }
 
       notify("success", res.message || `Marked ${res.markedCount} people as Absent.`);
       onSaved();

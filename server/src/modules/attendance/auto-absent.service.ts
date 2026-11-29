@@ -215,9 +215,11 @@ export async function processAutoAbsentCutoffs(
         continue;
       }
 
+      // Auto-marked absent records are system-generated at the farm site, so they
+      // always carry the farm's registered location (never a live GPS reading).
       const defaultLat = farm.latitude ?? 0;
       const defaultLon = farm.longitude ?? 0;
-      const locationSource = farm.latitude ? "FARM_DEFAULT" : "GPS_EXACT";
+      const locationSource = "FARM_DEFAULT";
       const now = new Date();
 
       const absentData = [

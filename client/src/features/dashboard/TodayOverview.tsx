@@ -58,11 +58,18 @@ export function TodayOverview(): React.ReactElement {
       title={t("dashboard.today.title", { date: formatDate(date) })}
       actions={
         <div className="today-overview__links">
-          <Link className="button button--ghost" to="/attendance">
+          <Link className="button button--secondary" to="/attendance">
             {t("dashboard.today.viewList")}
           </Link>
           {canApprove ? (
-            <Link className="button button--ghost" to="/attendance/approvals">
+            <Link
+              className="button button--secondary"
+              to="/attendance/approvals"
+              style={{
+                borderColor: "color-mix(in srgb, var(--clay) 45%, var(--line))",
+                color: "var(--clay)",
+              }}
+            >
               {t("dashboard.today.viewApprovals")}
             </Link>
           ) : null}

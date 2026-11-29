@@ -138,7 +138,10 @@ export function AttendanceDashboardPage(): React.ReactElement {
     user?.scope?.level === "COMPANY" ||
     Boolean(user?.isSystemAdmin) ||
     can("farm:view");
-  const isSupervisor = user?.role === "SUPERVISOR" || (user?.roles && user.roles.includes("SUPERVISOR"));
+  // Supervisor tier = operational staff who record attendance but cannot approve
+  // or manage. Decided by permission (the contract), not by role name.
+  // Accountant (report:export) is grouped with management, not supervisors.
+  const isSupervisor = !can("attendance:approve") && !can("report:export");
 
   // Fetch Farms
   const farms = useResource<Farm[]>(
@@ -826,16 +829,19 @@ export function AttendanceDashboardPage(): React.ReactElement {
         onApproveIpFallbackPending={() => setConfirmingBulk("ipFallback")}
         onResetShift={() => setDashboardShift("")}
         isMobile={isMobile}
+        simplified={isSupervisor}
       />
 
       {/* Shift Overview Table & Station Breakdown */}
       <div style={{ display: isMobile ? "flex" : "grid", flexDirection: isMobile ? "column" : undefined, gridTemplateColumns: isMobile ? undefined : "repeat(auto-fit, minmax(360px, 1fr))", gap: isMobile ? "0.75rem" : "1.5rem" }}>
-        <ShiftPerformanceTable
-          shiftSummaries={shiftSummaries}
-          dashboardShift={dashboardShift}
-          onShiftSelect={setDashboardShift}
-          isMobile={isMobile}
-        />
+        {!isSupervisor && (
+          <ShiftPerformanceTable
+            shiftSummaries={shiftSummaries}
+            dashboardShift={dashboardShift}
+            onShiftSelect={setDashboardShift}
+            isMobile={isMobile}
+          />
+        )}
 
         <ShedWorkforceCards
           shedSummaries={shedSummaries}
@@ -846,25 +852,27 @@ export function AttendanceDashboardPage(): React.ReactElement {
         />
       </div>
 
-      {/* 2D Cross-Tab Matrix: Shift × Shed Stats Matrix Table */}
-      <ShiftShedMatrixTable
-        shiftShedMatrix={shiftShedMatrix}
-        shiftSummaries={shiftSummaries}
-        selectedShedId={selectedShedId}
-        dashboardShift={dashboardShift}
-        onSelectCell={(shedId, shift) => {
-          setSelectedShedId(shedId);
-          setDashboardShift(shift);
-        }}
-        onSelectShed={(shedId) => setSelectedShedId(selectedShedId === shedId ? "" : shedId)}
-        onSelectShift={(shift) => setDashboardShift(dashboardShift === shift ? "" : shift)}
-        onResetFilters={() => {
-          setSelectedShedId("");
-          setDashboardShift("");
-        }}
-        metrics={metrics}
-        isMobile={isMobile}
-      />
+      {/* 2D Cross-Tab Matrix: Shift × Shed Stats Matrix Table (executive/management only) */}
+      {!isSupervisor && (
+        <ShiftShedMatrixTable
+          shiftShedMatrix={shiftShedMatrix}
+          shiftSummaries={shiftSummaries}
+          selectedShedId={selectedShedId}
+          dashboardShift={dashboardShift}
+          onSelectCell={(shedId, shift) => {
+            setSelectedShedId(shedId);
+            setDashboardShift(shift);
+          }}
+          onSelectShed={(shedId) => setSelectedShedId(selectedShedId === shedId ? "" : shedId)}
+          onSelectShift={(shift) => setDashboardShift(dashboardShift === shift ? "" : shift)}
+          onResetFilters={() => {
+            setSelectedShedId("");
+            setDashboardShift("");
+          }}
+          metrics={metrics}
+          isMobile={isMobile}
+        />
+      )}
 
       {/* Smart Roster Table & Inspection Area */}
       <AttendanceRosterTable

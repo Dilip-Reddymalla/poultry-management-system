@@ -27,6 +27,10 @@ import {
   getLastSelectedFarmId,
   setLastSelectedFarmId,
 } from "../../lib/farm-selection.js";
+import {
+  setLastSelectedShedId,
+  useLastShedPreference,
+} from "../../lib/shed-selection.js";
 import { Dialog } from "../../components/Dialog.js";
 import {
   Button,
@@ -71,7 +75,6 @@ export function AttendanceEntryDialog({
     defaultFarmId || getLastSelectedFarmId() || "",
   );
   const [personId, setPersonId] = useState("");
-  const [shedId, setShedId] = useState("");
   const [status, setStatus] = useState<AttendanceStatus>("PRESENT");
   const [notes, setNotes] = useState("");
   const [search, setSearch] = useState("");
@@ -102,6 +105,11 @@ export function AttendanceEntryDialog({
     `sheds:picker:${farmId}`,
     () => fetchSheds({ farmId }),
     { enabled: farmId !== "" }
+  );
+
+  const { shedId, setShedId } = useLastShedPreference(
+    farmId,
+    sheds.data ?? [],
   );
 
   const markedIds = useResource(
@@ -198,6 +206,9 @@ export function AttendanceEntryDialog({
       const saved = await createAttendanceWithOffline(payload);
       if (farmId) {
         setLastSelectedFarmId(farmId);
+      }
+      if (farmId) {
+        setLastSelectedShedId(shedId, farmId);
       }
       onSaved(saved);
     } catch (caught) {

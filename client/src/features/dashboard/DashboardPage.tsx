@@ -1,13 +1,11 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { fetchEmployees, fetchFarms, fetchSheds } from "../../api/resources.js";
 import type { Shed } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
-import { CameraIcon, HelpIcon } from "../../components/icons.js";
+import { CameraIcon } from "../../components/icons.js";
 import { ShedLegend, ShedStrip } from "../../components/ShedStrip.js";
-import { TourOverlay } from "../../components/TourOverlay.js";
 import {
   Button,
   CardSkeleton,
@@ -94,16 +92,6 @@ export function DashboardPage(): React.ReactElement {
     return <FieldHome />;
   }
 
-  // First-run interactive tour (teaches the Face-attendance flow). Seen once,
-  // stays hidden.
-  const [tourOpen, setTourOpen] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem("poultryops_tour_seen") !== "1";
-    } catch {
-      return true;
-    }
-  });
-
   // Each read is gated on its own permission: the overview shows what this
   // user is allowed to see, and nothing else.
   const employees = useResource(
@@ -149,18 +137,7 @@ export function DashboardPage(): React.ReactElement {
             <span>{t("dashboard.title", { name: firstName })}</span>
           </span>
         }
-        actions={
-          canCreateAttendance ? (
-            <button
-              type="button"
-              className="replay-tour"
-              onClick={() => setTourOpen(true)}
-            >
-              <HelpIcon />
-              {t("tour.replay")}
-            </button>
-          ) : undefined
-        }
+        actions={undefined}
       />
 
       <FirstRunGuide />
@@ -288,27 +265,6 @@ export function DashboardPage(): React.ReactElement {
             </div>
           )}
         </Panel>
-      ) : null}
-
-      {tourOpen && canCreateAttendance ? (
-        <TourOverlay
-          steps={[
-            { titleKey: "tour.introTitle", bodyKey: "tour.introBody" },
-            {
-              target: "[data-tour='face-action']",
-              titleKey: "tour.faceTitle",
-              bodyKey: "tour.faceBody",
-            },
-          ]}
-          onComplete={() => {
-            try {
-              localStorage.setItem("poultryops_tour_seen", "1");
-            } catch {
-              // ignore
-            }
-            setTourOpen(false);
-          }}
-        />
       ) : null}
     </div>
   );

@@ -179,11 +179,12 @@ export function AttendanceApprovalsPage(): React.ReactElement {
     return rawRecords;
   }, [rawRecords, sourceFilter]);
 
-  // KPI Metrics
+  // KPI Metrics. All counts derive from the unfiltered overview (no tab filter)
+  // so the cards stay correct no matter which status tab is active.
   const kpis = useMemo(() => {
     const pendingList = overviewRecords.filter((r) => !r.approvedAt);
     return {
-      totalShown: records.length,
+      totalShown: overviewRecords.length,
       pending: pendingList.length,
       geofenceExceeded: pendingList.filter(
         (r) => r.locationSource === "GEOFENCE_EXCEEDED",
@@ -296,9 +297,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             gap: 4,
             padding: "2px 8px",
             borderRadius: 6,
-            background: "#fee2e2",
-            border: "1px solid #fca5a5",
-            color: "#991b1b",
+            background: "var(--rust-soft)",
+            border: "1px solid color-mix(in srgb, var(--rust) 35%, transparent)",
+            color: "var(--rust)",
             fontSize: "0.74rem",
             fontWeight: 700,
           }}
@@ -317,9 +318,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             gap: 4,
             padding: "2px 8px",
             borderRadius: 6,
-            background: "#fef3c7",
-            border: "1px solid #fde68a",
-            color: "#92400e",
+            background: "var(--clay-soft)",
+            border: "1px solid color-mix(in srgb, var(--clay) 35%, transparent)",
+            color: "var(--clay)",
             fontSize: "0.74rem",
             fontWeight: 700,
           }}
@@ -338,9 +339,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             gap: 4,
             padding: "2px 8px",
             borderRadius: 6,
-            background: "#eff6ff",
-            border: "1px solid #bfdbfe",
-            color: "#1e40af",
+            background: "#e8f0fe",
+            border: "1px solid #c2d7ff",
+            color: "#1f4d8f",
             fontSize: "0.74rem",
             fontWeight: 700,
           }}
@@ -357,9 +358,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
           gap: 4,
           padding: "2px 8px",
           borderRadius: 6,
-          background: "#f0fdf4",
-          border: "1px solid #bbf7d0",
-          color: "#166534",
+          background: "var(--moss-soft)",
+          border: "1px solid color-mix(in srgb, var(--moss) 35%, transparent)",
+          color: "var(--moss)",
           fontSize: "0.74rem",
           fontWeight: 600,
         }}
@@ -388,36 +389,36 @@ export function AttendanceApprovalsPage(): React.ReactElement {
           {
             label: "Total Records",
             value: kpis.totalShown,
-            color: "#2563eb",
-            bg: "#eff6ff",
+            color: "var(--ink-soft)",
+            bg: "var(--surface-sunk)",
             filterSource: "ALL",
           },
           {
             label: "Pending Review",
             value: kpis.pending,
-            color: "#d97706",
-            bg: "#fffbeb",
+            color: "var(--clay)",
+            bg: "var(--clay-soft)",
             tabKey: "PENDING",
           },
           {
             label: "⚠️ Geofence Offsets",
             value: kpis.geofenceExceeded,
-            color: "#dc2626",
-            bg: "#fef2f2",
+            color: "var(--rust)",
+            bg: "var(--rust-soft)",
             filterSource: "GEOFENCE_EXCEEDED",
           },
           {
             label: "🌐 IP Fallbacks",
             value: kpis.ipFallback,
-            color: "#d97706",
-            bg: "#fff7ed",
+            color: "var(--clay)",
+            bg: "var(--clay-soft)",
             filterSource: "IP_FALLBACK",
           },
           {
             label: "✅ Approved",
             value: kpis.approved,
-            color: "#16a34a",
-            bg: "#f0fdf4",
+            color: "var(--moss)",
+            bg: "var(--moss-soft)",
             tabKey: "APPROVED",
           },
         ].map((kpi) => (
@@ -435,7 +436,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               padding: isMobile ? "8px 10px" : "12px 14px",
               borderRadius: "var(--radius)",
               background: kpi.bg,
-              border: `1px solid ${kpi.color}33`,
+              border: `1px solid color-mix(in srgb, ${kpi.color} 30%, var(--surface))`,
               cursor: "pointer",
               transition: "transform 0.1s ease, box-shadow 0.1s ease",
             }}
@@ -630,12 +631,12 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 {
                   key: "PENDING" as const,
                   label: `✍️ Pending Review (${kpis.pending})`,
-                  color: "#d97706",
+                  color: "var(--clay)",
                 },
                 {
                   key: "APPROVED" as const,
                   label: `✅ Approved Records (${kpis.approved})`,
-                  color: "#16a34a",
+                  color: "var(--moss)",
                 },
                 {
                   key: "ALL" as const,
@@ -677,7 +678,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               gap: isMobile ? "0.4rem" : "0.75rem",
               padding: isMobile ? "0.45rem 0.75rem" : "0.55rem 1.25rem",
               borderBottom: "1px solid var(--line)",
-              background: "#fffbeb",
+              background: "var(--clay-soft)",
               flexWrap: "wrap",
             }}
           >
@@ -719,8 +720,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 style={{
                   padding: "4px 12px",
                   fontSize: 12,
-                  borderColor: "#d97706",
-                  color: "#92400e",
+                  borderColor: "var(--clay)",
+                  color: "var(--clay)",
                 }}
               >
                 ✓ Approve All Pending
@@ -747,8 +748,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               <div
                 style={{
                   padding: "1.25rem 1.5rem",
-                  background: "#f0fdf4",
-                  border: "1px solid #bbf7d0",
+                  background: "var(--moss-soft)",
+                  border: "1px solid color-mix(in srgb, var(--moss) 30%, transparent)",
                   borderRadius: "var(--radius)",
                   display: "flex",
                   alignItems: "center",
@@ -763,7 +764,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     <div
                       style={{
                         fontWeight: 700,
-                        color: "#166534",
+                        color: "var(--moss)",
                         fontSize: "0.95rem",
                       }}
                     >
@@ -771,7 +772,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     </div>
                     <div
                       style={{
-                        color: "#15803d",
+                        color: "var(--moss)",
                         fontSize: "0.82rem",
                         marginTop: 3,
                       }}
@@ -784,8 +785,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   variant="secondary"
                   onClick={() => setParam("tab", "APPROVED")}
                   style={{
-                    borderColor: "#86efac",
-                    color: "#166534",
+                    borderColor: "color-mix(in srgb, var(--moss) 40%, transparent)",
+                    color: "var(--moss)",
                     fontSize: "0.82rem",
                     padding: "0.35rem 0.75rem",
                   }}
@@ -830,13 +831,13 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 <div
                   key={record.id}
                   style={{
-                    background: isPending ? "#fffef7" : "var(--surface)",
+                    background: isPending ? "var(--clay-soft)" : "var(--surface)",
                     borderRadius: "var(--radius)",
                     border: `1px solid ${
                       isGeofenceExceeded && isPending
-                        ? "#fca5a5"
+                        ? "var(--rust)"
                         : isIpFallback && isPending
-                          ? "#fde68a"
+                          ? "color-mix(in srgb, var(--clay) 55%, transparent)"
                           : isPending
                             ? "var(--clay)"
                             : "var(--line)"
@@ -895,12 +896,12 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     {isGeofenceExceeded ? (
                       <div
                         style={{
-                          background: "#fee2e2",
-                          border: "1px solid #fca5a5",
+                          background: "var(--rust-soft)",
+                          border: "1px solid color-mix(in srgb, var(--rust) 35%, transparent)",
                           borderRadius: 6,
                           padding: "6px 8px",
                           fontSize: "0.76rem",
-                          color: "#991b1b",
+                          color: "var(--rust)",
                         }}
                       >
                         <div style={{ fontWeight: 700, marginBottom: 2 }}>
@@ -913,12 +914,12 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     ) : isIpFallback ? (
                       <div
                         style={{
-                          background: "#fef3c7",
-                          border: "1px solid #fde68a",
+                          background: "var(--clay-soft)",
+                          border: "1px solid color-mix(in srgb, var(--clay) 35%, transparent)",
                           borderRadius: 6,
                           padding: "6px 8px",
                           fontSize: "0.76rem",
-                          color: "#92400e",
+                          color: "var(--clay)",
                         }}
                       >
                         <div style={{ fontWeight: 700, marginBottom: 2 }}>
@@ -932,12 +933,12 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     ) : record.verificationMode === "FACE_AI" ? (
                       <div
                         style={{
-                          background: "#eff6ff",
-                          border: "1px solid #bfdbfe",
+                          background: "#e8f0fe",
+                          border: "1px solid #c2d7ff",
                           borderRadius: 6,
                           padding: "6px 8px",
                           fontSize: "0.76rem",
-                          color: "#1e40af",
+                          color: "#1f4d8f",
                           display: "flex",
                           justifyContent: "space-between",
                           alignItems: "center",
@@ -990,7 +991,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         href={`https://www.google.com/maps?q=${record.latitude},${record.longitude}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ color: "#2563eb", fontWeight: 600, textDecoration: "none" }}
+                        style={{ color: "var(--focus)", fontWeight: 600, textDecoration: "none" }}
                       >
                         📍 View Map ↗
                       </a>
@@ -1035,7 +1036,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                           {approvingId === record.id ? "…" : "✓ Approve"}
                         </Button>
                       ) : (
-                        <span style={{ color: "#16a34a", fontWeight: 600, fontSize: "0.72rem" }}>
+                        <span style={{ color: "var(--moss)", fontWeight: 600, fontSize: "0.72rem" }}>
                           ✓ Approved
                         </span>
                       )}
@@ -1084,8 +1085,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       style={{
                         background: isPending
                           ? isGeofenceExceeded
-                            ? "#fff9f9"
-                            : "#fffef5"
+                            ? "var(--rust-soft)"
+                            : "var(--clay-soft)"
                           : undefined,
                       }}
                     >
@@ -1099,7 +1100,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                               onChange={() => toggleSelect(record.id)}
                             />
                           ) : (
-                            <span style={{ color: "#16a34a", fontWeight: 700 }}>
+                            <span style={{ color: "var(--moss)", fontWeight: 700 }}>
                               ✓
                             </span>
                           )}
@@ -1191,16 +1192,16 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                               style={{
                                 fontSize: "0.78rem",
                                 color: isGeofenceExceeded
-                                  ? "#991b1b"
+                                  ? "var(--rust)"
                                   : "var(--ink)",
                                 fontWeight: isGeofenceExceeded ? 600 : 500,
                                 background: isGeofenceExceeded
-                                  ? "#fee2e2"
+                                  ? "var(--rust-soft)"
                                   : "var(--surface-sunk)",
                                 padding: "3px 6px",
                                 borderRadius: 4,
                                 border: `1px solid ${
-                                  isGeofenceExceeded ? "#fca5a5" : "var(--line)"
+                                  isGeofenceExceeded ? "var(--rust)" : "var(--line)"
                                 }`,
                               }}
                             >
@@ -1223,7 +1224,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
-                                  color: "#2563eb",
+                                  color: "var(--focus)",
                                   textDecoration: "none",
                                   fontWeight: 600,
                                 }}
@@ -1332,7 +1333,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                   display: "inline-flex",
                                   alignItems: "center",
                                   gap: 3,
-                                  color: "#166534",
+                                  color: "var(--moss)",
                                   fontSize: "0.72rem",
                                   fontWeight: 600,
                                 }}
@@ -1472,8 +1473,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               {inspectingRecord.locationSource === "GEOFENCE_EXCEEDED" ? (
                 <div
                   style={{
-                    background: "#fef2f2",
-                    border: "1px solid #fca5a5",
+                    background: "var(--rust-soft)",
+                    border: "1px solid color-mix(in srgb, var(--rust) 35%, transparent)",
                     borderRadius: "var(--radius)",
                     padding: "0.75rem",
                   }}
@@ -1481,7 +1482,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   <div
                     style={{
                       fontWeight: 700,
-                      color: "#991b1b",
+                      color: "var(--rust)",
                       fontSize: "0.85rem",
                       display: "flex",
                       alignItems: "center",
@@ -1490,7 +1491,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   >
                     <span>⚠️</span> Farm Geofence Boundary Exceeded
                   </div>
-                  <p style={{ fontSize: "0.8rem", color: "#7f1d1d", margin: "4px 0 0" }}>
+                  <p style={{ fontSize: "0.8rem", color: "var(--rust)", margin: "4px 0 0" }}>
                     The attendance was recorded outside the permitted farm boundary.
                     Managerial confirmation is required to verify legitimate off-site work.
                   </p>
@@ -1498,13 +1499,13 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     <div
                       style={{
                         marginTop: "0.5rem",
-                        background: "#fff",
+                        background: "var(--surface)",
                         padding: "6px 8px",
                         borderRadius: 4,
                         fontSize: "0.78rem",
                         fontWeight: 600,
-                        color: "#991b1b",
-                        border: "1px solid #fecaca",
+                        color: "var(--rust)",
+                        border: "1px solid color-mix(in srgb, var(--rust) 35%, transparent)",
                       }}
                     >
                       {inspectingRecord.notes}
@@ -1514,8 +1515,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               ) : inspectingRecord.locationSource === "IP_FALLBACK" ? (
                 <div
                   style={{
-                    background: "#fffbeb",
-                    border: "1px solid #fde68a",
+                    background: "var(--clay-soft)",
+                    border: "1px solid color-mix(in srgb, var(--clay) 35%, transparent)",
                     borderRadius: "var(--radius)",
                     padding: "0.75rem",
                   }}
@@ -1523,7 +1524,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   <div
                     style={{
                       fontWeight: 700,
-                      color: "#92400e",
+                      color: "var(--clay)",
                       fontSize: "0.85rem",
                       display: "flex",
                       alignItems: "center",
@@ -1532,11 +1533,11 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   >
                     <span>🌐</span> Network IP-Based Location Fallback
                   </div>
-                  <p style={{ fontSize: "0.8rem", color: "#78350f", margin: "4px 0 0" }}>
+                  <p style={{ fontSize: "0.8rem", color: "var(--clay)", margin: "4px 0 0" }}>
                     Device GPS was unavailable at submission time. The system used IP network
                     triangulation. Please confirm the worker was on farm premises.
                   </p>
-                  <div style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "#92400e" }}>
+                  <div style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "var(--clay)" }}>
                     <strong>IP Address:</strong> {inspectingRecord.ipAddress || "Unknown"} ·{" "}
                     <strong>Accuracy:</strong> ±{inspectingRecord.accuracy ? Math.round(inspectingRecord.accuracy) + "m" : "Approx"}
                   </div>
@@ -1544,8 +1545,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               ) : inspectingRecord.verificationMode === "FACE_AI" ? (
                 <div
                   style={{
-                    background: "#eff6ff",
-                    border: "1px solid #bfdbfe",
+                    background: "#e8f0fe",
+                    border: "1px solid #c2d7ff",
                     borderRadius: "var(--radius)",
                     padding: "0.75rem",
                   }}
@@ -1553,7 +1554,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   <div
                     style={{
                       fontWeight: 700,
-                      color: "#1e40af",
+                      color: "#1f4d8f",
                       fontSize: "0.85rem",
                       display: "flex",
                       alignItems: "center",
@@ -1562,7 +1563,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   >
                     <span>🤖</span> Face AI Biometric Capture
                   </div>
-                  <div style={{ fontSize: "0.8rem", color: "#1e3a8a", marginTop: 4 }}>
+                  <div style={{ fontSize: "0.8rem", color: "#1f4d8f", marginTop: 4 }}>
                     Confidence Match:{" "}
                     <strong>
                       {inspectingRecord.confidenceScore ? Math.round(inspectingRecord.confidenceScore) + "%" : "Verified"}
@@ -1575,16 +1576,16 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               ) : (
                 <div
                   style={{
-                    background: "#f0fdf4",
-                    border: "1px solid #bbf7d0",
+                    background: "var(--moss-soft)",
+                    border: "1px solid color-mix(in srgb, var(--moss) 35%, transparent)",
                     borderRadius: "var(--radius)",
                     padding: "0.75rem",
                   }}
                 >
-                  <div style={{ fontWeight: 700, color: "#166534", fontSize: "0.85rem" }}>
+                  <div style={{ fontWeight: 700, color: "var(--moss)", fontSize: "0.85rem" }}>
                     📍 Standard GPS Submission
                   </div>
-                  <p style={{ fontSize: "0.8rem", color: "#14532d", margin: "4px 0 0" }}>
+                  <p style={{ fontSize: "0.8rem", color: "var(--moss)", margin: "4px 0 0" }}>
                     Recorded within normal operating tolerances.
                   </p>
                 </div>
@@ -1662,11 +1663,11 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 <span className="muted">Approval Status:</span>
                 <span>
                   {inspectingRecord.approvedAt ? (
-                    <strong style={{ color: "#166534" }}>
+                    <strong style={{ color: "var(--moss)" }}>
                       Approved on {new Date(inspectingRecord.approvedAt).toLocaleDateString()} by {inspectingRecord.approvedBy?.name || "Manager"}
                     </strong>
                   ) : (
-                    <strong style={{ color: "#d97706" }}>Awaiting Manager Approval</strong>
+                    <strong style={{ color: "var(--clay)" }}>Awaiting Manager Approval</strong>
                   )}
                 </span>
               </div>

@@ -14,6 +14,7 @@ export function AttendanceKpiGrid({
   onApproveIpFallbackPending,
   onResetShift,
   isMobile: isMobileProp,
+  simplified,
 }: {
   metrics: AttendanceMetrics;
   dashboardShift: Shift | "";
@@ -25,6 +26,7 @@ export function AttendanceKpiGrid({
   onApproveIpFallbackPending?: () => void;
   onResetShift: () => void;
   isMobile?: boolean;
+  simplified?: boolean;
 }): React.ReactElement {
   const { t } = useTranslation();
   const resolvedIsMobile = useIsMobile();
@@ -176,6 +178,8 @@ export function AttendanceKpiGrid({
             </span>
           </div>
 
+          {!simplified && (
+          <>
           {/* Chip 4: Face AI */}
           <div
             style={{
@@ -280,6 +284,8 @@ export function AttendanceKpiGrid({
                 {metrics.pendingIpFallbackCount === 0 ? t("attendance.kpi.allIpApproved") : t("attendance.kpi.pendingReview", { count: metrics.pendingIpFallbackCount })}
               </span>
             </div>
+          )}
+          </>
           )}
         </div>
       </div>
@@ -440,6 +446,8 @@ export function AttendanceKpiGrid({
           </div>
         </div>
 
+        {!simplified && (
+        <>
         {/* Card 4: Face AI Verified */}
         <div
           style={{
@@ -561,6 +569,8 @@ export function AttendanceKpiGrid({
                 : t("attendance.kpi.ipFallbackActive")}
           </div>
         </div>
+        </>
+        )}
       </div>
     </div>
   );

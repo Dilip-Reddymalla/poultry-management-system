@@ -129,6 +129,10 @@
     "sections": "अनुभाग",
     "notifications": "सूचनाएँ"
   },
+  "sidebar": {
+    "poultry": "पोल्ट्री",
+    "ops": "ऑप्स"
+  },
   "guide": {
     "title": "त्वरित शुरुआत",
     "stepRecord": "फेस हाजिरी",
@@ -912,28 +916,28 @@
       }
     },
     "avatar": {
-      "clickToViewPhoto": "{name} की फ़ोटो देखने के लिए क्लिक करें"
+      "clickToViewPhoto": "{{name}} की फ़ोटो देखने के लिए क्लिक करें"
     },
     "generalStaff": "सामान्य / स्टाफ़",
     "acRoom": "❄️ एसी रूम",
     "bigbuttons": {
       "groupLabel": "हाजिरी फ़िल्टर करें",
-      "all": "सभी ({count})",
-      "present": "उपस्थित ({count})",
-      "absent": "अनुपस्थित ({count})",
-      "halfDay": "आधा दिन ({count})",
+      "all": "सभी ({{count}})",
+      "present": "उपस्थित ({{count}})",
+      "absent": "अनुपस्थित ({{count}})",
+      "halfDay": "आधा दिन ({{count}})",
       "filter": "फ़िल्टर"
     },
     "roster": {
-      "tabAll": "सभी ({count})",
-      "tabPresent": "🟢 उपस्थित ({count})",
-      "tabHalfDay": "🟠 आधा दिन ({count})",
-      "tabAbsent": "🔴 अनुपस्थित ({count})",
-      "tabLeave": "छुट्टी ({count})",
-      "tabFaceAi": "फेस AI ({count})",
-      "tabPending": "लंबित ({count})",
-      "tabIpFallback": "आईपी फ़ॉलबैक ({count})",
-      "tabOffset": "ऑफ़सेट ({count})",
+      "tabAll": "सभी ({{count}})",
+      "tabPresent": "🟢 उपस्थित ({{count}})",
+      "tabHalfDay": "🟠 आधा दिन ({{count}})",
+      "tabAbsent": "🔴 अनुपस्थित ({{count}})",
+      "tabLeave": "छुट्टी ({{count}})",
+      "tabFaceAi": "फेस AI ({{count}})",
+      "tabPending": "लंबित ({{count}})",
+      "tabIpFallback": "आईपी फ़ॉलबैक ({{count}})",
+      "tabOffset": "ऑफ़सेट ({{count}})",
       "searchPlaceholder": "नाम, कोड, नोट्स से खोजें...",
       "filteredBy": "फ़िल्टर किया गया:",
       "shedFilter": "शेड:",
@@ -941,9 +945,9 @@
       "resetAllFilters": "सभी फ़िल्टर रीसेट करें",
       "loadingRecords": "उपस्थिति रिकॉर्ड लोड हो रहे हैं...",
       "noMatchesTitle": "कोई मेल खाते उपस्थिति रिकॉर्ड नहीं मिले",
-      "noMatchesDescription": "चुने गए फ़िल्टर के साथ {date} के लिए कोई रिकॉर्ड नहीं मिला।",
+      "noMatchesDescription": "चुने गए फ़िल्टर के साथ {{date}} के लिए कोई रिकॉर्ड नहीं मिला।",
       "clearFilters": "फ़िल्टर साफ़ करें",
-      "profilePhotoTitle": "{personType} प्रोफ़ाइल फ़ोटो",
+      "profilePhotoTitle": "{{personType}} प्रोफ़ाइल फ़ोटो",
       "employeeIcon": "👔 कर्मचारी",
       "workerIcon": "🚜 श्रमिक",
       "faceAi": "फेस AI",
@@ -973,18 +977,18 @@
       "locationOffsetLink": "⚠️ स्थान ऑफ़सेट ↗",
       "ipAddressPrefix": "आईपी पता:",
       "ipFallback": "आईपी फ़ॉलबैक",
-      "gpsCoordinates": "जीपीएस निर्देशांक: {lat}, {lng}",
+      "gpsCoordinates": "जीपीएस निर्देशांक: {{lat}}, {{lng}}",
       "gpsLocationLink": "📍 जीपीएस स्थान ↗",
       "manualEntry": "✍️ मैन्युअल एंट्री",
       "dataRecordedBy": "द्वारा रिकॉर्ड किया गया",
       "byPrefix": "द्वारा",
       "approving": "स्वीकृत किया जा रहा है...",
-      "approvedBy": "{name} द्वारा स्वीकृत"
+      "approvedBy": "{{name}} द्वारा स्वीकृत"
     },
     "snapshot": {
       "faceSnapshot": "फेस सत्यापन स्नैपशॉट",
       "profilePhoto": "प्रोफ़ाइल फ़ोटो",
-      "faceAlt": "{name} का फेस स्नैपशॉट",
+      "faceAlt": "{{name}} का फेस स्नैपशॉट",
       "person": "व्यक्ति:"
     },
     "kpi": {

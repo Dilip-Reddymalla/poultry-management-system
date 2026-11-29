@@ -67,6 +67,22 @@ for (const k of keys[base]) {
   }
 }
 
+// 3. Guard against single-brace interpolation tokens like {count}. i18next only
+// interpolates {{x}} (double braces); a lone {count} leaks the literal to the
+// screen. This check ensures no string uses a single-brace token.
+const singleBrace = /\{(?!\{)(\w+)\}(?!\})/;
+for (const f of FILES) {
+  for (const k of keys[f]) {
+    const parts = k.split(".");
+    let node = loaded[f];
+    for (const p of parts) node = node?.[p];
+    if (typeof node === "string" && singleBrace.test(node)) {
+      failed = true;
+      console.error(`❌ single-brace placeholder in ${f} "${k}": "${node}"`);
+    }
+  }
+}
+
 if (failed) {
   console.error("\n❌ Locale check failed.");
   process.exit(1);

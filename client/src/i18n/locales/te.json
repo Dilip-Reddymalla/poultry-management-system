@@ -129,6 +129,10 @@
     "sections": "విభాగాలు",
     "notifications": "నోటిఫికేషన్లు"
   },
+  "sidebar": {
+    "poultry": "పోల్ట్రీ",
+    "ops": "ఆప్స్"
+  },
   "guide": {
     "title": "శీఘ్ర ప్రారంభం",
     "stepRecord": "ఫేస్ హాజరు",
@@ -912,28 +916,28 @@
       }
     },
     "avatar": {
-      "clickToViewPhoto": "{name} ఫోటో చూడటానికి క్లిక్ చేయండి"
+      "clickToViewPhoto": "{{name}} ఫోటో చూడటానికి క్లిక్ చేయండి"
     },
     "generalStaff": "సాధారణ / స్టాఫ్",
     "acRoom": "❄️ ఎసీ గది",
     "bigbuttons": {
       "groupLabel": "హాజరు ఫిల్టర్ చేయండి",
-      "all": "అన్నీ ({count})",
-      "present": "హాజరు ({count})",
-      "absent": "గైర్హాజరు ({count})",
-      "halfDay": "సగం రోజు ({count})",
+      "all": "అన్నీ ({{count}})",
+      "present": "హాజరు ({{count}})",
+      "absent": "గైర్హాజరు ({{count}})",
+      "halfDay": "సగం రోజు ({{count}})",
       "filter": "ఫిల్టర్"
     },
     "roster": {
-      "tabAll": "అన్నీ ({count})",
-      "tabPresent": "🟢 హాజరు ({count})",
-      "tabHalfDay": "🟠 సగం రోజు ({count})",
-      "tabAbsent": "🔴 గైర్హాజరు ({count})",
-      "tabLeave": "సెలవు ({count})",
-      "tabFaceAi": "ఫేస్ AI ({count})",
-      "tabPending": "పెండింగ్ ({count})",
-      "tabIpFallback": "ఐపీ ఫాల్బ్యాక్ ({count})",
-      "tabOffset": "ఆఫ్సెట్ ({count})",
+      "tabAll": "అన్నీ ({{count}})",
+      "tabPresent": "🟢 హాజరు ({{count}})",
+      "tabHalfDay": "🟠 సగం రోజు ({{count}})",
+      "tabAbsent": "🔴 గైర్హాజరు ({{count}})",
+      "tabLeave": "సెలవు ({{count}})",
+      "tabFaceAi": "ఫేస్ AI ({{count}})",
+      "tabPending": "పెండింగ్ ({{count}})",
+      "tabIpFallback": "ఐపీ ఫాల్బ్యాక్ ({{count}})",
+      "tabOffset": "ఆఫ్సెట్ ({{count}})",
       "searchPlaceholder": "పేరు, కోడ్, నోట్స్ ద్వారా వెతకండి...",
       "filteredBy": "ద్వారా ఫిల్టర్ చేయబడింది:",
       "shedFilter": "షెడ్:",
@@ -941,9 +945,9 @@
       "resetAllFilters": "అన్ని ఫిల్టర్లను రీసెట్ చేయండి",
       "loadingRecords": "హాజరు రికార్డులు లోడ్ అవుతున్నాయి...",
       "noMatchesTitle": "సరిపోలిన హాజరు రికార్డులు లేవు",
-      "noMatchesDescription": "ఎంచుకున్న ఫిల్టర్లతో {date} కోసం రికార్డులు ఏవీ కనుగొనబడలేదు.",
+      "noMatchesDescription": "ఎంచుకున్న ఫిల్టర్లతో {{date}} కోసం రికార్డులు ఏవీ కనుగొనబడలేదు.",
       "clearFilters": "ఫిల్టర్లను క్లియర్ చేయండి",
-      "profilePhotoTitle": "{personType} ప్రొఫైల్ ఫోటో",
+      "profilePhotoTitle": "{{personType}} ప్రొఫైల్ ఫోటో",
       "employeeIcon": "👔 ఉద్యోగి",
       "workerIcon": "🚜 కూలీ",
       "faceAi": "ఫేస్ AI",
@@ -973,18 +977,18 @@
       "locationOffsetLink": "⚠️ స్థాన ఆఫ్సెట్ ↗",
       "ipAddressPrefix": "ఐపీ చిరునామా:",
       "ipFallback": "ఐపీ ఫాల్బ్యాక్",
-      "gpsCoordinates": "జీపీఎస్ నిరూపకాలు: {lat}, {lng}",
+      "gpsCoordinates": "జీపీఎస్ నిరూపకాలు: {{lat}}, {{lng}}",
       "gpsLocationLink": "📍 జీపీఎస్ స్థానం ↗",
       "manualEntry": "✍️ మాన్యువల్ ఎంట్రీ",
       "dataRecordedBy": "ఎవరి ద్వారా రికార్డ్ చేయబడింది",
       "byPrefix": "ద్వారా",
       "approving": "ఆమోదించబడుతోంది...",
-      "approvedBy": "{name} ద్వారా ఆమోదించబడింది"
+      "approvedBy": "{{name}} ద్వారా ఆమోదించబడింది"
     },
     "snapshot": {
       "faceSnapshot": "ఫేస్ ధృవీకరణ స్నాప్షాట్",
       "profilePhoto": "ప్రొఫైల్ ఫోటో",
-      "faceAlt": "{name} యొక్క ఫేస్ స్నాప్షాట్",
+      "faceAlt": "{{name}} యొక్క ఫేస్ స్నాప్షాట్",
       "person": "వ్యక్తి:"
     },
     "kpi": {

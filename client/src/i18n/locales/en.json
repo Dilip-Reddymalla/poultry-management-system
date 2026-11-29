@@ -129,6 +129,10 @@
     "sections": "Sections",
     "notifications": "Notifications"
   },
+  "sidebar": {
+    "poultry": "Poultry",
+    "ops": "Ops"
+  },
   "guide": {
     "title": "Quick start",
     "stepRecord": "Face attendance",
@@ -912,28 +916,28 @@
       }
     },
     "avatar": {
-      "clickToViewPhoto": "Click to view {name}'s photo"
+      "clickToViewPhoto": "Click to view {{name}}'s photo"
     },
     "generalStaff": "General / Staff",
     "acRoom": "❄️ AC Room",
     "bigbuttons": {
       "groupLabel": "Filter attendance",
-      "all": "All ({count})",
-      "present": "Present ({count})",
-      "absent": "Absent ({count})",
-      "halfDay": "Half day ({count})",
+      "all": "All ({{count}})",
+      "present": "Present ({{count}})",
+      "absent": "Absent ({{count}})",
+      "halfDay": "Half day ({{count}})",
       "filter": "Filter"
     },
     "roster": {
-      "tabAll": "All ({count})",
-      "tabPresent": "🟢 Present ({count})",
-      "tabHalfDay": "🟠 Half-Day ({count})",
-      "tabAbsent": "🔴 Absent ({count})",
-      "tabLeave": "Leave ({count})",
-      "tabFaceAi": "Checked by face ({count})",
-      "tabPending": "Pending ({count})",
-      "tabIpFallback": "Location not found ({count})",
-      "tabOffset": "Offset ({count})",
+      "tabAll": "All ({{count}})",
+      "tabPresent": "🟢 Present ({{count}})",
+      "tabHalfDay": "🟠 Half-Day ({{count}})",
+      "tabAbsent": "🔴 Absent ({{count}})",
+      "tabLeave": "Leave ({{count}})",
+      "tabFaceAi": "Checked by face ({{count}})",
+      "tabPending": "Pending ({{count}})",
+      "tabIpFallback": "Location not found ({{count}})",
+      "tabOffset": "Offset ({{count}})",
       "searchPlaceholder": "Search by name, code, notes...",
       "filteredBy": "Filtered by:",
       "shedFilter": "Shed:",
@@ -941,9 +945,9 @@
       "resetAllFilters": "Reset All Filters",
       "loadingRecords": "Loading attendance records...",
       "noMatchesTitle": "No matching attendance records",
-      "noMatchesDescription": "No records found for {date} with the selected filters.",
+      "noMatchesDescription": "No records found for {{date}} with the selected filters.",
       "clearFilters": "Clear Filters",
-      "profilePhotoTitle": "{personType} Profile Photo",
+      "profilePhotoTitle": "{{personType}} Profile Photo",
       "employeeIcon": "👔 Employee",
       "workerIcon": "🚜 Worker",
       "faceAi": "Checked by face",
@@ -973,18 +977,18 @@
       "locationOffsetLink": "⚠️ Location Offset ↗",
       "ipAddressPrefix": "IP Address:",
       "ipFallback": "Location not found",
-      "gpsCoordinates": "GPS Coordinates: {lat}, {lng}",
+      "gpsCoordinates": "GPS Coordinates: {{lat}}, {{lng}}",
       "gpsLocationLink": "📍 GPS Location ↗",
       "manualEntry": "✍️ Manual Entry",
       "dataRecordedBy": "Recorded By",
       "byPrefix": "by",
       "approving": "Approving...",
-      "approvedBy": "Approved by {name}"
+      "approvedBy": "Approved by {{name}}"
     },
     "snapshot": {
       "faceSnapshot": "Face Verification Snapshot",
       "profilePhoto": "Profile Photo",
-      "faceAlt": "Face snapshot of {name}",
+      "faceAlt": "Face snapshot of {{name}}",
       "person": "Person:"
     },
     "kpi": {

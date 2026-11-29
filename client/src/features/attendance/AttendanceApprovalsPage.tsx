@@ -305,7 +305,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
           }}
           title={record.notes || "Recorded outside farm 1KM geofence boundary"}
         >
-          ⚠️ Geofence Offset
+          ⚠️ Outside farm area
         </span>
       );
     }
@@ -326,7 +326,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
           }}
           title={`IP: ${record.ipAddress || "Unknown"}, Accuracy: ±${record.accuracy ? Math.round(record.accuracy) + "m" : "N/A"}`}
         >
-          🌐 IP Fallback
+          🌐 Location not found
         </span>
       );
     }
@@ -346,7 +346,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             fontWeight: 700,
           }}
         >
-          🤖 Face AI {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
+          🤖 Checked by face {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
         </span>
       );
     }
@@ -401,14 +401,14 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             tabKey: "PENDING",
           },
           {
-            label: "⚠️ Geofence Offsets",
+            label: "⚠️ Outside farm area",
             value: kpis.geofenceExceeded,
             color: "var(--rust)",
             bg: "var(--rust-soft)",
             filterSource: "GEOFENCE_EXCEEDED",
           },
           {
-            label: "🌐 IP Fallbacks",
+            label: "🌐 Location not found",
             value: kpis.ipFallback,
             color: "var(--clay)",
             bg: "var(--clay-soft)",
@@ -595,9 +595,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               }}
             >
               <option value="ALL">All Review Reasons</option>
-              <option value="GEOFENCE_EXCEEDED">⚠️ Geofence Offset</option>
-              <option value="IP_FALLBACK">🌐 IP Fallback (No GPS)</option>
-              <option value="FACE_AI">🤖 Face AI Biometric</option>
+              <option value="GEOFENCE_EXCEEDED">⚠️ Outside farm area</option>
+              <option value="IP_FALLBACK">🌐 Location not found (No GPS)</option>
+              <option value="FACE_AI">🤖 Checked by face</option>
               <option value="GPS_EXACT">📍 GPS Verified Exact</option>
             </select>
 
@@ -905,7 +905,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         }}
                       >
                         <div style={{ fontWeight: 700, marginBottom: 2 }}>
-                          ⚠️ Location Out-of-Geofence
+                          ⚠️ Outside farm area
                         </div>
                         <div style={{ fontSize: "0.72rem" }}>
                           {record.notes || "Recorded outside farm 1KM geofence boundary."}
@@ -923,7 +923,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         }}
                       >
                         <div style={{ fontWeight: 700, marginBottom: 2 }}>
-                          🌐 IP Fallback (GPS Unavailable)
+                          🌐 Location not found (GPS Unavailable)
                         </div>
                         <div style={{ fontSize: "0.72rem" }}>
                           IP: {record.ipAddress || "Unknown"} · Accuracy: ±
@@ -945,7 +945,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         }}
                       >
                         <div>
-                          <strong>🤖 Face AI Verification</strong>
+                          <strong>🤖 Checked by face</strong>
                           <div style={{ fontSize: "0.72rem" }}>
                             Confidence: {record.confidenceScore ? Math.round(record.confidenceScore) + "%" : "Verified"}
                           </div>
@@ -1489,7 +1489,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       gap: 6,
                     }}
                   >
-                    <span>⚠️</span> Farm Geofence Boundary Exceeded
+                    <span>⚠️</span> Outside Farm Area
                   </div>
                   <p style={{ fontSize: "0.8rem", color: "var(--rust)", margin: "4px 0 0" }}>
                     The attendance was recorded outside the permitted farm boundary.
@@ -1561,7 +1561,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       gap: 6,
                     }}
                   >
-                    <span>🤖</span> Face AI Biometric Capture
+                    <span>🤖</span> Checked by face
                   </div>
                   <div style={{ fontSize: "0.8rem", color: "#1f4d8f", marginTop: 4 }}>
                     Confidence Match:{" "}

@@ -693,7 +693,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                 whiteSpace: "nowrap",
               }}
             >
-              🤖 Face AI
+              🤖 Face Check
             </button>
             {can("attendance:create") && (
               <>
@@ -762,7 +762,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                 onClick={() => navigate("/attendance/face")}
                 style={{ backgroundColor: "var(--moss)", borderColor: "var(--moss)", color: "#ffffff" }}
               >
-                🤖 Face AI Scanner
+                🤖 Face Check Scanner
               </Button>
               {can("attendance:create") && (
                 <>

@@ -3,6 +3,7 @@ import { prisma } from "../../config/database.js";
 import { logger } from "../../config/logger.js";
 import { env } from "../../config/env.js";
 import { recordAuditLog } from "../audit/audit.service.js";
+import { createAndSendNotification } from "../notifications/notification.service.js";
 import { getEffectiveShiftTimings } from "./shift-timing.js";
 import type { AuthScope } from "../auth/scope.js";
 import { farmModelScopedWhere } from "../auth/scope.js";
@@ -15,6 +16,11 @@ const OPERATIONAL_SHIFTS: Shift[] = [
 
 // Grace period after shift ends before auto-marking absent (5 minutes)
 const AUTO_ABSENT_GRACE_MINUTES = 5;
+
+// How long before a shift's end the "you haven't marked attendance" reminder is
+// sent to employees with login who have not yet recorded attendance for that
+// shift. This gives them a window to still mark before auto-absent runs.
+const AUTO_ABSENT_REMINDER_LEAD_MINUTES = 30;
 
 export interface AutoAbsentExecutionSummary {
   farmsEvaluated: number;
@@ -278,6 +284,147 @@ export async function processAutoAbsentCutoffs(
   return summary;
 }
 
+const REMINDER_METADATA_TYPE = "auto_absent_reminder";
+
+const SHIFT_LABELS: Record<Shift, string> = {
+  MORNING_SHIFT: "morning",
+  AFTERNOON_SHIFT: "afternoon",
+  NIGHT_SHIFT: "night",
+  OVERTIME: "overtime",
+};
+
+export interface AutoAbsentReminderSummary {
+  farmsEvaluated: number;
+  remindersSent: number;
+}
+
+/**
+ * Sends a pre-cutoff reminder to employees who have a login but have not yet
+ * recorded attendance for an operational shift (morning/afternoon) that is about
+ * to end. This fires inside the window between (shift end − lead minutes) and
+ * the auto-absent cutoff, so the employee still has time to mark attendance and
+ * avoid being auto-marked absent.
+ *
+ * Workers are never notified — they have no login. Reminders are sent at most
+ * once per employee per farm/shift/date.
+ */
+export async function processAutoAbsentReminders(
+  referenceDate: Date = new Date(),
+  scope?: AuthScope,
+): Promise<AutoAbsentReminderSummary> {
+  const summary: AutoAbsentReminderSummary = {
+    farmsEvaluated: 0,
+    remindersSent: 0,
+  };
+
+  const scopeWhere = scope ? farmModelScopedWhere(scope) : undefined;
+  const activeFarms = await prisma.farm.findMany({
+    where: {
+      status: "ACTIVE",
+      autoAbsentEnabled: true,
+      ...(scopeWhere ?? {}),
+    },
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      companyId: true,
+      autoAbsentGraceMinutes: true,
+    },
+  });
+
+  summary.farmsEvaluated = activeFarms.length;
+
+  const targetTimezone = env.APP_TIMEZONE || Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+  const zonedNow = getZonedTimeParts(referenceDate, targetTimezone);
+  const currentTotalMinutes = zonedNow.totalMinutes;
+  const todayStr = zonedNow.dateStr;
+  const todayDate = new Date(`${todayStr}T00:00:00.000Z`);
+
+  for (const farm of activeFarms) {
+    const effectiveTimings = await getEffectiveShiftTimings(farm.id, farm.companyId);
+
+    for (const shift of OPERATIONAL_SHIFTS) {
+      const rule = effectiveTimings[shift];
+      if (!rule || rule.isEnabled === false) continue;
+
+      // Reminder window: from (end − lead) up to (but not including) the cutoff,
+      // so there is still time to mark attendance before auto-absent runs.
+      const endTotalMinutes = rule.endHour * 60 + rule.endMinute;
+      const graceMinutes = farm.autoAbsentGraceMinutes ?? AUTO_ABSENT_GRACE_MINUTES;
+      const cutoffTotalMinutes = endTotalMinutes + graceMinutes;
+      const reminderStart = endTotalMinutes - AUTO_ABSENT_REMINDER_LEAD_MINUTES;
+
+      if (currentTotalMinutes < reminderStart || currentTotalMinutes >= cutoffTotalMinutes) {
+        continue;
+      }
+
+      // Reminders only target same-day operational shifts (morning/afternoon).
+      if (rule.crossesMidnight) continue;
+
+      // Employees who already recorded attendance for this farm/date/shift.
+      const markedRecords = await prisma.attendance.findMany({
+        where: { farmId: farm.id, date: todayDate, shift },
+        select: { employeeId: true },
+      });
+      const markedEmpIds = new Set(markedRecords.map((r) => r.employeeId).filter(Boolean));
+
+      // Active employees WITH a login (User relation), not yet marked.
+      const loginEmployees = await prisma.employee.findMany({
+        where: {
+          farmId: farm.id,
+          status: "ACTIVE",
+          user: { isActive: true },
+        },
+        select: {
+          id: true,
+          name: true,
+          user: { select: { id: true } },
+        },
+      });
+
+      const toNotify = loginEmployees.filter((e) => !markedEmpIds.has(e.id));
+      if (toNotify.length === 0) continue;
+
+      // Dedupe: skip employees already reminded for this farm/shift/date.
+      const metadata = {
+        type: REMINDER_METADATA_TYPE,
+        farmId: farm.id,
+        shift,
+        date: todayStr,
+      };
+      const userIds = toNotify.map((e) => e.user!.id);
+      const existing = await prisma.notification.findMany({
+        where: {
+          userId: { in: userIds },
+          category: "SYSTEM_ALERT",
+          metadata: { equals: metadata },
+        },
+        select: { userId: true },
+      });
+      const remindedSet = new Set(existing.map((n) => n.userId));
+
+      for (const emp of toNotify) {
+        const uid = emp.user!.id;
+        if (remindedSet.has(uid)) continue;
+
+        await createAndSendNotification({
+          userId: uid,
+          category: "SYSTEM_ALERT",
+          priority: "HIGH",
+          title: "Attendance reminder",
+          body: `You haven't marked ${SHIFT_LABELS[shift]} attendance yet on ${farm.name}. Please record it before the shift ends to avoid being auto-marked absent.`,
+          linkUrl: "/attendance/face",
+          metadata,
+        });
+        summary.remindersSent++;
+      }
+    }
+  }
+
+  return summary;
+}
+
 let schedulerTimer: NodeJS.Timeout | null = null;
 
 /**
@@ -286,19 +433,20 @@ let schedulerTimer: NodeJS.Timeout | null = null;
 export function startAutoAbsentScheduler(): void {
   if (schedulerTimer) return;
 
-  // Run initial check 10 seconds after server startup
-  setTimeout(() => {
+  const runOnce = () => {
     void processAutoAbsentCutoffs().catch((error) => {
-      logger.error({ error }, "[AutoAbsent] Initial check error");
+      logger.error({ error }, "[AutoAbsent] Cutoff check error");
     });
-  }, 10_000);
+    void processAutoAbsentReminders().catch((error) => {
+      logger.error({ error }, "[AutoAbsent] Reminder check error");
+    });
+  };
+
+  // Run initial check 10 seconds after server startup
+  setTimeout(runOnce, 10_000);
 
   // Run recurring check every 5 minutes
-  schedulerTimer = setInterval(() => {
-    void processAutoAbsentCutoffs().catch((error) => {
-      logger.error({ error }, "[AutoAbsent] Recurring check error");
-    });
-  }, 5 * 60_000);
+  schedulerTimer = setInterval(runOnce, 5 * 60_000);
 
   logger.info("⏱️  Auto-absent background scheduler initialized (runs every 5m)");
 }

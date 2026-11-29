@@ -264,6 +264,7 @@ export function AttendanceEntryDialog({
           value={shift} 
           onChange={(v) => { setShift(v); setPersonId(""); }} 
           errors={error?.fieldErrors?.shift} 
+          compact
         />
 
         {pickFarm && !soleFarmId ? (
@@ -396,6 +397,7 @@ export function AttendanceEntryDialog({
           value={status}
           onChange={setStatus}
           errors={error?.fieldErrors?.status}
+          compact
         />
 
         <TextField

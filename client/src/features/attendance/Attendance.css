@@ -100,6 +100,15 @@
     color 120ms ease;
 }
 
+/* Compact variant used in the single/bulk entry modals: lighter weight and
+ * smaller so the form stays clean and simple. */
+.statuschoice__item--compact {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.85rem;
+  border-radius: calc(var(--radius) - 2px);
+}
+
 .statuschoice__item:hover {
   border-color: var(--ink-faint);
 }

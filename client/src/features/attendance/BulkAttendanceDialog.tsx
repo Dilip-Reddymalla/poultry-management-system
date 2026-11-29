@@ -344,6 +344,7 @@ export function BulkAttendanceDialog({
             setShift(v);
             setSelectedIds(new Set());
           }}
+          compact
         />
 
         <div className="filters">

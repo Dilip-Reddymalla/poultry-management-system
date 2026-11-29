@@ -14,6 +14,9 @@ interface ShiftChoiceProps {
   label?: string;
   errors?: string[] | undefined;
   shiftRules?: Record<Shift, ShiftTimingRule>;
+  /** Compact mode: just short plain labels, no time-range subtitle, no live/off
+   *  badges — used in the entry modals to keep the form light. */
+  compact?: boolean;
 }
 
 export function ShiftChoice({
@@ -22,6 +25,7 @@ export function ShiftChoice({
   label,
   errors,
   shiftRules = SHIFT_TIMINGS,
+  compact = false,
 }: ShiftChoiceProps): React.ReactElement {
   const { t } = useTranslation();
   const resolvedLabel = label ?? t("attendance.shift.label");
@@ -45,12 +49,12 @@ export function ShiftChoice({
               disabled={disabled}
               className={
                 active
-                  ? "statuschoice__item statuschoice__item--active"
-                  : "statuschoice__item"
+                  ? `statuschoice__item statuschoice__item--active${compact ? " statuschoice__item--compact" : ""}`
+                  : `statuschoice__item${compact ? " statuschoice__item--compact" : ""}`
               }
               data-tone="running"
               aria-pressed={active}
-              title={timing?.timeRange}
+              title={compact ? (timing?.shortLabel ?? shift) : timing?.timeRange}
               onClick={() => {
                 if (!disabled) {
                   onChange(shift);
@@ -62,48 +66,51 @@ export function ShiftChoice({
                 position: "relative",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", gap: "0.25rem" }}>
-                <span className="statuschoice__dot" aria-hidden="true" />
-                {isLiveNow && !disabled && (
-                  <span
-                    style={{
-                      fontSize: "0.62rem",
-                      fontWeight: 700,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.04em",
-                      backgroundColor: "var(--moss, #2e7d32)",
-                      color: "#fff",
-                      padding: "1px 5px",
-                      borderRadius: "999px",
-                    }}
-                  >
-                    ● {t("attendance.shift.live")}
-                  </span>
-                )}
-                {disabled && (
-                  <span
-                    style={{
-                      fontSize: "0.62rem",
-                      fontWeight: 700,
-                      backgroundColor: "var(--surface-muted, #78716c)",
-                      color: "#fff",
-                      padding: "1px 5px",
-                      borderRadius: "999px",
-                    }}
-                  >
-                    {t("attendance.shift.off")}
-                  </span>
-                )}
-              </div>
-              <span style={{ fontWeight: 600 }}>{timing?.shortLabel ?? shift}</span>
-              <span style={{ fontSize: "0.72rem", opacity: 0.75, display: "block" }}>
-                {timing?.timeRange}
-              </span>
+              <span className="statuschoice__dot" aria-hidden="true" />
+              {compact ? (
+                <span style={{ fontWeight: 600 }}>{timing?.shortLabel ?? shift}</span>
+              ) : (
+                <>
+                  {isLiveNow && !disabled && (
+                    <span
+                      style={{
+                        fontSize: "0.62rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.04em",
+                        backgroundColor: "var(--moss, #2e7d32)",
+                        color: "#fff",
+                        padding: "1px 5px",
+                        borderRadius: "999px",
+                      }}
+                    >
+                      ● {t("attendance.shift.live")}
+                    </span>
+                  )}
+                  {disabled && (
+                    <span
+                      style={{
+                        fontSize: "0.62rem",
+                        fontWeight: 700,
+                        backgroundColor: "var(--surface-muted, #78716c)",
+                        color: "#fff",
+                        padding: "1px 5px",
+                        borderRadius: "999px",
+                      }}
+                    >
+                      {t("attendance.shift.off")}
+                    </span>
+                  )}
+                </>
+              )}
+              {!compact && (
+                <span style={{ fontWeight: 600 }}>{timing?.shortLabel ?? shift}</span>
+              )}
             </button>
           );
         })}
       </div>
-      {!timingCheck.allowed && (
+      {!compact && !timingCheck.allowed && (
         <p className="field__hint" style={{ color: "var(--clay, #d97706)", marginTop: "0.35rem" }}>
           ⚠️ <strong>{t("attendance.shift.note")}</strong> {timingCheck.message}
         </p>

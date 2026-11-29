@@ -8,6 +8,8 @@ interface StatusChoiceProps {
   onChange: (status: AttendanceStatus) => void;
   label?: string;
   errors?: string[] | undefined;
+  /** Compact mode: smaller, plainer buttons for the entry modals. */
+  compact?: boolean;
 }
 
 /**
@@ -21,6 +23,7 @@ export function StatusChoice({
   onChange,
   label,
   errors,
+  compact = false,
 }: StatusChoiceProps): React.ReactElement {
   const { t } = useTranslation();
   const resolvedLabel = label ?? t("common.status");
@@ -39,8 +42,8 @@ export function StatusChoice({
               type="button"
               className={
                 active
-                  ? "statuschoice__item statuschoice__item--active"
-                  : "statuschoice__item"
+                  ? `statuschoice__item statuschoice__item--active${compact ? " statuschoice__item--compact" : ""}`
+                  : `statuschoice__item${compact ? " statuschoice__item--compact" : ""}`
               }
               data-tone={statusTone(status)}
               aria-pressed={active}

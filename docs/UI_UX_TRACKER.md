@@ -1,12 +1,12 @@
 # UI/UX & Accessibility Implementation Tracker
 
 Branch: `improvement/ui-ux-language-accessibility`
-Updated: 2026-11-29
+Updated: 2026-11-30 (merged into `main`)
 
 Legend: [x] done · [~] in progress · [ ] pending · ⏸ blocked/needs input
 
 ## Phase A — Language foundation
-- [x] #1 Extract all strings into en/hi/te.json (1923 keys, full parity — verified by scripts/check-locales.mjs)
+- [x] #1 Extract all strings into en/hi/te.json (1951 keys, full parity — verified by scripts/check-locales.mjs)
 - [x] #2 Language picker (first-run screen; language stored on the device, NOT on the server — no server endpoint)
 - [x] #3 Glossary wording pass (English complete; hi/te deferred pending farm confirmation)
 - [x] #4 Friendly errors UI (uses S1/S2 codes)

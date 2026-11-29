@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { CalendarCheck2, CalendarX2, Clock3, SlidersHorizontal } from "lucide-react";
 import type { Attendance, Shed, Shift } from "../../api/types.js";
 import { statusLabel, formatDate } from "../../lib/display.js";
 import { EmptyState, Panel, StatusTag, Button } from "../../components/ui.js";
@@ -52,6 +53,7 @@ export function AttendanceRosterTable({
   const { t } = useTranslation();
   const resolvedIsMobile = useIsMobile();
   const isMobile = isMobileProp ?? resolvedIsMobile;
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Tab badge counts: when viewing All Shifts, take the max of the day's all shifts
   // so counts represent peak workforce deployment rather than summing multiple shifts.
@@ -93,125 +95,90 @@ export function AttendanceRosterTable({
 
   return (
     <Panel bleed>
-      {/* Table Filters & Tab Row */}
-      <div style={{ padding: isMobile ? "0.5rem 0.75rem" : "0.75rem 1.25rem", borderBottom: "1px solid var(--line)", background: "var(--surface-sunk)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: isMobile ? "0.5rem" : "1rem" }}>
-          {/* Status Filter Tabs */}
-          <div
-            style={{
-              display: "flex",
-              gap: "0.25rem",
-              overflowX: "auto",
-              scrollbarWidth: "none",
-              WebkitOverflowScrolling: "touch",
-              width: isMobile ? "100%" : "auto",
-              paddingBottom: "2px",
-            }}
+      {/* Big status buttons: the everyday way to narrow the list. */}
+      <div className="roster-statusbar">
+        <div className="roster-statusbar__buttons" role="group" aria-label={t("attendance.bigbuttons.groupLabel")}>
+          <button
+            type="button"
+            className="status-button status-button--all"
+            aria-pressed={activeTab === "ALL"}
+            onClick={() => onTabChange("ALL")}
           >
-            <button
-              type="button"
-              className={`button ${activeTab === "ALL" ? "button--primary" : "button--ghost"}`}
-              style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
-              onClick={() => onTabChange("ALL")}
-            >
-              {t("attendance.roster.tabAll", { count: tabCounts.all })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "PRESENT" ? "button--primary" : "button--ghost"}`}
-              style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
-              onClick={() => onTabChange("PRESENT")}
-            >
-              {t("attendance.roster.tabPresent", { count: tabCounts.present })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "HALF_DAY" ? "button--primary" : "button--ghost"}`}
-              style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
-              onClick={() => onTabChange("HALF_DAY")}
-            >
-              {t("attendance.roster.tabHalfDay", { count: tabCounts.halfDay })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "ABSENT" ? "button--primary" : "button--ghost"}`}
-              style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
-              onClick={() => onTabChange("ABSENT")}
-            >
-              {t("attendance.roster.tabAbsent", { count: tabCounts.absent })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "LEAVE" ? "button--primary" : "button--ghost"}`}
-              style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
-              onClick={() => onTabChange("LEAVE")}
-            >
-              {t("attendance.roster.tabLeave", { count: tabCounts.leave })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "FACE_AI" ? "button--primary" : "button--ghost"}`}
-              style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
-              onClick={() => onTabChange("FACE_AI")}
-            >
-              {t("attendance.roster.tabFaceAi", { count: tabCounts.faceAi })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "PENDING" ? "button--primary" : "button--ghost"}`}
-              style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "26px", flex: "0 0 auto", whiteSpace: "nowrap" }}
-              onClick={() => onTabChange("PENDING")}
-            >
-              {t("attendance.roster.tabPending", { count: tabCounts.pending })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "IP_FALLBACK" ? "button--primary" : "button--ghost"}`}
-              style={{
-                padding: "0.25rem 0.55rem",
-                fontSize: "0.75rem",
-                minHeight: "26px",
-                flex: "0 0 auto",
-                whiteSpace: "nowrap",
-                ...(activeTab === "IP_FALLBACK"
-                  ? { backgroundColor: "#d97706", borderColor: "#d97706", color: "#ffffff" }
-                  : {}),
-              }}
-              onClick={() => onTabChange("IP_FALLBACK")}
-            >
-              {t("attendance.roster.tabIpFallback", { count: tabCounts.ipFallback })}
-            </button>
-            <button
-              type="button"
-              className={`button ${activeTab === "GEOFENCE_EXCEEDED" ? "button--primary" : "button--ghost"}`}
-              style={{
-                padding: "0.25rem 0.55rem",
-                fontSize: "0.75rem",
-                minHeight: "26px",
-                flex: "0 0 auto",
-                whiteSpace: "nowrap",
-                ...(activeTab === "GEOFENCE_EXCEEDED"
-                  ? { backgroundColor: "#dc2626", borderColor: "#dc2626", color: "#ffffff" }
-                  : {}),
-              }}
-              onClick={() => onTabChange("GEOFENCE_EXCEEDED")}
-            >
-              {t("attendance.roster.tabOffset", { count: tabCounts.geofenceExceeded })}
-            </button>
-          </div>
+            <CalendarCheck2 aria-hidden="true" />
+            {t("attendance.bigbuttons.all", { count: tabCounts.all })}
+          </button>
+          <button
+            type="button"
+            className="status-button status-button--present"
+            aria-pressed={activeTab === "PRESENT"}
+            onClick={() => onTabChange("PRESENT")}
+          >
+            <CalendarCheck2 aria-hidden="true" />
+            {t("attendance.bigbuttons.present", { count: tabCounts.present })}
+          </button>
+          <button
+            type="button"
+            className="status-button status-button--absent"
+            aria-pressed={activeTab === "ABSENT"}
+            onClick={() => onTabChange("ABSENT")}
+          >
+            <CalendarX2 aria-hidden="true" />
+            {t("attendance.bigbuttons.absent", { count: tabCounts.absent })}
+          </button>
+          <button
+            type="button"
+            className="status-button status-button--halfday"
+            aria-pressed={activeTab === "HALF_DAY"}
+            onClick={() => onTabChange("HALF_DAY")}
+          >
+            <Clock3 aria-hidden="true" />
+            {t("attendance.bigbuttons.halfDay", { count: tabCounts.halfDay })}
+          </button>
+          <button
+            type="button"
+            className="status-button roster-filter-toggle"
+            aria-expanded={filtersOpen}
+            aria-controls="roster-filters"
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            <SlidersHorizontal aria-hidden="true" />
+            {t("attendance.bigbuttons.filter")}
+          </button>
+        </div>
+      </div>
 
-          {/* Quick Search */}
-          <div style={{ minWidth: isMobile ? "100%" : "220px", flex: isMobile ? "1 1 100%" : "0 1 280px" }}>
+      {filtersOpen ? (
+        <div id="roster-filters" className="roster-filters">
+          <div className="roster-filters__row">
+            {[
+              ["LEAVE", t("attendance.roster.tabLeave", { count: tabCounts.leave })],
+              ["FACE_AI", t("attendance.roster.tabFaceAi", { count: tabCounts.faceAi })],
+              ["PENDING", t("attendance.roster.tabPending", { count: tabCounts.pending })],
+              ["IP_FALLBACK", t("attendance.roster.tabIpFallback", { count: tabCounts.ipFallback })],
+              ["GEOFENCE_EXCEEDED", t("attendance.roster.tabOffset", { count: tabCounts.geofenceExceeded })],
+            ].map(([tab, label]) => (
+              <button
+                key={String(tab)}
+                type="button"
+                className={`button ${activeTab === tab ? "button--primary" : "button--secondary"} button--sm`}
+                aria-pressed={activeTab === tab}
+                onClick={() => onTabChange(tab as typeof activeTab)}
+              >
+                {String(label)}
+              </button>
+            ))}
+          </div>
+          <div className="roster-filters__row">
             <input
               type="text"
               className="input"
               placeholder={t("attendance.roster.searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              style={{ padding: "0.35rem 0.65rem", fontSize: "0.82rem", width: "100%" }}
             />
           </div>
         </div>
+      ) : null}
 
         {/* Active Context Filter Indicators */}
         {(selectedShedId || dashboardShift) && (
@@ -258,7 +225,6 @@ export function AttendanceRosterTable({
             </button>
           </div>
         )}
-      </div>
 
       {/* Table Content */}
       {loading ? (

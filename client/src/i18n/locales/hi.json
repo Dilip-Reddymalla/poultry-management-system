@@ -912,6 +912,14 @@
     },
     "generalStaff": "सामान्य / स्टाफ़",
     "acRoom": "❄️ एसी रूम",
+    "bigbuttons": {
+      "groupLabel": "हाजिरी फ़िल्टर करें",
+      "all": "सभी ({count})",
+      "present": "उपस्थित ({count})",
+      "absent": "अनुपस्थित ({count})",
+      "halfDay": "आधा दिन ({count})",
+      "filter": "फ़िल्टर"
+    },
     "roster": {
       "tabAll": "सभी ({count})",
       "tabPresent": "🟢 उपस्थित ({count})",

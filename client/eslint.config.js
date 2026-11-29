@@ -44,6 +44,18 @@ export default defineConfig([
       // ── Fast Refresh (react-refresh) is a dev-experience rule about HMR
       // fidelity, not a correctness check. Demoted to warnings.
       'react-refresh/only-export-components': 'warn',
+
+      // ── Literal English text in JSX cannot be translated. Every
+      // user-visible string must come from a locale key. Allowed: text that
+      // has no letters (arrows, dashes, symbols, numbers).
+      'no-restricted-syntax': [
+        'warn',
+        {
+          selector: 'JSXText[value=/[A-Za-z]{2,}/]',
+          message:
+            'Literal JSX text cannot be translated. Move it to a locale key and render with t(...).',
+        },
+      ],
     },
   },
 ])

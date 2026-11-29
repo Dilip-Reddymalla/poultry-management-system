@@ -1,5 +1,6 @@
 
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import type { ApiError } from "../api/client.js";
 import type { Pagination as PaginationMeta } from "../api/types.js";
@@ -14,6 +15,89 @@ import {
   StatusReadyIcon,
   type IconProps,
 } from "./icons.js";
+
+/* Layout: Stack / Row / Card ---------------------------------------------- */
+
+interface StackProps {
+  gap?: "sm" | "md" | "lg";
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function Stack({ gap = "md", className, children }: StackProps): React.ReactElement {
+  return <div className={["stack", `stack--${gap}`, className].filter(Boolean).join(" ")}>{children}</div>;
+}
+
+interface RowProps {
+  gap?: "sm" | "md" | "lg";
+  align?: "start" | "center" | "end";
+  wrap?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function Row({ gap = "md", align = "center", wrap = true, className, children }: RowProps): React.ReactElement {
+  return <div className={["row", `row--${gap}`, `row--${align}`, wrap ? "row--wrap" : "", className].filter(Boolean).join(" ")}>{children}</div>;
+}
+
+interface CardProps {
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function Card({ className, children }: CardProps): React.ReactElement {
+  return <div className={["card", className].filter(Boolean).join(" ")}>{children}</div>;
+}
+
+interface BigButtonProps {
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  title: string;
+  hint?: string;
+  tone?: "moss" | "clay" | "ink" | "rust";
+  as?: "button" | "link";
+  to?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  disabledReason?: string;
+  className?: string;
+}
+
+export function BigButton({
+  icon: Icon,
+  title,
+  hint,
+  tone = "ink",
+  as = "button",
+  to,
+  onClick,
+  disabled,
+  disabledReason,
+  className,
+}: BigButtonProps): React.ReactElement {
+  const cls = ["bigbutton", `bigbutton--${tone}`, className].filter(Boolean).join(" ");
+  const inner = (
+    <>
+      <Icon className="bigbutton__icon" />
+      <span className="bigbutton__text">
+        <span className="bigbutton__title">{title}</span>
+        {hint ? <span className="bigbutton__hint">{hint}</span> : null}
+      </span>
+      {disabledReason ? <span className="bigbutton__reason">{disabledReason}</span> : null}
+    </>
+  );
+  if (as === "link" && to) {
+    return (
+      <Link to={to} className={cls}>
+        {inner}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" className={cls} onClick={onClick} disabled={disabled}>
+      {inner}
+    </button>
+  );
+}
 
 /* Buttons ----------------------------------------------------------------- */
 

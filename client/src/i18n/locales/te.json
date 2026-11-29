@@ -912,6 +912,14 @@
     },
     "generalStaff": "సాధారణ / స్టాఫ్",
     "acRoom": "❄️ ఎసీ గది",
+    "bigbuttons": {
+      "groupLabel": "హాజరు ఫిల్టర్ చేయండి",
+      "all": "అన్నీ ({count})",
+      "present": "హాజరు ({count})",
+      "absent": "గైర్హాజరు ({count})",
+      "halfDay": "సగం రోజు ({count})",
+      "filter": "ఫిల్టర్"
+    },
     "roster": {
       "tabAll": "అన్నీ ({count})",
       "tabPresent": "🟢 హాజరు ({count})",

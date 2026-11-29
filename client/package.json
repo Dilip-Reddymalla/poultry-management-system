@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "check:locales": "node scripts/check-locales.mjs"
+    "check:locales": "node scripts/check-locales.mjs",
+    "check:error-codes": "node scripts/check-error-codes.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

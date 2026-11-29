@@ -912,6 +912,14 @@
     },
     "generalStaff": "General / Staff",
     "acRoom": "❄️ AC Room",
+    "bigbuttons": {
+      "groupLabel": "Filter attendance",
+      "all": "All ({count})",
+      "present": "Present ({count})",
+      "absent": "Absent ({count})",
+      "halfDay": "Half day ({count})",
+      "filter": "Filter"
+    },
     "roster": {
       "tabAll": "All ({count})",
       "tabPresent": "🟢 Present ({count})",

@@ -20,6 +20,149 @@
   min-width: 0;
 }
 
+/* Shared layout parts ----------------------------------------------------- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack--sm { gap: var(--space-2); }
+.stack--md { gap: var(--space-4); }
+.stack--lg { gap: var(--space-6); }
+
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+.row--sm { gap: var(--space-2); }
+.row--md { gap: var(--space-4); }
+.row--lg { gap: var(--space-6); }
+.row--start { align-items: flex-start; }
+.row--center { align-items: center; }
+.row--end { align-items: flex-end; }
+.row--wrap { flex-wrap: wrap; }
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+.bigbutton {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 72px;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-left: 5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.04);
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.bigbutton:hover:not(:disabled) { border-color: var(--moss); transform: translateY(-1px); }
+.bigbutton:active:not(:disabled) { transform: translateY(1px); }
+.bigbutton:disabled { opacity: 0.55; cursor: not-allowed; }
+.bigbutton--moss { border-left-color: var(--moss); }
+.bigbutton--clay { border-left-color: var(--clay); }
+.bigbutton--ink { border-left-color: var(--ink); }
+.bigbutton--rust { border-left-color: var(--rust); }
+.bigbutton__icon { width: 32px; height: 32px; flex: none; }
+.bigbutton__text { display: flex; flex-direction: column; gap: 0.15rem; }
+.bigbutton__title { font-size: 1.125rem; font-weight: 700; }
+.bigbutton__hint { font-size: var(--step--1); color: var(--ink-soft); }
+.bigbutton__reason { margin-left: auto; font-size: var(--step--1); color: var(--ink-faint); }
+
+/* Large status buttons for attendance marking ---------------------------- */
+
+.sticky-save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 -4px 16px rgb(22 33 28 / 10%);
+}
+
+/* Big status buttons bar ------------------------------------------------- */
+
+.roster-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-sunk);
+  flex-wrap: wrap;
+}
+
+.roster-statusbar__buttons {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.status-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.status-button .icon { width: 20px; height: 20px; }
+.status-button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.status-button--present[aria-pressed="true"] { background: var(--moss-soft); border-color: var(--moss); color: var(--moss); }
+.status-button--absent[aria-pressed="true"] { background: var(--rust-soft); border-color: var(--rust); color: var(--rust); }
+.status-button--halfday[aria-pressed="true"] { background: var(--clay-soft); border-color: var(--clay); color: var(--clay); }
+.status-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.roster-filter-toggle { color: var(--ink-soft); }
+.roster-filter-toggle[aria-expanded="true"] { color: var(--moss); border-color: var(--moss); }
+
+/* Collapsible filter drawer ---------------------------------------------- */
+
+.roster-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-sunk);
+}
+.roster-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.roster-filters__row .input { flex: 1 1 220px; min-width: 0; }
+
 /* Panels ------------------------------------------------------------------ */
 
 .panel {

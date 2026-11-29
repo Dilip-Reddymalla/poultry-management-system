@@ -204,12 +204,12 @@ export function MarkUnmarkedAbsentDialog({
           {showFarm && !soleFarmId && (
             <SelectField
               id="unmarked-farm"
-              label="Farm"
+              label={t("attendance.markAbsentDialog.farm")}
               required
               value={farmId}
               onChange={(e) => setChosenFarmId(e.target.value)}
             >
-              <option value="">Select a farm</option>
+              <option value="">{t("attendance.markAbsentDialog.selectFarm")}</option>
               {farmOptions.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.code} — {f.name}
@@ -220,13 +220,13 @@ export function MarkUnmarkedAbsentDialog({
 
           <SelectField
             id="unmarked-shed"
-            label="Shed Allocation"
+            label={t("attendance.markAbsentDialog.shedAllocation")}
             value={shedId}
             disabled={farmId === "" || sheds.loading}
-            hint="Optional. Assign an associated shed to the absent records."
+            hint={t("attendance.markAbsentDialog.shedHint")}
             onChange={(e) => setShedId(e.target.value)}
           >
-            <option value="">All Sheds / General</option>
+            <option value="">{t("attendance.markAbsentDialog.allShedsGeneral")}</option>
             {(sheds.data ?? []).map((s) => (
               <option key={s.id} value={s.id}>
                 {s.number.toLowerCase().includes("ac room")
@@ -242,8 +242,8 @@ export function MarkUnmarkedAbsentDialog({
         <ShiftChoice value={shift} onChange={setShift} />
 
         <div className="field">
-          <span className="field__label">Target Workforce</span>
-          <div className="segmented" role="group" aria-label="Target workforce">
+          <span className="field__label">{t("attendance.markAbsentDialog.targetWorkforce")}</span>
+          <div className="segmented" role="group" aria-label={t("attendance.markAbsentDialog.targetWorkforceAria")}>
             <button
               type="button"
               className={
@@ -254,7 +254,7 @@ export function MarkUnmarkedAbsentDialog({
               aria-pressed={target === "ALL"}
               onClick={() => setTarget("ALL")}
             >
-              All Unmarked ({summary?.totalUnmarked ?? 0})
+              {t("attendance.markAbsentDialog.allUnmarked", { count: summary?.totalUnmarked ?? 0 })}
             </button>
             <button
               type="button"
@@ -266,7 +266,7 @@ export function MarkUnmarkedAbsentDialog({
               aria-pressed={target === "EMPLOYEES"}
               onClick={() => setTarget("EMPLOYEES")}
             >
-              Only Employees ({unmarkedEmployeesCount})
+              {t("attendance.markAbsentDialog.onlyEmployees", { count: unmarkedEmployeesCount })}
             </button>
             <button
               type="button"
@@ -278,7 +278,7 @@ export function MarkUnmarkedAbsentDialog({
               aria-pressed={target === "WORKERS"}
               onClick={() => setTarget("WORKERS")}
             >
-              Only Workers ({unmarkedWorkersCount})
+              {t("attendance.markAbsentDialog.onlyWorkers", { count: unmarkedWorkersCount })}
             </button>
           </div>
         </div>
@@ -295,28 +295,33 @@ export function MarkUnmarkedAbsentDialog({
         >
           {summaryResource.loading ? (
             <p style={{ margin: 0, fontSize: "0.875rem" }}>
-              <Spinner label="Checking roster" /> Checking unrecorded roster for this shift...
+              <Spinner label={t("attendance.markAbsentDialog.checkingRoster")} /> {t("attendance.markAbsentDialog.checkingRosterDesc")}
             </p>
           ) : targetCount === 0 ? (
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--moss)" }}>
               <span style={{ fontSize: "1.25rem" }}>✓</span>
               <strong style={{ fontSize: "0.9rem" }}>
-                All active personnel have already been marked for this date and shift!
+                {t("attendance.markAbsentDialog.allMarkedTitle")}
               </strong>
             </div>
           ) : (
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <strong style={{ fontSize: "0.95rem", color: "var(--rust)" }}>
-                  ⚠️ {targetCount} Unrecorded Person{targetCount > 1 ? "nel" : ""} Found
+                  {t("attendance.markAbsentDialog.unrecordedFound", {
+                    count: targetCount,
+                    plural: targetCount > 1 ? "nel" : "",
+                  })}
                 </strong>
                 <span style={{ fontSize: "0.8rem", color: "var(--ink-soft)" }}>
-                  ({unmarkedEmployeesCount} Employees · {unmarkedWorkersCount} Workers)
+                  {t("attendance.markAbsentDialog.countBreakdown", {
+                    employees: unmarkedEmployeesCount,
+                    workers: unmarkedWorkersCount,
+                  })}
                 </span>
               </div>
               <p style={{ margin: "0.35rem 0 0", fontSize: "0.82rem", color: "var(--ink-soft)" }}>
-                Clicking confirm will generate <strong>ABSENT</strong> attendance records for all{" "}
-                <strong>{targetCount}</strong> unrecorded individuals with your GPS location stamp.
+                {t("attendance.markAbsentDialog.confirmDescription", { count: targetCount })}
               </p>
             </div>
           )}
@@ -324,15 +329,15 @@ export function MarkUnmarkedAbsentDialog({
 
         <TextField
           id="unmarked-notes"
-          label="Reason / Notes"
+          label={t("attendance.markAbsentDialog.notes")}
           value={notes}
-          hint="Audit note attached to the absence records."
+          hint={t("attendance.markAbsentDialog.notesHint")}
           onChange={(e) => setNotes(e.target.value)}
         />
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("attendance.markAbsentDialog.cancel")}
           </Button>
           <Button
             type="submit"
@@ -353,7 +358,7 @@ export function MarkUnmarkedAbsentDialog({
               color: "#ffffff",
             }}
           >
-            Mark {targetCount} as Absent
+            {t("attendance.markAbsentDialog.markAbsent", { count: targetCount })}
           </Button>
         </div>
       </form>

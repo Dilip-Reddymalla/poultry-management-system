@@ -70,7 +70,7 @@ export function SnapshotPreviewModal({
           <span><strong>{t("attendance.snapshot.person")}</strong> {preview.name}</span>
           {preview.score != null && (
             <span style={{ color: "var(--moss)", fontWeight: 600 }}>
-              Confidence: {Math.round(preview.score)}%
+              {t("snapshotPreview.confidence", { score: Math.round(preview.score) })}
             </span>
           )}
         </div>

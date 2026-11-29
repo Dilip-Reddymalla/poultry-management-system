@@ -154,21 +154,21 @@ export function FarmDetailPage(): React.ReactElement {
           className={`button page-tab-nav__btn ${activeTab === "overview" ? "button--primary" : "button--ghost"}`}
           onClick={() => setActiveTab("overview")}
         >
-          Overview & Sheds
+          {t("farmDetail.overviewSheds")}
         </button>
         <button
           type="button"
           className={`button page-tab-nav__btn ${activeTab === "roles" ? "button--primary" : "button--ghost"}`}
           onClick={() => setActiveTab("roles")}
         >
-          Roles & Permissions
+          {t("farmDetail.rolesPermissions")}
         </button>
         <button
           type="button"
           className={`button page-tab-nav__btn ${activeTab === "shifts" ? "button--primary" : "button--ghost"}`}
           onClick={() => setActiveTab("shifts")}
         >
-          Shift Schedules
+          {t("farmDetail.shiftSchedules")}
         </button>
       </div>
 
@@ -217,7 +217,7 @@ export function FarmDetailPage(): React.ReactElement {
                           {record.latitude.toFixed(5)}, {record.longitude.toFixed(5)}
                         </span>
                       ) : (
-                        <span style={{ color: "var(--text-muted, #64748b)" }}>Not configured</span>
+                        <span style={{ color: "var(--text-muted, #64748b)" }}>{t("farmDetail.notConfigured")}</span>
                       ),
                   },
                   {
@@ -234,10 +234,12 @@ export function FarmDetailPage(): React.ReactElement {
                     label: "Auto-Absent Feature",
                     value: record.autoAbsentEnabled !== false ? (
                       <span style={{ color: "var(--moss, #2e7d32)", fontWeight: 600 }}>
-                        ✅ Enabled (+{record.autoAbsentGraceMinutes ?? 5} min grace buffer)
+                        {t("farmDetail.autoAbsentEnabled", {
+                          minutes: record.autoAbsentGraceMinutes ?? 5,
+                        })}
                       </span>
                     ) : (
-                      <span style={{ color: "var(--rust, #dc2626)", fontWeight: 600 }}>⛔ Disabled</span>
+                      <span style={{ color: "var(--rust, #dc2626)", fontWeight: 600 }}>{t("farmDetail.autoAbsentDisabled")}</span>
                     ),
                   },
                   { label: t("common.status"), value: <StatusTag status={record.status} /> },

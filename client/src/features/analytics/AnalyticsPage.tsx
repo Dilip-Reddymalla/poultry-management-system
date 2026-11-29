@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   ResponsiveContainer,
   BarChart,
@@ -43,6 +44,7 @@ const SHED_STATUS_COLORS: Record<string, string> = {
 };
 
 export function AnalyticsPage(): React.ReactElement {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -97,34 +99,34 @@ export function AnalyticsPage(): React.ReactElement {
         <Link to="/" className="analytics-nav__brand">
           <EggIcon style={{ width: 22, height: 22, color: "var(--clay)" }} />
           <span>
-            Poultry<strong>Ops</strong>
+            {t("common.brandPoultry")}<strong>{t("common.brandOps")}</strong>
           </span>
         </Link>
         <div className="analytics-nav__actions">
           <Link to="/about">
             <Button variant="secondary" className="analytics-nav__btn">
-              <span>About</span>
-              <span className="nav-btn__hide-mobile">&nbsp;Project</span>
+              <span>{t("analytics.navAbout")}</span>
+              <span className="nav-btn__hide-mobile">&nbsp;{t("analytics.navProject")}</span>
             </Button>
           </Link>
           <Link to="/face-ai-demo">
             <Button variant="secondary" className="analytics-nav__btn">
               <SparklesIcon style={{ width: 14, height: 14, marginRight: 5, flexShrink: 0 }} />
-              <span className="nav-btn__hide-mobile">Face AI&nbsp;</span>
-              <span>Demo</span>
+              <span className="nav-btn__hide-mobile">{t("analytics.navFaceAi")}&nbsp;</span>
+              <span>{t("analytics.navDemo")}</span>
             </Button>
           </Link>
           {user ? (
             <Link to="/dashboard">
               <Button variant="primary" className="analytics-nav__btn">
-                <span className="nav-btn__hide-mobile">Go to&nbsp;</span>
-                <span>Dashboard</span>
+                <span className="nav-btn__hide-mobile">{t("analytics.navGoTo")}&nbsp;</span>
+                <span>{t("nav.dashboard")}</span>
               </Button>
             </Link>
           ) : (
             <Link to="/login">
               <Button variant="primary" className="analytics-nav__btn">
-                Sign In
+                {t("auth.login.signInButton")}
               </Button>
             </Link>
           )}
@@ -136,12 +138,11 @@ export function AnalyticsPage(): React.ReactElement {
         <section className="analytics-hero">
           <div className="analytics-hero__tag">
             <span className="analytics-hero__tag-dot" />
-            Live Platform Telemetry
+            {t("analytics.heroTag")}
           </div>
-          <h1 className="analytics-hero__title">PoultryOps System & Workforce Analytics</h1>
+          <h1 className="analytics-hero__title">{t("analytics.heroTitle")}</h1>
           <p className="analytics-hero__desc">
-            Production-scale analytics illustrating multi-farm operational health, capacity metrics,
-            and real-time biometric Face AI recognition rates.
+            {t("analytics.heroDesc")}
           </p>
           <div className="analytics-privacy-banner">
             <svg
@@ -158,15 +159,14 @@ export function AnalyticsPage(): React.ReactElement {
               />
             </svg>
             <span>
-              <strong>Recruiter / Public Inspection Mode:</strong> Individual names, employee IDs,
-              and private client data are anonymized. Facility distribution is represented using farm codes.
+              <strong>{t("analytics.privacyMode")}</strong> {t("analytics.privacyBody")}
             </span>
           </div>
         </section>
 
         {loading && (
           <div style={{ textAlign: "center", padding: "4rem 0", color: "var(--ink-soft)" }}>
-            <p>Loading real-time platform intelligence...</p>
+            <p>{t("analytics.loading")}</p>
           </div>
         )}
 
@@ -190,59 +190,59 @@ export function AnalyticsPage(): React.ReactElement {
             <section className="analytics-kpis">
               <div className="analytics-kpi-card">
                 <div className="analytics-kpi-card__header">
-                  <span className="analytics-kpi-card__label">Operating Facilities</span>
+                  <span className="analytics-kpi-card__label">{t("analytics.kpiOperatingFacilities")}</span>
                   <FarmIcon className="analytics-kpi-card__icon" />
                 </div>
                 <div className="analytics-kpi-card__value">
-                  {data.infrastructure.activeFarms} Active
+                  {data.infrastructure.activeFarms} {t("analytics.active")}
                 </div>
                 <div className="analytics-kpi-card__sub">
-                  Across {data.infrastructure.totalFarms} registered operational farm sites
+                  {t("analytics.acrossFarms", { count: data.infrastructure.totalFarms })}
                 </div>
               </div>
 
               <div className="analytics-kpi-card">
                 <div className="analytics-kpi-card__header">
-                  <span className="analytics-kpi-card__label">Bird Housing Capacity</span>
+                  <span className="analytics-kpi-card__label">{t("analytics.kpiBirdCapacity")}</span>
                   <ShedIcon className="analytics-kpi-card__icon" />
                 </div>
                 <div className="analytics-kpi-card__value">
-                  {data.infrastructure.totalCapacity.toLocaleString()} Birds
+                  {data.infrastructure.totalCapacity.toLocaleString()} {t("analytics.birds")}
                 </div>
                 <div className="analytics-kpi-card__sub">
-                  Across {data.infrastructure.totalSheds} monitored poultry sheds
+                  {t("analytics.acrossSheds", { count: data.infrastructure.totalSheds })}
                 </div>
               </div>
 
               <div className="analytics-kpi-card">
                 <div className="analytics-kpi-card__header">
-                  <span className="analytics-kpi-card__label">Monthly Attendance</span>
+                  <span className="analytics-kpi-card__label">{t("analytics.kpiMonthlyAttendance")}</span>
                   <AnalyticsIcon className="analytics-kpi-card__icon" />
                 </div>
                 <div className="analytics-kpi-card__value">
                   {data.attendance.month.presentRate}%
                 </div>
                 <div className="analytics-kpi-card__sub">
-                  {data.attendance.month.present.toLocaleString()} Present in {data.attendance.month.monthName}
+                  {data.attendance.month.present.toLocaleString()} {t("analytics.presentIn", { month: data.attendance.month.monthName })}
                 </div>
               </div>
 
               <div className="analytics-kpi-card">
                 <div className="analytics-kpi-card__header">
-                  <span className="analytics-kpi-card__label">AI Biometric Adoption</span>
+                  <span className="analytics-kpi-card__label">{t("analytics.kpiAiAdoption")}</span>
                   <SparklesIcon className="analytics-kpi-card__icon" />
                 </div>
                 <div className="analytics-kpi-card__value">
-                  {data.attendance.modeBreakdown.faceAiRate}% Face AI
+                  {data.attendance.modeBreakdown.faceAiRate}% {t("analytics.faceAi")}
                 </div>
                 <div className="analytics-kpi-card__sub">
-                  {data.attendance.modeBreakdown.faceAi.toLocaleString()} scans vs {data.attendance.modeBreakdown.manual.toLocaleString()} manual
+                  {data.attendance.modeBreakdown.faceAi.toLocaleString()} {t("analytics.scansVsManual", { m: data.attendance.modeBreakdown.manual.toLocaleString() })}
                 </div>
               </div>
 
               <div className="analytics-kpi-card">
                 <div className="analytics-kpi-card__header">
-                  <span className="analytics-kpi-card__label">Anti-Spoof Security</span>
+                  <span className="analytics-kpi-card__label">{t("analytics.kpiAntiSpoof")}</span>
                   <SparklesIcon className="analytics-kpi-card__icon" />
                 </div>
                 <div className="analytics-kpi-card__value">
@@ -251,13 +251,13 @@ export function AnalyticsPage(): React.ReactElement {
                     : "99.2%"}
                 </div>
                 <div className="analytics-kpi-card__sub">
-                  MiniFASNet anti-spoof liveness benchmark
+                  {t("analytics.antiSpoofBenchmark")}
                 </div>
               </div>
 
               <div className="analytics-kpi-card">
                 <div className="analytics-kpi-card__header">
-                  <span className="analytics-kpi-card__label">AI Vector Match Quality</span>
+                  <span className="analytics-kpi-card__label">{t("analytics.kpiVectorQuality")}</span>
                   <SparklesIcon className="analytics-kpi-card__icon" />
                 </div>
                 <div className="analytics-kpi-card__value">
@@ -266,7 +266,7 @@ export function AnalyticsPage(): React.ReactElement {
                     : "98.7%"}
                 </div>
                 <div className="analytics-kpi-card__sub">
-                  EdgeFace 512-D cosine similarity accuracy
+                  {t("analytics.vectorQualitySub")}
                 </div>
               </div>
             </section>
@@ -275,9 +275,9 @@ export function AnalyticsPage(): React.ReactElement {
             <section className="analytics-comparisons-section">
               <div className="analytics-section-header">
                 <div>
-                  <h2 className="analytics-section-title">Operational Benchmarks & Channel Comparisons</h2>
+                  <h2 className="analytics-section-title">{t("analytics.comparisonsTitle")}</h2>
                   <p className="analytics-section-desc">
-                    Comparative telemetry evaluating automated biometrics against manual sign-offs, shift distributions, and capacity readiness.
+                    {t("analytics.comparisonsDesc")}
                   </p>
                 </div>
               </div>
@@ -286,42 +286,42 @@ export function AnalyticsPage(): React.ReactElement {
                 {/* Comparison Card 1: Face AI Biometrics vs Manual Sign-off */}
                 <div className="analytics-comparison-card">
                   <div className="analytics-comparison-card__header">
-                    <span className="analytics-comparison-badge">Efficiency Benchmark</span>
-                    <h3 className="analytics-comparison-title">Verification Channels: Face AI vs Manual</h3>
+                    <span className="analytics-comparison-badge">{t("analytics.badgeEfficiency")}</span>
+                    <h3 className="analytics-comparison-title">{t("analytics.verifChannelsTitle")}</h3>
                   </div>
 
                   <div className="analytics-channel-compare">
                     <div className="analytics-channel-col analytics-channel--ai">
-                      <div className="analytics-channel-col__tag">Biometric Face AI</div>
+                      <div className="analytics-channel-col__tag">{t("analytics.biometricFaceAi")}</div>
                       <div className="analytics-channel-metric">
-                        <span className="analytics-channel-metric__val">&lt; 85 ms</span>
-                        <span className="analytics-channel-metric__label">Inference Latency</span>
+                        <span className="analytics-channel-metric__val">{t("analytics.inferenceLatencyValue")}</span>
+                        <span className="analytics-channel-metric__label">{t("analytics.inferenceLatency")}</span>
                       </div>
                       <div className="analytics-channel-metric">
                         <span className="analytics-channel-metric__val">99.2%</span>
-                        <span className="analytics-channel-metric__label">Anti-Spoof Rejection</span>
+                        <span className="analytics-channel-metric__label">{t("analytics.antiSpoofRejection")}</span>
                       </div>
                       <div className="analytics-channel-metric">
                         <span className="analytics-channel-metric__val">{data.attendance.modeBreakdown.faceAiRate}%</span>
-                        <span className="analytics-channel-metric__label">Share of Total Scans</span>
+                        <span className="analytics-channel-metric__label">{t("analytics.shareOfTotalScans")}</span>
                       </div>
                     </div>
 
-                    <div className="analytics-channel-vs">VS</div>
+                    <div className="analytics-channel-vs">{t("analytics.vs")}</div>
 
                     <div className="analytics-channel-col analytics-channel--manual">
-                      <div className="analytics-channel-col__tag">Manual Supervisor Log</div>
+                      <div className="analytics-channel-col__tag">{t("analytics.manualSupervisorLog")}</div>
                       <div className="analytics-channel-metric">
                         <span className="analytics-channel-metric__val">~45 s</span>
-                        <span className="analytics-channel-metric__label">Form Entry Latency</span>
+                        <span className="analytics-channel-metric__label">{t("analytics.formEntryLatency")}</span>
                       </div>
                       <div className="analytics-channel-metric">
                         <span className="analytics-channel-metric__val">0%</span>
-                        <span className="analytics-channel-metric__label">Biometric Verification</span>
+                        <span className="analytics-channel-metric__label">{t("analytics.biometricVerification")}</span>
                       </div>
                       <div className="analytics-channel-metric">
                         <span className="analytics-channel-metric__val">{100 - data.attendance.modeBreakdown.faceAiRate}%</span>
-                        <span className="analytics-channel-metric__label">Fallback Volume</span>
+                        <span className="analytics-channel-metric__label">{t("analytics.fallbackVolume")}</span>
                       </div>
                     </div>
                   </div>
@@ -329,8 +329,8 @@ export function AnalyticsPage(): React.ReactElement {
                   {/* Ratio bar */}
                   <div className="analytics-ratio-container">
                     <div className="analytics-ratio-labels">
-                      <span>Face AI: {data.attendance.modeBreakdown.faceAi.toLocaleString()} scans</span>
-                      <span>Manual: {data.attendance.modeBreakdown.manual.toLocaleString()} records</span>
+                      <span>{t("analytics.faceAiScans", { count: data.attendance.modeBreakdown.faceAi.toLocaleString() })}</span>
+                      <span>{t("analytics.manualRecords", { count: data.attendance.modeBreakdown.manual.toLocaleString() })}</span>
                     </div>
                     <div className="analytics-ratio-bar">
                       <div
@@ -348,12 +348,12 @@ export function AnalyticsPage(): React.ReactElement {
                 {/* Comparison Card 2: Shift Distribution Comparison */}
                 <div className="analytics-comparison-card">
                   <div className="analytics-comparison-card__header">
-                    <span className="analytics-comparison-badge">Shift Operational Volume</span>
-                    <h3 className="analytics-comparison-title">Work Shift Attendance Distribution</h3>
+                    <span className="analytics-comparison-badge">{t("analytics.badgeShiftVolume")}</span>
+                    <h3 className="analytics-comparison-title">{t("analytics.shiftDistributionTitle")}</h3>
                   </div>
 
                   <p className="analytics-comparison-sub">
-                    Relative staffing volume across 8-hour shift cycles across monitored farm facilities.
+                    {t("analytics.shiftDistributionSub")}
                   </p>
 
                   <div className="analytics-shifts-list">
@@ -381,20 +381,20 @@ export function AnalyticsPage(): React.ReactElement {
                   </div>
 
                   <div className="analytics-comparison-footer-stat">
-                    <span>Peak Operational Window: <strong>Morning Shift (Highest Volume)</strong></span>
+                    <span>{t("analytics.peakWindowPre")} <strong>{t("analytics.peakWindowMorning")}</strong></span>
                   </div>
                 </div>
 
                 {/* Comparison Card 3: Attendance Consistency: Today vs 30-Day Monthly Benchmark */}
                 <div className="analytics-comparison-card">
                   <div className="analytics-comparison-card__header">
-                    <span className="analytics-comparison-badge">Compliance Stability</span>
-                    <h3 className="analytics-comparison-title">Attendance Rate: Today vs 30-Day Average</h3>
+                    <span className="analytics-comparison-badge">{t("analytics.badgeCompliance")}</span>
+                    <h3 className="analytics-comparison-title">{t("analytics.attendanceRateTitle")}</h3>
                   </div>
 
                   <div className="analytics-benchmark-compare">
                     <div className="analytics-benchmark-box">
-                      <span className="analytics-benchmark-box__label">Today's Rate</span>
+                      <span className="analytics-benchmark-box__label">{t("analytics.todaysRate")}</span>
                       <span className="analytics-benchmark-box__val">
                         {data.attendance.today.total > 0 ? `${data.attendance.today.presentRate}%` : `${data.attendance.month.presentRate}%`}
                       </span>
@@ -408,12 +408,12 @@ export function AnalyticsPage(): React.ReactElement {
                     <div className="analytics-benchmark-divider" />
 
                     <div className="analytics-benchmark-box">
-                      <span className="analytics-benchmark-box__label">30-Day Monthly Average</span>
+                      <span className="analytics-benchmark-box__label">{t("analytics.monthAvg")}</span>
                       <span className="analytics-benchmark-box__val">
                         {data.attendance.month.presentRate}%
                       </span>
                       <span className="analytics-benchmark-box__sub">
-                        {data.attendance.month.present.toLocaleString()} Total Validated Records
+                        {data.attendance.month.present.toLocaleString()} {t("analytics.totalValidatedRecords")}
                       </span>
                     </div>
                   </div>
@@ -425,7 +425,7 @@ export function AnalyticsPage(): React.ReactElement {
                         : "High Operational Stability (Geofence Enforced)"}
                     </span>
                     <p className="analytics-delta-text">
-                      Attendance records are checked against geofenced farm perimeters and automated cutoff boundaries.
+                      {t("analytics.deltaText")}
                     </p>
                   </div>
                 </div>
@@ -433,32 +433,32 @@ export function AnalyticsPage(): React.ReactElement {
                 {/* Comparison Card 4: Facility Shed Readiness & Capacity Utilization */}
                 <div className="analytics-comparison-card">
                   <div className="analytics-comparison-card__header">
-                    <span className="analytics-comparison-badge">Capacity Health</span>
-                    <h3 className="analytics-comparison-title">Shed Operational Readiness</h3>
+                    <span className="analytics-comparison-badge">{t("analytics.badgeCapacityHealth")}</span>
+                    <h3 className="analytics-comparison-title">{t("analytics.shedReadinessTitle")}</h3>
                   </div>
 
                   <div className="analytics-capacity-gauge">
                     <div className="analytics-capacity-val">
                       {data.comparisons?.capacityUtilization?.readinessRate ?? 100}%
                     </div>
-                    <div className="analytics-capacity-label">Active Capacity Readiness</div>
+                    <div className="analytics-capacity-label">{t("analytics.activeCapacityReadiness")}</div>
                   </div>
 
                   <div className="analytics-capacity-breakdown">
                     <div className="analytics-cap-item">
                       <span className="analytics-cap-dot" style={{ backgroundColor: "#3f6b4a" }} />
-                      <span className="analytics-cap-name">Available & Occupied:</span>
-                      <strong>{(data.comparisons?.capacityUtilization?.activeCapacity ?? data.infrastructure.totalCapacity).toLocaleString()} birds</strong>
+                      <span className="analytics-cap-name">{t("analytics.availableOccupied")}</span>
+                      <strong>{(data.comparisons?.capacityUtilization?.activeCapacity ?? data.infrastructure.totalCapacity).toLocaleString()} {t("analytics.birds")}</strong>
                     </div>
                     <div className="analytics-cap-item">
                       <span className="analytics-cap-dot" style={{ backgroundColor: "#b06c2c" }} />
-                      <span className="analytics-cap-name">Maintenance / Idle:</span>
-                      <strong>{(data.infrastructure.totalCapacity - (data.comparisons?.capacityUtilization?.activeCapacity ?? data.infrastructure.totalCapacity)).toLocaleString()} birds</strong>
+                      <span className="analytics-cap-name">{t("analytics.maintenanceIdle")}</span>
+                      <strong>{(data.infrastructure.totalCapacity - (data.comparisons?.capacityUtilization?.activeCapacity ?? data.infrastructure.totalCapacity)).toLocaleString()} {t("analytics.birds")}</strong>
                     </div>
                   </div>
 
                   <div className="analytics-comparison-footer-stat">
-                    <span>Total Facilities: <strong>{data.infrastructure.activeFarms} Active / {data.infrastructure.totalFarms} Farms</strong></span>
+                    <span>{t("analytics.totalFacilitiesPre")} <strong>{data.infrastructure.activeFarms} {t("analytics.active")} / {data.infrastructure.totalFarms} {t("analytics.farms")}</strong></span>
                   </div>
                 </div>
               </div>
@@ -469,9 +469,9 @@ export function AnalyticsPage(): React.ReactElement {
               {/* Daily Trend Chart (8 cols) */}
               <div className="analytics-chart-panel analytics-grid--col-8">
                 <div className="analytics-panel-header">
-                  <h2 className="analytics-panel-title">14-Day Attendance & AI Verification Trend</h2>
+                  <h2 className="analytics-panel-title">{t("analytics.trendTitle")}</h2>
                   <p className="analytics-panel-desc">
-                    Daily breakdown of workers present vs records confirmed via Face AI microservice.
+                    {t("analytics.trendDesc")}
                   </p>
                 </div>
                 <div className="analytics-chart-container">
@@ -537,7 +537,7 @@ export function AnalyticsPage(): React.ReactElement {
                     </ResponsiveContainer>
                   ) : (
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--ink-faint)" }}>
-                      No attendance events recorded in the last 14 days.
+                      {t("analytics.noTrendData")}
                     </div>
                   )}
                 </div>
@@ -546,8 +546,8 @@ export function AnalyticsPage(): React.ReactElement {
               {/* Today's Status Donut (4 cols) */}
               <div className="analytics-chart-panel analytics-grid--col-4">
                 <div className="analytics-panel-header">
-                  <h2 className="analytics-panel-title">Today's Attendance Status</h2>
-                  <p className="analytics-panel-desc">Distribution across attendance categories</p>
+                  <h2 className="analytics-panel-title">{t("analytics.todayStatusTitle")}</h2>
+                  <p className="analytics-panel-desc">{t("analytics.todayStatusDesc")}</p>
                 </div>
                 <div className="analytics-chart-container">
                   {todayPieData.length > 0 ? (
@@ -571,7 +571,7 @@ export function AnalyticsPage(): React.ReactElement {
                               return (
                                 <div className="analytics-tooltip">
                                   <div>{item.name}</div>
-                                  <strong>{item.value} persons</strong>
+                                  <strong>{item.value} {t("analytics.persons")}</strong>
                                 </div>
                               );
                             }
@@ -583,7 +583,7 @@ export function AnalyticsPage(): React.ReactElement {
                     </ResponsiveContainer>
                   ) : (
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--ink-faint)" }}>
-                      No check-ins marked yet today.
+                      {t("analytics.noCheckinsToday")}
                     </div>
                   )}
                 </div>
@@ -592,8 +592,8 @@ export function AnalyticsPage(): React.ReactElement {
               {/* Shed Capacity by Status (6 cols) */}
               <div className="analytics-chart-panel analytics-grid--col-6">
                 <div className="analytics-panel-header">
-                  <h2 className="analytics-panel-title">Shed Capacity by Operational Status</h2>
-                  <p className="analytics-panel-desc">Total bird capacity grouped by shed readiness</p>
+                  <h2 className="analytics-panel-title">{t("analytics.shedCapacityTitle")}</h2>
+                  <p className="analytics-panel-desc">{t("analytics.shedCapacityDesc")}</p>
                 </div>
                 <div className="analytics-chart-container">
                   {data.infrastructure.shedsByStatus.length > 0 ? (
@@ -613,8 +613,8 @@ export function AnalyticsPage(): React.ReactElement {
                               return (
                                 <div className="analytics-tooltip">
                                   <div className="analytics-tooltip__label">{label}</div>
-                                  <div>Sheds: <strong>{p.count}</strong></div>
-                                  <div>Capacity: <strong>{p.capacity.toLocaleString()} birds</strong></div>
+                                  <div>{t("analytics.shedsLabel")}: <strong>{p.count}</strong></div>
+                                  <div>{t("analytics.capacityLabel")}: <strong>{p.capacity.toLocaleString()} {t("analytics.birds")}</strong></div>
                                 </div>
                               );
                             }
@@ -633,7 +633,7 @@ export function AnalyticsPage(): React.ReactElement {
                     </ResponsiveContainer>
                   ) : (
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--ink-faint)" }}>
-                      No sheds registered in the system.
+                      {t("analytics.noSheds")}
                     </div>
                   )}
                 </div>
@@ -642,8 +642,8 @@ export function AnalyticsPage(): React.ReactElement {
               {/* Verification Mode Split (6 cols) */}
               <div className="analytics-chart-panel analytics-grid--col-6">
                 <div className="analytics-panel-header">
-                  <h2 className="analytics-panel-title">Verification Channels</h2>
-                  <p className="analytics-panel-desc">Biometric Face AI vs Manual Manager Sign-offs</p>
+                  <h2 className="analytics-panel-title">{t("analytics.verificationChannelsTitle")}</h2>
+                  <p className="analytics-panel-desc">{t("analytics.verificationChannelsDesc")}</p>
                 </div>
                 <div className="analytics-chart-container">
                   {modePieData.length > 0 ? (
@@ -667,7 +667,7 @@ export function AnalyticsPage(): React.ReactElement {
                               return (
                                 <div className="analytics-tooltip">
                                   <div>{item.name}</div>
-                                  <strong>{item.value} verified records</strong>
+                                  <strong>{item.value} {t("analytics.verifiedRecords")}</strong>
                                 </div>
                               );
                             }
@@ -679,7 +679,7 @@ export function AnalyticsPage(): React.ReactElement {
                     </ResponsiveContainer>
                   ) : (
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--ink-faint)" }}>
-                      No verification events recorded yet.
+                      {t("analytics.noVerificationEvents")}
                     </div>
                   )}
                 </div>
@@ -689,9 +689,9 @@ export function AnalyticsPage(): React.ReactElement {
               {data.topFarmsActivity.length > 0 && (
                 <div className="analytics-chart-panel analytics-grid--col-12">
                   <div className="analytics-panel-header">
-                    <h2 className="analytics-panel-title">Facility Activity Distribution (Last 30 Days)</h2>
+                    <h2 className="analytics-panel-title">{t("analytics.facilityActivityTitle")}</h2>
                     <p className="analytics-panel-desc">
-                      Aggregated attendance volume by facility code (anonymized identifiers).
+                      {t("analytics.facilityActivityDesc")}
                     </p>
                   </div>
                   <div className="analytics-chart-container" style={{ height: 220 }}>
@@ -710,8 +710,8 @@ export function AnalyticsPage(): React.ReactElement {
                             if (first) {
                               return (
                                 <div className="analytics-tooltip">
-                                  <div className="analytics-tooltip__label">Facility {label}</div>
-                                  <div>Total Check-ins: <strong>{first.value}</strong></div>
+                                  <div className="analytics-tooltip__label">{t("analytics.facilityLabel")} {label}</div>
+                                  <div>{t("analytics.totalCheckins")}: <strong>{first.value}</strong></div>
                                 </div>
                               );
                             }
@@ -729,29 +729,26 @@ export function AnalyticsPage(): React.ReactElement {
             {/* Architecture Highlights */}
             <section className="analytics-highlights">
               <div className="analytics-highlight-card">
-                <span className="analytics-highlight-card__badge">High-Throughput ML</span>
-                <h3 className="analytics-highlight-card__title">Independent Face AI Engine</h3>
+                <span className="analytics-highlight-card__badge">{t("analytics.hlBadgeHtMl")}</span>
+                <h3 className="analytics-highlight-card__title">{t("analytics.hlTitleFaceEngine")}</h3>
                 <p className="analytics-highlight-card__body">
-                  Python/FastAPI microservice running YuNet 5-point landmark detection, MiniFASNet anti-spoof
-                  liveness analysis, and EdgeFace 512-D vector extraction with sub-100ms inference.
+                  {t("analytics.hlBodyFaceEngine")}
                 </p>
               </div>
 
               <div className="analytics-highlight-card">
-                <span className="analytics-highlight-card__badge">Vector Similarity</span>
-                <h3 className="analytics-highlight-card__title">PostgreSQL pgvector Matching</h3>
+                <span className="analytics-highlight-card__badge">{t("analytics.hlBadgeVector")}</span>
+                <h3 className="analytics-highlight-card__title">{t("analytics.hlTitlePgvector")}</h3>
                 <p className="analytics-highlight-card__body">
-                  Enrolled employee embeddings are queried via cosine distance in pgvector indices,
-                  guaranteeing instant candidate identification across hundreds of farm workers.
+                  {t("analytics.hlBodyPgvector")}
                 </p>
               </div>
 
               <div className="analytics-highlight-card">
-                <span className="analytics-highlight-card__badge">Tiered Protection</span>
-                <h3 className="analytics-highlight-card__title">Concurrency & Rate Limiting</h3>
+                <span className="analytics-highlight-card__badge">{t("analytics.hlBadgeTiered")}</span>
+                <h3 className="analytics-highlight-card__title">{t("analytics.hlTitleConcurrency")}</h3>
                 <p className="analytics-highlight-card__body">
-                  Strict busy-state single-frame concurrency locks prevent inference hardware saturation,
-                  complemented by tiered IP and authenticated session limits.
+                  {t("analytics.hlBodyConcurrency")}
                 </p>
               </div>
             </section>

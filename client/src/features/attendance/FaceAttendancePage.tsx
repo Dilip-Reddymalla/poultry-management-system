@@ -630,7 +630,7 @@ export function FaceAttendancePage(): React.ReactElement {
       <div style={styles.header}>
         <h1 style={styles.title}>🎯 {t("attendance.faceAttendance")}</h1>
         <p style={styles.subtitle}>
-          Capture live camera faces, verify shift window & GPS location, and mark attendance
+          {t("faceAttendance.subtitle")}
         </p>
       </div>
 

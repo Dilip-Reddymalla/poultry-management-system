@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import {
   Activity,
@@ -178,6 +179,7 @@ const TECH_CATEGORIES = [
 ];
 
 export function AboutPage(): React.ReactElement {
+  const { t } = useTranslation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -206,36 +208,36 @@ export function AboutPage(): React.ReactElement {
         <Link to="/about" className="about-nav__brand">
           <EggIcon className="sidebar__mark" />
           <span>
-            Poultry<strong>Ops</strong>
+            {t("common.brandPoultry")}<strong>{t("common.brandOps")}</strong>
           </span>
         </Link>
 
         <nav className="about-nav__links">
           <a href="#overview" className="about-nav__link">
-            Overview
+            {t("about.navOverview")}
           </a>
           <a href="#architecture" className="about-nav__link">
-            Architecture
+            {t("about.navArchitecture")}
           </a>
           <a href="#features" className="about-nav__link">
-            Features
+            {t("about.navFeatures")}
           </a>
           <a href="#demos" className="about-nav__link">
-            Live Demos
+            {t("about.navLiveDemos")}
           </a>
           <a href="#stack" className="about-nav__link">
-            Tech Stack
+            {t("about.navTechStack")}
           </a>
         </nav>
 
         <div className="about-nav__actions">
           <Link to="/analytics" className="about-cta-btn about-cta-btn--secondary" style={{ padding: "8px 16px", fontSize: "0.85rem" }}>
             <BarChart3 size={15} />
-            Analytics
+            {t("about.analyticsBtn")}
           </Link>
           <Link to="/face-ai-demo" className="about-cta-btn about-cta-btn--primary" style={{ padding: "8px 16px", fontSize: "0.85rem" }}>
             <Sparkles size={15} />
-            Face AI
+            {t("about.faceAiBtn")}
           </Link>
         </div>
       </header>
@@ -278,7 +280,7 @@ export function AboutPage(): React.ReactElement {
             className="about-badge"
           >
             <span className="about-badge__pulse" />
-            <span>Industrial Agricultural Intelligence & Biometrics</span>
+            <span>{t("about.heroBadge")}</span>
           </motion.div>
 
           <motion.h1
@@ -287,7 +289,7 @@ export function AboutPage(): React.ReactElement {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            Scalable Poultry Infrastructure & <span>On-Premise Biometric AI</span>
+            {t("about.heroTitlePre")} <span>{t("about.heroTitleHighlight")}</span>
           </motion.h1>
 
           <motion.p
@@ -296,9 +298,7 @@ export function AboutPage(): React.ReactElement {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            An internal enterprise platform engineered to modernize poultry operations. 
-            Combines multi-tier farm & shed capacity management, worker shift logistics, 
-            and private biometric face recognition with high-speed Euclidean vector search.
+            {t("about.heroDesc")}
           </motion.p>
 
           {/* Dual Action Hero Buttons */}
@@ -311,7 +311,7 @@ export function AboutPage(): React.ReactElement {
             <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.98 }}>
               <Link to="/analytics" className="about-cta-btn about-cta-btn--primary">
                 <BarChart3 size={18} />
-                <span>Explore Live Analytics</span>
+                <span>{t("about.exploreAnalytics")}</span>
                 <ArrowRight size={16} />
               </Link>
             </motion.div>
@@ -319,7 +319,7 @@ export function AboutPage(): React.ReactElement {
             <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.98 }}>
               <Link to="/face-ai-demo" className="about-cta-btn about-cta-btn--secondary">
                 <Sparkles size={18} color="#38bdf8" />
-                <span>Launch Face AI Sandbox</span>
+                <span>{t("about.launchFaceAi")}</span>
                 <ChevronRight size={16} />
               </Link>
             </motion.div>
@@ -334,19 +334,19 @@ export function AboutPage(): React.ReactElement {
           >
             <div className="about-hero__stat-card">
               <div className="about-hero__stat-val">512-D</div>
-              <div className="about-hero__stat-label">Vector Face Embeddings</div>
+              <div className="about-hero__stat-label">{t("about.statVectorEmbeddings")}</div>
             </div>
             <div className="about-hero__stat-card">
-              <div className="about-hero__stat-val">&lt; 15ms</div>
-              <div className="about-hero__stat-label">Euclidean Match Latency</div>
+              <div className="about-hero__stat-val">{t("about.statLatencyValue")}</div>
+              <div className="about-hero__stat-label">{t("about.statMatchLatency")}</div>
             </div>
             <div className="about-hero__stat-card">
               <div className="about-hero__stat-val">100%</div>
-              <div className="about-hero__stat-label">Privacy Preserving (0 PII Leaks)</div>
+              <div className="about-hero__stat-label">{t("about.statPrivacy")}</div>
             </div>
             <div className="about-hero__stat-card">
-              <div className="about-hero__stat-val">10m TTL</div>
-              <div className="about-hero__stat-label">Ephemeral Demo Auto-Cleanup</div>
+              <div className="about-hero__stat-val">{t("about.statTtlValue")}</div>
+              <div className="about-hero__stat-label">{t("about.statCleanup")}</div>
             </div>
           </motion.div>
         </div>
@@ -356,12 +356,11 @@ export function AboutPage(): React.ReactElement {
       <section className="about-section" id="architecture">
         <div className="about-section-header">
           <div className="eyebrow" style={{ color: "var(--moss)", marginBottom: "8px" }}>
-            SYSTEM BLUEPRINT
+            {t("about.archEyebrow")}
           </div>
-          <h2 className="about-section-title">Interactive System Pipeline</h2>
+          <h2 className="about-section-title">{t("about.archTitle")}</h2>
           <p className="about-section-desc">
-            Explore the multi-layered technology topology connecting field devices, security boundaries, 
-            relational databases, and real-time biometric inference.
+            {t("about.archDesc")}
           </p>
         </div>
 
@@ -410,7 +409,7 @@ export function AboutPage(): React.ReactElement {
                     }}
                   />
                   <span style={{ fontSize: "0.8rem", color: activeNode.highlightColor, fontWeight: 600 }}>
-                    {activeNode.step} SPECIFICATION
+                    {activeNode.step} {t("about.specification")}
                   </span>
                 </div>
                 <h4>{activeNode.title}</h4>
@@ -443,12 +442,11 @@ export function AboutPage(): React.ReactElement {
       <section className="about-section" id="demos">
         <div className="about-section-header">
           <div className="eyebrow" style={{ color: "var(--clay)", marginBottom: "8px" }}>
-            PORTFOLIO SHOWCASE
+            {t("about.demosEyebrow")}
           </div>
-          <h2 className="about-section-title">Interactive Live Showcases</h2>
+          <h2 className="about-section-title">{t("about.demosTitle")}</h2>
           <p className="about-section-desc">
-            Experience the system firsthand. Inspect live operational farm telemetry or test the 
-            contactless face recognition AI sandbox without registering an account.
+            {t("about.demosDesc")}
           </p>
         </div>
 
@@ -462,34 +460,32 @@ export function AboutPage(): React.ReactElement {
             <div>
               <div className="about-demo-card__tag">
                 <Activity size={13} />
-                <span>Live Telemetry</span>
+                <span>{t("about.demoAnalyticsTag")}</span>
               </div>
-              <h3 className="about-demo-card__title">Farm Operations & Analytics</h3>
+              <h3 className="about-demo-card__title">{t("about.demoAnalyticsTitle")}</h3>
               <p className="about-demo-card__desc">
-                High-level operational metrics showing real-time workforce attendance, 
-                capacity utilization across all sheds, and 7-day velocity distributions. 
-                Built with strict zero-PII privacy protection for public evaluation.
+                {t("about.demoAnalyticsDesc")}
               </p>
 
               <ul className="about-demo-card__features">
                 <li>
                   <CheckCircle2 size={16} color="#92d8a4" />
-                  <span>Real-time presence ratios & status breakdowns</span>
+                  <span>{t("about.demoAnalyticsB1")}</span>
                 </li>
                 <li>
                   <CheckCircle2 size={16} color="#92d8a4" />
-                  <span>Interactive Recharts telemetry visualizations</span>
+                  <span>{t("about.demoAnalyticsB2")}</span>
                 </li>
                 <li>
                   <CheckCircle2 size={16} color="#92d8a4" />
-                  <span>Zero-leak architecture hiding personal identifying names</span>
+                  <span>{t("about.demoAnalyticsB3")}</span>
                 </li>
               </ul>
             </div>
 
             <Link to="/analytics" className="about-demo-card__btn">
               <BarChart3 size={18} />
-              <span>Launch Analytics Dashboard</span>
+              <span>{t("about.launchAnalytics")}</span>
               <ArrowRight size={16} />
             </Link>
           </motion.div>
@@ -503,34 +499,32 @@ export function AboutPage(): React.ReactElement {
             <div>
               <div className="about-demo-card__tag">
                 <Sparkles size={13} />
-                <span>AI Sandbox (10m TTL)</span>
+                <span>{t("about.demoAiTag")}</span>
               </div>
-              <h3 className="about-demo-card__title">Biometric Face AI Sandbox</h3>
+              <h3 className="about-demo-card__title">{t("about.demoAiTitle")}</h3>
               <p className="about-demo-card__desc">
-                Test the neural network embedding pipeline in your browser. Register sample profiles, 
-                extract 512-float mathematical descriptors, and perform live Euclidean matching. 
-                Embeddings exist in-memory only and self-destruct after 10 minutes.
+                {t("about.demoAiDesc")}
               </p>
 
               <ul className="about-demo-card__features">
                 <li>
                   <CheckCircle2 size={16} color="#38bdf8" />
-                  <span>Live camera feed or image file upload support</span>
+                  <span>{t("about.demoAiB1")}</span>
                 </li>
                 <li>
                   <CheckCircle2 size={16} color="#38bdf8" />
-                  <span>Sub-15ms vector match pipeline inspection</span>
+                  <span>{t("about.demoAiB2")}</span>
                 </li>
                 <li>
                   <CheckCircle2 size={16} color="#38bdf8" />
-                  <span>No database persistence or third-party cloud storage</span>
+                  <span>{t("about.demoAiB3")}</span>
                 </li>
               </ul>
             </div>
 
             <Link to="/face-ai-demo" className="about-demo-card__btn">
               <Camera size={18} />
-              <span>Launch Face AI Sandbox</span>
+              <span>{t("about.launchFaceAi")}</span>
               <ArrowRight size={16} />
             </Link>
           </motion.div>
@@ -541,12 +535,11 @@ export function AboutPage(): React.ReactElement {
       <section className="about-section" id="features">
         <div className="about-section-header">
           <div className="eyebrow" style={{ color: "var(--moss)", marginBottom: "8px" }}>
-            CAPABILITIES
+            {t("about.featEyebrow")}
           </div>
-          <h2 className="about-section-title">Core System Capabilities</h2>
+          <h2 className="about-section-title">{t("about.featTitle")}</h2>
           <p className="about-section-desc">
-            Tailored specifically for enterprise agricultural firms managing distributed workforce squads 
-            and intensive poultry cycles.
+            {t("about.featDesc")}
           </p>
 
           <div style={{ display: "flex", justifyContent: "center", gap: "8px", marginTop: "16px", flexWrap: "wrap" }}>
@@ -616,12 +609,11 @@ export function AboutPage(): React.ReactElement {
       <section className="about-section" id="stack">
         <div className="about-section-header">
           <div className="eyebrow" style={{ color: "var(--moss)", marginBottom: "8px" }}>
-            SPECIFICATIONS
+            {t("about.stackEyebrow")}
           </div>
-          <h2 className="about-section-title">Full-Stack Technology Suite</h2>
+          <h2 className="about-section-title">{t("about.stackTitle")}</h2>
           <p className="about-section-desc">
-            A production-grade stack chosen for developer velocity, offline resilience, 
-            type safety, and high-performance in-memory biometric vector queries.
+            {t("about.stackDesc")}
           </p>
         </div>
 
@@ -655,11 +647,11 @@ export function AboutPage(): React.ReactElement {
       {/* Footer */}
       <footer className="about-footer">
         <p>
-          <strong>PoultryOps — Enterprise Poultry Management & Biometric Suite</strong> — Engineered as an enterprise showcase project.
+          <strong>{t("about.footerBrand")}</strong> {t("about.footerProject")}
         </p>
         <p>
-          Need access to company credentials or production deployment details?{" "}
-          <Link to="/login">Access Internal Portal</Link>
+          {t("about.footerCredentialPrompt")}{" "}
+          <Link to="/login">{t("about.accessInternalPortal")}</Link>
         </p>
       </footer>
     </div>

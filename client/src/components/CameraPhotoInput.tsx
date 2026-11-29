@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "./ui.js";
 
 interface CameraPhotoInputProps {
@@ -12,6 +13,7 @@ export function CameraPhotoInput({
   currentPhotoUrl,
   onChange,
 }: CameraPhotoInputProps): React.ReactElement {
+  const { t } = useTranslation();
   const [mode, setMode] = useState<"idle" | "camera">("idle");
   const [facingMode, setFacingMode] = useState<"user" | "environment">("user");
   const [previewUrl, setPreviewUrl] = useState<string | null>(
@@ -189,7 +191,7 @@ export function CameraPhotoInput({
               onClick={capturePhoto}
               disabled={!!cameraError}
             >
-              📸 Capture Live Photo
+              {t("cameraPhotoInput.captureLivePhoto")}
             </Button>
             <Button
               type="button"
@@ -206,7 +208,7 @@ export function CameraPhotoInput({
                 setMode("idle");
               }}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
           </div>
         </div>
@@ -275,21 +277,21 @@ export function CameraPhotoInput({
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <Button type="button" variant="secondary" onClick={() => startCamera("user")}>
-                📷 Front Cam
+                {t("cameraPhotoInput.frontCam")}
               </Button>
               <Button type="button" variant="secondary" onClick={() => startCamera("environment")}>
-                📷 Back Cam
+                {t("cameraPhotoInput.backCam")}
               </Button>
               <Button
                 type="button"
                 variant="ghost"
                 onClick={() => fileInputRef.current?.click()}
               >
-                📁 Upload File
+                {t("cameraPhotoInput.uploadFile")}
               </Button>
             </div>
             <span style={{ fontSize: 12, color: "#6b7280" }}>
-              Photo is automatically validated for face quality and liveness.
+              {t("cameraPhotoInput.autoValidated")}
             </span>
           </div>
 

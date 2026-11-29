@@ -1,5 +1,6 @@
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { FrameProcessResult } from "../../../api/face-attendance.api.js";
 import type { FaceSelection } from "./face-attendance.types.js";
 import { styles, statusColor } from "./face-attendance.styles.js";
@@ -50,6 +51,7 @@ export function FaceViewfinder({
   onFileSelect,
   onSubmitAttendance,
 }: FaceViewfinderProps): React.ReactElement {
+  const { t } = useTranslation();
   const liveFaces = result?.faces.filter((f) => f.status === "LIVE") ?? [];
   const isMobile = useIsMobile();
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -122,7 +124,7 @@ export function FaceViewfinder({
                   gap: 6,
                 }}
               >
-                ✕ <span>Exit Fullscreen</span>
+                ✕ <span>{t("faceViewfinder.exitFullscreen")}</span>
               </button>
 
               <div style={{ fontSize: 13, fontWeight: 600, color: "#e0e7ff", textAlign: "center" }}>
@@ -146,7 +148,7 @@ export function FaceViewfinder({
                   gap: 4,
                 }}
               >
-                🔄 <span>Switch</span>
+                🔄 <span>{t("faceViewfinder.switch")}</span>
               </button>
             </div>
           )}
@@ -230,7 +232,7 @@ export function FaceViewfinder({
                 }}
                 title="Expand camera to full mobile screen (Ideal for group attendance)"
               >
-                <span>⛶</span> Fullscreen
+                <span>⛶</span> {t("faceViewfinder.fullscreen")}
               </button>
             )}
 
@@ -253,7 +255,7 @@ export function FaceViewfinder({
                   border: "1px solid rgba(255, 255, 255, 0.15)",
                 }}
               >
-                👥 Position workers across frame
+                {t("faceViewfinder.positionWorkers")}
               </div>
             )}
 
@@ -285,7 +287,7 @@ export function FaceViewfinder({
                   cursor: "pointer",
                 }}
               >
-                ⏹ Stop
+                ⏹ {t("faceViewfinder.stop")}
               </button>
 
               {/* Shutter Capture Button */}
@@ -327,7 +329,7 @@ export function FaceViewfinder({
                   cursor: "pointer",
                 }}
               >
-                ✕ Close
+                ✕ {t("faceViewfinder.close")}
               </button>
             </div>
           )}
@@ -338,7 +340,7 @@ export function FaceViewfinder({
                 ? "📸 Back Camera (Tap Fullscreen for Group Photo) — Position workers across the frame"
                 : "📷 Front Camera (Portrait) — Position face clearly inside the frame"}
               {" and click "}
-              <strong>Capture & Recognize</strong>.
+              <strong>{t("faceViewfinder.captureRecognize")}</strong>.
             </p>
           )}
         </div>
@@ -506,7 +508,10 @@ export function FaceViewfinder({
                                 fontSize={fontSizeSub}
                                 fontWeight="600"
                               >
-                                {Math.round(matched.similarity * 100)}% Match • {matched.personType}
+                                {t("faceViewfinder.matchPercent", {
+                                  percent: Math.round(matched.similarity * 100),
+                                  type: matched.personType,
+                                })}
                               </text>
                             </>
                           ) : (
@@ -517,7 +522,13 @@ export function FaceViewfinder({
                               fontSize={fontSizeName * 0.95}
                               fontWeight="bold"
                             >
-                              Face #{face.faceIndex} — {face.status === "LIVE" ? "Unrecognized" : face.status}
+                              {t("faceViewfinder.faceLabel", {
+                                index: face.faceIndex,
+                                status:
+                                  face.status === "LIVE"
+                                    ? t("faceViewfinder.unrecognized")
+                                    : face.status,
+                              })}
                             </text>
                           )}
                         </g>
@@ -543,10 +554,10 @@ export function FaceViewfinder({
         >
           <div style={{ fontSize: 48, marginBottom: 12 }}>🎥</div>
           <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 6 }}>
-            Live Camera Ready
+            {t("faceViewfinder.liveCameraReady")}
           </h3>
           <p style={{ fontSize: 14, color: "#6b7280", marginBottom: 16 }}>
-            Select a farm and start the live camera to begin face recognition.
+            {t("faceViewfinder.selectFarmStart")}
           </p>
         </div>
       )}
@@ -600,7 +611,7 @@ export function FaceViewfinder({
               title="Expand viewfinder to full mobile screen (great for group photos)"
               aria-label="Expand Fullscreen"
             >
-              ⛶ <span>Fullscreen</span>
+              ⛶ <span>{t("faceViewfinder.fullscreen")}</span>
             </button>
             <button
               style={{ ...styles.btn, background: "#e0e7ff", color: "#3730a3" }}
@@ -615,7 +626,7 @@ export function FaceViewfinder({
               onClick={onStopCamera}
               aria-label="Stop Camera"
             >
-              ⏹ <span>Stop</span>
+              ⏹ <span>{t("faceViewfinder.stop")}</span>
             </button>
           </>
         )}
@@ -633,7 +644,7 @@ export function FaceViewfinder({
           disabled={true}
           title="Image upload is disabled for attendance. Live camera capture is required to verify real-time presence."
         >
-          📁 Upload (Off)
+          📁 {t("faceViewfinder.uploadOff")}
         </button>
 
         {result && liveFaces.length > 0 && (
@@ -652,7 +663,7 @@ export function FaceViewfinder({
             onClick={onSubmitAttendance}
           >
             {submitting && <span style={styles.spinner} />}
-            ✅ Mark Attendance ({confirmedCount})
+            {t("faceViewfinder.markAttendance", { count: confirmedCount })}
           </button>
         )}
 
@@ -671,7 +682,7 @@ export function FaceViewfinder({
               textAlign: "center",
             }}
           >
-            ⛔ Attendance Blocked: Valid GPS Location access is strictly required. Please turn ON your device GPS / grant location permission and tap Refresh GPS.
+            {t("faceViewfinder.gpsBlocked")}
           </div>
         )}
       </div>

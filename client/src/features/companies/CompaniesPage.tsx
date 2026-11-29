@@ -75,7 +75,7 @@ export function CompaniesPage(): React.ReactElement {
                 <tr>
                   <th scope="col">{t("farms.code", "Code")}</th>
                   <th scope="col">{t("companies.pageTitle", "Company")}</th>
-                  <th scope="col">Website</th>
+                  <th scope="col">{t("companies.website", "Website")}</th>
                   <th scope="col">{t("nav.farms", "Farms")}</th>
                 </tr>
               </thead>

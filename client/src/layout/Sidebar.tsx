@@ -110,7 +110,8 @@ export function Sidebar({
             companyName
           ) : (
             <>
-              Poultry<strong>Ops</strong>
+              {t("sidebar.poultry")}
+              <strong>{t("sidebar.ops")}</strong>
             </>
           )}
         </span>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   analyzeDemoFrame,
@@ -20,6 +21,7 @@ import { Button } from "../../components/ui.js";
 import "./FaceAiDemoPage.css";
 
 export function FaceAiDemoPage(): React.ReactElement {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   // Mode: 'upload' | 'camera'
@@ -232,33 +234,33 @@ export function FaceAiDemoPage(): React.ReactElement {
         <Link to="/" className="face-demo-nav__brand">
           <EggIcon style={{ width: 22, height: 22, color: "var(--clay)" }} />
           <span>
-            Poultry<strong>Ops</strong>
+            {t("common.brandPoultry")}<strong>{t("common.brandOps")}</strong>
           </span>
         </Link>
         <div className="face-demo-nav__actions">
           <Link to="/about">
             <Button variant="secondary" className="face-demo-nav__btn">
-              <span>About</span>
-              <span className="nav-btn__hide-mobile">&nbsp;Project</span>
+              <span>{t("faceDemo.navAbout")}</span>
+              <span className="nav-btn__hide-mobile">&nbsp;{t("faceDemo.navProject")}</span>
             </Button>
           </Link>
           <Link to="/analytics">
             <Button variant="secondary" className="face-demo-nav__btn">
               <AnalyticsIcon style={{ width: 14, height: 14, marginRight: 5, flexShrink: 0 }} />
-              <span className="nav-btn__hide-mobile">Live&nbsp;</span>
-              <span>Analytics</span>
+              <span className="nav-btn__hide-mobile">{t("faceDemo.navLive")}&nbsp;</span>
+              <span>{t("faceDemo.navAnalytics")}</span>
             </Button>
           </Link>
           {user ? (
             <Link to="/dashboard">
               <Button variant="primary" className="face-demo-nav__btn">
-                Dashboard
+                {t("nav.dashboard")}
               </Button>
             </Link>
           ) : (
             <Link to="/login">
               <Button variant="primary" className="face-demo-nav__btn">
-                Sign In
+                {t("auth.login.signInButton")}
               </Button>
             </Link>
           )}
@@ -271,7 +273,7 @@ export function FaceAiDemoPage(): React.ReactElement {
           <div className="face-demo-hero__top">
             <div className="face-demo-hero__badge">
               <SparklesIcon style={{ width: 14, height: 14, marginRight: 4 }} />
-              Interactive AI Sandbox
+              {t("faceDemo.heroBadge")}
             </div>
             <div className="face-demo-hero__status">
               <span
@@ -281,16 +283,15 @@ export function FaceAiDemoPage(): React.ReactElement {
               />
               <span>
                 {health?.serviceStatus === "online"
-                  ? "YuNet + MiniFASNet Online"
-                  : "Engine Starting / Offline"}
+                  ? t("faceDemo.statusOnline")
+                  : t("faceDemo.statusOffline")}
               </span>
             </div>
           </div>
 
-          <h1 className="face-demo-hero__title">EdgeFace Biometric Verification Sandbox</h1>
+          <h1 className="face-demo-hero__title">{t("faceDemo.heroTitle")}</h1>
           <p className="face-demo-hero__desc">
-            Test the live facial recognition pipeline: 5-point landmark detection, MiniFASNet anti-spoof
-            liveness discrimination, and vector similarity matching directly from your browser.
+            {t("faceDemo.heroDesc")}
           </p>
 
           <div className="face-demo-rules-bar">
@@ -298,20 +299,20 @@ export function FaceAiDemoPage(): React.ReactElement {
               <svg style={{ width: 14, height: 14 }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              <span><strong>Zero Persistence:</strong> Photos & embeddings never saved to database or Cloudinary.</span>
+              <span><strong>{t("faceDemo.ruleZeroPersistenceLabel")}</strong> {t("faceDemo.ruleZeroPersistenceBody")}</span>
             </div>
             <div className="face-demo-rule-item">
               <svg style={{ width: 14, height: 14 }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span><strong>In-Memory TTL:</strong> Demo faces expire from server RAM after 10 minutes.</span>
+              <span><strong>{t("faceDemo.ruleInMemoryLabel")}</strong> {t("faceDemo.ruleInMemoryBody")}</span>
             </div>
             <div className="face-demo-rule-item">
               <svg style={{ width: 14, height: 14 }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
               <span>
-                <strong>Allowance:</strong> {user ? "Authenticated (60 req/min)" : "Public Guest (20 req/min)"}
+                <strong>{t("faceDemo.ruleAllowanceLabel")}</strong> {user ? t("faceDemo.allowanceAuth") : t("faceDemo.allowanceGuest")}
               </span>
             </div>
           </div>
@@ -329,8 +330,8 @@ export function FaceAiDemoPage(): React.ReactElement {
           <div className="face-demo-alert face-demo-alert--ratelimit">
             <span style={{ fontSize: "1.2rem" }}>⏱️</span>
             <span>
-              <strong>Rate limit reached:</strong> You can submit another analysis in{" "}
-              <strong>{rateLimitSeconds}s</strong>. {!user && "Sign in for higher limits (60/min)."}
+              <strong>{t("faceDemo.rateLimitReached")}</strong> {t("faceDemo.rateLimitSubmitPre")}{" "}
+              <strong>{rateLimitSeconds}s</strong>. {!user && t("faceDemo.rateLimitSignIn")}
             </span>
           </div>
         )}
@@ -347,7 +348,7 @@ export function FaceAiDemoPage(): React.ReactElement {
           {/* Left Column: Input Controls */}
           <div className="face-demo-panel">
             <div className="face-demo-panel__title">
-              <span>Capture or Upload Frame</span>
+              <span>{t("faceDemo.captureUploadFrame")}</span>
               {previewUrl && (
                 <button
                   type="button"
@@ -364,7 +365,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                     setAnalysisResult(null);
                   }}
                 >
-                  Clear Photo
+                  {t("faceDemo.clearPhoto")}
                 </button>
               )}
             </div>
@@ -376,14 +377,14 @@ export function FaceAiDemoPage(): React.ReactElement {
                 className={`face-demo-tab ${activeTab === "upload" ? "face-demo-tab--active" : ""}`}
                 onClick={() => handleTabChange("upload")}
               >
-                Upload Photo
+                {t("faceDemo.uploadPhoto")}
               </button>
               <button
                 type="button"
                 className={`face-demo-tab ${activeTab === "camera" ? "face-demo-tab--active" : ""}`}
                 onClick={() => handleTabChange("camera")}
               >
-                Live Webcam
+                {t("faceDemo.liveWebcam")}
               </button>
             </div>
 
@@ -416,10 +417,10 @@ export function FaceAiDemoPage(): React.ReactElement {
                   <div>
                     <div style={{ fontSize: "2rem", marginBottom: "8px" }}>📸</div>
                     <div style={{ fontWeight: 600, color: "var(--ink)", marginBottom: "4px" }}>
-                      Drop an image here or click to browse
+                      {t("faceDemo.dropImage")}
                     </div>
                     <div style={{ fontSize: "0.78rem", color: "var(--ink-faint)" }}>
-                      Supports JPG, PNG, WEBP (Max 5MB)
+                      {t("faceDemo.supportsFormats")}
                     </div>
                   </div>
                 )}
@@ -446,10 +447,10 @@ export function FaceAiDemoPage(): React.ReactElement {
                     }}
                   >
                     <p style={{ margin: "0 0 12px 0", fontSize: "0.85rem" }}>
-                      {cameraError || "Camera inactive. Click below to start webcam."}
+                      {cameraError || t("faceDemo.cameraInactive")}
                     </p>
                     <Button variant="secondary" onClick={startCamera}>
-                      Activate Camera
+                      {t("faceDemo.activateCamera")}
                     </Button>
                   </div>
                 )}
@@ -465,7 +466,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                   checked={shouldEnroll}
                   onChange={(e) => setShouldEnroll(e.target.checked)}
                 />
-                <label htmlFor="enroll-check">Enroll face into temporary session memory</label>
+                <label htmlFor="enroll-check">{t("faceDemo.enrollLabel")}</label>
               </div>
               {shouldEnroll && (
                 <input
@@ -492,7 +493,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                 }
                 onClick={handleAnalyze}
               >
-                {analyzing ? "Analyzing AI Pipeline..." : "Run Face AI Pipeline"}
+                {analyzing ? t("faceDemo.analyzingPipeline") : t("faceDemo.runPipeline")}
               </Button>
             </div>
 
@@ -500,7 +501,7 @@ export function FaceAiDemoPage(): React.ReactElement {
             {sessionInfo && sessionInfo.enrolledDemoFaces.length > 0 && (
               <div className="face-demo-session-bar">
                 <div className="face-demo-session-header">
-                  <span>Enrolled In-Memory Test Faces ({sessionInfo.enrolledDemoFaces.length})</span>
+                  <span>{t("faceDemo.enrolledFaces", { count: sessionInfo.enrolledDemoFaces.length })}</span>
                   <button
                     type="button"
                     style={{
@@ -513,7 +514,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                     }}
                     onClick={handleClearSession}
                   >
-                    Clear All
+                    {t("faceDemo.clearAll")}
                   </button>
                 </div>
                 <div className="face-demo-chips">
@@ -530,10 +531,10 @@ export function FaceAiDemoPage(): React.ReactElement {
           {/* Right Column: Pipeline Inspection & Results */}
           <div className="face-demo-panel">
             <div className="face-demo-panel__title">
-              <span>Pipeline Inspection Results</span>
+              <span>{t("faceDemo.pipelineResults")}</span>
               {analysisResult && (
                 <span style={{ fontSize: "0.8rem", color: "var(--ink-faint)", fontWeight: 400 }}>
-                  Inference: {analysisResult.process_time_ms}ms
+                  {t("faceDemo.inference", { ms: analysisResult.process_time_ms })}
                 </span>
               )}
             </div>
@@ -548,10 +549,9 @@ export function FaceAiDemoPage(): React.ReactElement {
                 }}
               >
                 <div style={{ fontSize: "2.5rem", marginBottom: "8px" }}>🔍</div>
-                <p style={{ margin: 0, fontWeight: 500 }}>No frame analyzed yet.</p>
+                <p style={{ margin: 0, fontWeight: 500 }}>{t("faceDemo.noFrameAnalyzed")}</p>
                 <p style={{ margin: "4px 0 0 0", fontSize: "0.8rem" }}>
-                  Upload a photo or capture a camera frame to inspect YuNet detection, MiniFASNet anti-spoof,
-                  and EdgeFace vector similarity.
+                  {t("faceDemo.noFrameHint")}
                 </p>
               </div>
             )}
@@ -559,9 +559,9 @@ export function FaceAiDemoPage(): React.ReactElement {
             {analyzing && (
               <div style={{ textAlign: "center", padding: "3rem 1rem", color: "var(--ink-soft)" }}>
                 <div style={{ fontSize: "2rem", marginBottom: "8px" }}>⚙️</div>
-                <p style={{ margin: 0, fontWeight: 600 }}>Executing Model Inference</p>
+                <p style={{ margin: 0, fontWeight: 600 }}>{t("faceDemo.executingInference")}</p>
                 <p style={{ margin: "4px 0 0 0", fontSize: "0.8rem", color: "var(--ink-faint)" }}>
-                  Evaluating landmarks, anti-spoof liveness, and 512-D embeddings...
+                  {t("faceDemo.evaluatingEmbeddings")}
                 </p>
               </div>
             )}
@@ -580,10 +580,10 @@ export function FaceAiDemoPage(): React.ReactElement {
                   }}
                 >
                   <span>
-                    Faces Detected: <strong>{analysisResult.face_count}</strong>
+                    {t("faceDemo.facesDetected")}: <strong>{analysisResult.face_count}</strong>
                   </span>
                   <span>
-                    Dimensions: <strong>{analysisResult.image_width} × {analysisResult.image_height}</strong>
+                    {t("faceDemo.dimensions")}: <strong>{analysisResult.image_width} × {analysisResult.image_height}</strong>
                   </span>
                 </div>
 
@@ -601,41 +601,41 @@ export function FaceAiDemoPage(): React.ReactElement {
                     <div key={face.face_index} className="face-card">
                       <div className="face-card__header">
                         <h3 className="face-card__title">
-                          <span>Face #{face.face_index + 1}</span>
+                          <span>{t("faceDemo.faceNumber", { n: face.face_index + 1 })}</span>
                           <span
                             className={`badge ${
                               isLive ? "badge--green" : "badge--red"
                             }`}
                           >
-                            {face.liveness?.decision || "ANALYZED"}
+                            {face.liveness?.decision || t("faceDemo.analyzed")}
                           </span>
                         </h3>
                         <span style={{ fontSize: "0.75rem", color: "var(--ink-faint)" }}>
-                          Confidence: {(face.detection_confidence * 100).toFixed(1)}%
+                          {t("faceDemo.confidence")}: {(face.detection_confidence * 100).toFixed(1)}%
                         </span>
                       </div>
 
                       <div className="face-metrics-grid">
                         <div className="metric-item">
-                          <div className="metric-item__label">Liveness Score</div>
+                          <div className="metric-item__label">{t("faceDemo.livenessScore")}</div>
                           <div className="metric-item__val" style={{ color: isLive ? "var(--moss)" : "var(--rust)" }}>
-                            {livenessScore !== null ? `${livenessScore}%` : "N/A"}
+                            {livenessScore !== null ? `${livenessScore}%` : t("faceDemo.na")}
                           </div>
-                          <div style={{ fontSize: "0.68rem", color: "var(--ink-faint)" }}>MiniFASNet</div>
+                          <div style={{ fontSize: "0.68rem", color: "var(--ink-faint)" }}>{t("faceDemo.miniFasNet")}</div>
                         </div>
 
                         <div className="metric-item">
-                          <div className="metric-item__label">Quality Score</div>
+                          <div className="metric-item__label">{t("faceDemo.qualityScore")}</div>
                           <div className="metric-item__val" style={{ color: isUsable ? "var(--moss)" : "var(--clay)" }}>
-                            {qualityScore !== null ? `${qualityScore}%` : "Pass"}
+                            {qualityScore !== null ? `${qualityScore}%` : t("faceDemo.pass")}
                           </div>
                           <div style={{ fontSize: "0.68rem", color: "var(--ink-faint)" }}>
-                            {isUsable ? "Usable for Match" : "Low Quality"}
+                            {isUsable ? t("faceDemo.usableForMatch") : t("faceDemo.lowQuality")}
                           </div>
                         </div>
 
                         <div className="metric-item">
-                          <div className="metric-item__label">Bounding Box</div>
+                          <div className="metric-item__label">{t("faceDemo.boundingBox")}</div>
                           <div className="metric-item__val" style={{ fontSize: "0.8rem" }}>
                             {face.bbox.join(", ")}
                           </div>
@@ -647,18 +647,18 @@ export function FaceAiDemoPage(): React.ReactElement {
                       {face.demoMatches && face.demoMatches.length > 0 ? (
                         <div className="match-result-box">
                           <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--moss)", marginBottom: "4px" }}>
-                            ✅ Verified Session Match Found
+                            ✅ {t("faceDemo.matchFound")}
                           </div>
                           <div style={{ fontSize: "0.85rem", color: "var(--ink)" }}>
-                            Subject: <strong>{face.demoMatches[0]?.label}</strong> ({(
+                            {t("faceDemo.subject")}: <strong>{face.demoMatches[0]?.label}</strong> ({(
                               (face.demoMatches[0]?.similarity || 0) * 100
-                            ).toFixed(1)}% Cosine Similarity)
+                            ).toFixed(1)}% {t("faceDemo.cosineSimilarity")})
                           </div>
                         </div>
                       ) : (
                         <div className="match-result-box match-result-box--nomatch">
                           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
-                            Identity: No match against current session demo subjects.
+                            {t("faceDemo.noMatch")}
                           </div>
                         </div>
                       )}
@@ -677,8 +677,7 @@ export function FaceAiDemoPage(): React.ReactElement {
                     marginTop: "12px",
                   }}
                 >
-                  🔒 <strong>Privacy Assurance:</strong> Raw 512-D embedding vectors were stripped by the Express proxy
-                  before transmission. No image or biometric vector is stored on disk or database.
+                  🔒 <strong>{t("faceDemo.privacyAssurance")}</strong> {t("faceDemo.privacyBody")}
                 </div>
               </div>
             )}

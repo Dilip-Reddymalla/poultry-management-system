@@ -192,10 +192,10 @@ export function AuditLogsPage(): React.ReactElement {
           activeTab === "activity" ? (
             <div style={{ display: "flex", gap: "0.5rem" }}>
               <Button variant="primary" onClick={() => handleExport("xlsx")}>
-                {t("common.exportExcel")} (.xlsx)
+                {t("common.exportExcel")} {t("auditLogs.exportXlsx")}
               </Button>
               <Button variant="secondary" onClick={() => handleExport("csv")}>
-                CSV
+                {t("auditLogs.csv")}
               </Button>
             </div>
           ) : undefined
@@ -273,9 +273,9 @@ export function AuditLogsPage(): React.ReactElement {
                 onChange={(e) => { setParam("action", e.target.value); setPage(1); }}
               >
                 <option value="">{t("auditLogs.page.allActions")}</option>
-                <option value="CREATE">CREATE</option>
-                <option value="UPDATE">UPDATE</option>
-                <option value="DELETE">DELETE</option>
+                <option value="CREATE">{t("auditLogs.actionCreate")}</option>
+                <option value="UPDATE">{t("auditLogs.actionUpdate")}</option>
+                <option value="DELETE">{t("auditLogs.actionDelete")}</option>
               </select>
             </label>
 

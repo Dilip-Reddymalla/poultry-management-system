@@ -45,7 +45,7 @@ export function FaceAttendanceFeedback({
           </div>
           <div style={{ ...styles.card, flex: 1, minWidth: 140, textAlign: "center", marginBottom: 0 }}>
             <div style={{ fontSize: 28, fontWeight: 700, color: "#f59e0b" }}>
-              {result.processTimeMs.toFixed(0)}ms
+              {t("faceAttendanceFeedback.processTime", { ms: result.processTimeMs.toFixed(0) })}
             </div>
             <div style={{ fontSize: 13, color: "#6b7280" }}>{t("attendance.face.feedback.processTime")}</div>
           </div>

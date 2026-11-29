@@ -663,8 +663,8 @@ export function AttendanceDashboardPage(): React.ReactElement {
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div>
-              <h1 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>Attendance Command</h1>
-              <p className="muted" style={{ fontSize: "0.75rem", margin: 0 }}>Shift rosters, face AI & shed deployment</p>
+              <h1 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>{t("attendanceDashboard.commandTitle")}</h1>
+              <p className="muted" style={{ fontSize: "0.75rem", margin: 0 }}>{t("attendanceDashboard.commandSubtitle")}</p>
             </div>
           </div>
           {/* Quick Actions Horizontal Strip */}
@@ -693,7 +693,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                 whiteSpace: "nowrap",
               }}
             >
-              🤖 Face Check
+              {t("attendanceDashboard.faceCheck")}
             </button>
             {can("attendance:create") && (
               <>
@@ -703,7 +703,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                   onClick={() => setShowBulkDialog(true)}
                   style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "28px", flex: "0 0 auto", whiteSpace: "nowrap" }}
                 >
-                  📋 Bulk
+                  {t("attendanceDashboard.bulk")}
                 </button>
                 <button
                   type="button"
@@ -711,7 +711,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                   onClick={() => setShowUnmarkedAbsentDialog(true)}
                   style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "28px", flex: "0 0 auto", color: "var(--rust, #b91c1c)", whiteSpace: "nowrap" }}
                 >
-                  ⚠️ Mark Absent
+                  {t("attendanceDashboard.markAbsent")}
                 </button>
                 <button
                   type="button"
@@ -719,7 +719,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                   onClick={() => setShowEntryDialog(true)}
                   style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "28px", flex: "0 0 auto", whiteSpace: "nowrap" }}
                 >
-                  ➕ Single
+                  {t("attendanceDashboard.single")}
                 </button>
               </>
             )}
@@ -730,7 +730,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                 onClick={() => setShowExportDialog(true)}
                 style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "28px", flex: "0 0 auto", whiteSpace: "nowrap" }}
               >
-                📊 Export
+                {t("attendanceDashboard.export")}
               </button>
             )}
             <Link
@@ -738,7 +738,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
               className="button button--ghost"
               style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "28px", flex: "0 0 auto", whiteSpace: "nowrap" }}
             >
-              Full Log ↗
+              {t("attendanceDashboard.fullLog")}
             </Link>
             {can("attendance:approve") && (
               <Link
@@ -746,7 +746,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
                 className="button button--ghost"
                 style={{ padding: "0.25rem 0.55rem", fontSize: "0.75rem", minHeight: "28px", flex: "0 0 auto", whiteSpace: "nowrap", color: "#d97706", fontWeight: 600 }}
               >
-                ✅ Approvals ↗
+                {t("attendanceDashboard.approvals")}
               </Link>
             )}
           </div>
@@ -762,12 +762,12 @@ export function AttendanceDashboardPage(): React.ReactElement {
                 onClick={() => navigate("/attendance/face")}
                 style={{ backgroundColor: "var(--moss)", borderColor: "var(--moss)", color: "#ffffff" }}
               >
-                🤖 Face Check Scanner
+                {t("attendanceDashboard.faceCheckScanner")}
               </Button>
               {can("attendance:create") && (
                 <>
                   <Button variant="secondary" onClick={() => setShowBulkDialog(true)}>
-                    📋 Bulk Mark
+                    {t("attendanceDashboard.bulkMark")}
                   </Button>
                   <Button
                     variant="secondary"
@@ -775,24 +775,24 @@ export function AttendanceDashboardPage(): React.ReactElement {
                     style={{ color: "var(--rust, #b91c1c)" }}
                     title="Mark all unmarked personnel as absent for this shift"
                   >
-                    ⚠️ Mark Unmarked Absent
+                    {t("attendanceDashboard.markUnmarkedAbsent")}
                   </Button>
                   <Button variant="secondary" onClick={() => setShowEntryDialog(true)}>
-                    ➕ Mark Single
+                    {t("attendanceDashboard.markSingle")}
                   </Button>
                 </>
               )}
               {can("report:export") && (
                 <Button variant="secondary" onClick={() => setShowExportDialog(true)}>
-                  📊 Export Excel
+                  {t("attendanceDashboard.exportExcel")}
                 </Button>
               )}
               <Link to="/attendance" className="button button--ghost" title="Detailed Roster Search">
-                Full Log ↗
+                {t("attendanceDashboard.fullLog")}
               </Link>
               {can("attendance:approve") && (
                 <Link to="/attendance/approvals" className="button button--ghost" style={{ color: "#d97706", fontWeight: 600 }} title="Review pending approvals">
-                  ✅ Approvals ↗
+                  {t("attendanceDashboard.approvals")}
                 </Link>
               )}
             </div>

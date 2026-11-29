@@ -140,10 +140,10 @@ export function NotificationBell(): React.ReactElement {
           {/* Header */}
           <div className="notification-bell__header">
             <div className="notification-bell__header-title">
-              <span>Notifications</span>
+              <span>{t("notificationBell.notifications")}</span>
               {unreadCount > 0 && (
                 <span className="notification-bell__unread-chip">
-                  {unreadCount} unread
+                  {t("notificationBell.unread", { count: unreadCount })}
                 </span>
               )}
             </div>
@@ -157,7 +157,7 @@ export function NotificationBell(): React.ReactElement {
                   onClick={handleMarkAll}
                   disabled={loading}
                 >
-                  Mark all read
+                  {t("notificationBell.markAllRead")}
                 </button>
               )}
               <button
@@ -176,7 +176,7 @@ export function NotificationBell(): React.ReactElement {
           {!isSubscribed && (
             <div className="notification-bell__push-alert">
               <span className="notification-bell__push-text">
-                🔔 Enable push alerts for closed app
+                {t("notificationBell.enablePushAlerts")}
               </span>
               <button
                 type="button"
@@ -201,7 +201,7 @@ export function NotificationBell(): React.ReactElement {
           <div className="notification-bell__list">
             {notifications.length === 0 ? (
               <div className="notification-bell__empty">
-                🎉 You're all caught up! No notifications.
+                {t("notificationBell.empty")}
               </div>
             ) : (
               notifications.map((item) => {
@@ -252,7 +252,7 @@ export function NotificationBell(): React.ReactElement {
                                   verticalAlign: "middle",
                                 }}
                               >
-                                RESOLVED
+                                {t("notificationBell.resolved")}
                               </span>
                             )}
                           </div>
@@ -279,7 +279,7 @@ export function NotificationBell(): React.ReactElement {
               onClick={() => setOpen(false)}
               className="notification-bell__footer-link"
             >
-              Go to Notification Dashboard →
+              {t("notificationBell.goToDashboard")}
             </Link>
           </div>
         </div>

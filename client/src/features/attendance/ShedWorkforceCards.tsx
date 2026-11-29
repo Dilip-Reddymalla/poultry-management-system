@@ -34,13 +34,13 @@ export function ShedWorkforceCards({
             style={{ fontSize: "0.8rem", padding: "0.2rem 0.5rem" }}
             onClick={() => onShedSelect("")}
           >
-            Clear Shed ✕
+            {t("shedWorkforceCards.clearShed")}
           </button>
         ) : null
       }
     >
       {shedSummaries.length === 0 ? (
-        <div className="muted" style={{ textAlign: "center", padding: isMobile ? "1rem" : "2rem" }}>No sheds configured.</div>
+        <div className="muted" style={{ textAlign: "center", padding: isMobile ? "1rem" : "2rem" }}>{t("shedWorkforceCards.noSheds")}</div>
       ) : (
         <div
           style={{
@@ -87,26 +87,26 @@ export function ShedWorkforceCards({
                   </div>
                   {isSelected && (
                     <span style={{ fontSize: "0.62rem", background: "var(--moss)", color: "#fff", padding: "1px 4px", borderRadius: "4px" }}>
-                      Active
+                      {t("shedWorkforceCards.active")}
                     </span>
                   )}
                 </div>
                 {s.capacity != null && s.capacity > 0 && (
                   <div className="muted" style={{ fontSize: "0.65rem" }}>
-                    {formatNumber(s.capacity)} birds
+                    {t("shedWorkforceCards.capacity", { count: formatNumber(s.capacity) })}
                   </div>
                 )}
                 <div style={{ marginTop: "0.15rem", fontSize: isMobile ? "1.05rem" : "1.2rem", fontWeight: 700, color: s.present > 0 ? "var(--moss)" : s.total > 0 ? "var(--rust)" : "var(--ink-soft)" }}>
-                  {s.present} <span style={{ fontSize: "0.72rem", fontWeight: 500, color: "var(--ink-soft)" }}>on duty</span>
+                  {s.present} <span style={{ fontSize: "0.72rem", fontWeight: 500, color: "var(--ink-soft)" }}>{t("shedWorkforceCards.onDuty")}</span>
                 </div>
                 {s.absent > 0 && (
                   <div style={{ fontSize: "0.68rem", color: "var(--rust)", fontWeight: 600 }}>
-                    {s.absent} absent
+                    {t("shedWorkforceCards.absent", { count: s.absent })}
                   </div>
                 )}
                 {s.total === 0 && (
                   <div className="muted" style={{ fontSize: "0.68rem" }}>
-                    No records
+                    {t("shedWorkforceCards.noRecords")}
                   </div>
                 )}
               </div>

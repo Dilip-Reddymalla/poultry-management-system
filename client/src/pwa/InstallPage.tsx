@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useInstallPrompt } from "./useInstallPrompt.js";
 import { Button } from "../components/ui.js";
 import {
@@ -10,6 +11,7 @@ import {
 import "./InstallPage.css";
 
 export function InstallPage(): React.ReactElement {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { canInstall, isInstalled, platform, install } = useInstallPrompt();
   const [installing, setInstalling] = useState(false);
@@ -46,10 +48,10 @@ export function InstallPage(): React.ReactElement {
           </div>
           <div className="install-card__title-group">
             <h1 className="install-card__title">
-              Poultry<strong>Ops</strong>
+              {t("common.brandPoultry")}<strong>{t("common.brandOps")}</strong>
             </h1>
             <p className="install-card__subtitle">
-              Professional Poultry Management System
+              {t("install.subtitle")}
             </p>
           </div>
         </div>
@@ -60,9 +62,9 @@ export function InstallPage(): React.ReactElement {
             <div className="install-status__icon-circle">
               <CheckIcon className="install-status__icon" />
             </div>
-            <h2 className="install-status__heading">App Already Installed!</h2>
+            <h2 className="install-status__heading">{t("install.alreadyInstalled")}</h2>
             <p className="install-status__desc">
-              PoultryOps is running or already installed on your device. You can launch it directly from your home screen or application launcher.
+              {t("install.alreadyDesc")}
             </p>
             <div className="install-status__actions">
               <Button
@@ -71,7 +73,7 @@ export function InstallPage(): React.ReactElement {
                   navigate("/dashboard");
                 }}
               >
-                Go to Dashboard
+                {t("install.goToDashboard")}
               </Button>
             </div>
           </div>
@@ -80,14 +82,14 @@ export function InstallPage(): React.ReactElement {
             {/* Primary Action Hero - ALWAYS DISPLAYED */}
             <div className="install-hero">
               <div className="install-hero__meta">
-                <span className="install-badge">Progressive Web App</span>
-                <span className="install-badge install-badge--ghost">Offline-Ready</span>
-                <span className="install-badge install-badge--ghost">Fast &amp; Secure</span>
+                <span className="install-badge">{t("install.badgePwa")}</span>
+                <span className="install-badge install-badge--ghost">{t("install.badgeOffline")}</span>
+                <span className="install-badge install-badge--ghost">{t("install.badgeFastSecure")}</span>
               </div>
 
               <div className="install-cta-box">
                 <p className="install-cta-box__text">
-                  Install PoultryOps directly to your device for an instant full-screen, native application experience.
+                  {t("install.ctaText")}
                 </p>
 
                 <Button
@@ -100,13 +102,13 @@ export function InstallPage(): React.ReactElement {
                 >
                   <InstallIcon className="button__icon" />
                   <span>
-                    {canInstall ? "Install App Now" : "Install App to Home Screen"}
+                    {canInstall ? t("install.installNow") : t("install.installHome")}
                   </span>
                 </Button>
 
                 {promptUnavailableMessage && (
                   <div className="install-alert-banner">
-                    💡 Your browser requires manual confirmation: please tap your browser&apos;s menu (or Share icon on iOS) and choose <strong>&quot;Add to Home Screen&quot;</strong> or <strong>&quot;Install App&quot;</strong> as shown in the steps below.
+                    💡 {t("install.alertPrefix")} <strong>{t("install.addToHomeScreenQuote")}</strong> {t("install.alertOr")} <strong>{t("install.installAppQuote")}</strong> {t("install.alertSuffix")}
                   </div>
                 )}
               </div>
@@ -115,30 +117,30 @@ export function InstallPage(): React.ReactElement {
             {/* Platform Guides */}
             <div className="install-instructions">
               <h2 className="install-instructions__heading">
-                Step-by-Step Installation Guide
+                {t("install.guideHeading")}
               </h2>
 
               {platform === "ios" && (
                 <div className="instruction-card instruction-card--featured">
                   <div className="instruction-card__header">
-                    <span className="instruction-card__tag">Apple iOS / Safari</span>
-                    <h3>Add to Home Screen in 3 taps</h3>
+                    <span className="instruction-card__tag">{t("install.tagIos")}</span>
+                    <h3>{t("install.iosTitle")}</h3>
                   </div>
                   <ol className="instruction-steps">
                     <li className="instruction-step">
                       <div className="instruction-step__num">1</div>
                       <div className="instruction-step__content">
-                        <strong>Open in Safari</strong> and tap the <strong>Share button</strong>
+                        <strong>{t("install.iosStep1Open")}</strong> {t("install.iosStep1Mid")} <strong>{t("install.iosStep1Share")}</strong>
                         <span className="instruction-step__inline-icon" title="Share icon">
                           ⎋
                         </span>
-                        at the bottom bar of your iPhone or top bar of your iPad.
+                        {t("install.iosStep1End")}
                       </div>
                     </li>
                     <li className="instruction-step">
                       <div className="instruction-step__num">2</div>
                       <div className="instruction-step__content">
-                        Scroll down the menu and tap <strong>Add to Home Screen</strong>
+                        {t("install.iosStep2Pre")} <strong>{t("install.iosStep2Action")}</strong>
                         <span className="instruction-step__inline-icon" title="Plus icon">
                           ➕
                         </span>.
@@ -147,7 +149,7 @@ export function InstallPage(): React.ReactElement {
                     <li className="instruction-step">
                       <div className="instruction-step__num">3</div>
                       <div className="instruction-step__content">
-                        Tap <strong>Add</strong> in the top right corner. The PoultryOps icon will appear on your home screen!
+                        {t("install.iosStep3Pre")} <strong>{t("install.iosStep3Action")}</strong> {t("install.iosStep3Post")}
                       </div>
                     </li>
                   </ol>
@@ -157,26 +159,26 @@ export function InstallPage(): React.ReactElement {
               {platform === "android" && (
                 <div className="instruction-card instruction-card--featured">
                   <div className="instruction-card__header">
-                    <span className="instruction-card__tag">Android Browser / Chrome</span>
-                    <h3>Add to Home Screen via Menu</h3>
+                    <span className="instruction-card__tag">{t("install.tagAndroid")}</span>
+                    <h3>{t("install.androidTitle")}</h3>
                   </div>
                   <ol className="instruction-steps">
                     <li className="instruction-step">
                       <div className="instruction-step__num">1</div>
                       <div className="instruction-step__content">
-                        Tap the <strong>three vertical dots (⋮)</strong> or browser menu icon in the top right corner.
+                        {t("install.androidStep1Pre")} <strong>{t("install.androidStep1Action")}</strong> {t("install.androidStep1Post")}
                       </div>
                     </li>
                     <li className="instruction-step">
                       <div className="instruction-step__num">2</div>
                       <div className="instruction-step__content">
-                        Look for <strong>Install app</strong> or <strong>Add to Home screen</strong> and tap it.
+                        {t("install.androidStep2Pre")} <strong>{t("install.androidStep2Action1")}</strong> {t("install.androidStep2Mid")} <strong>{t("install.androidStep2Action2")}</strong> {t("install.androidStep2Post")}
                       </div>
                     </li>
                     <li className="instruction-step">
                       <div className="instruction-step__num">3</div>
                       <div className="instruction-step__content">
-                        Confirm when prompted by tapping <strong>Install</strong>.
+                        {t("install.androidStep3Pre")} <strong>{t("install.androidStep3Action")}</strong>.
                       </div>
                     </li>
                   </ol>
@@ -186,26 +188,26 @@ export function InstallPage(): React.ReactElement {
               {platform === "desktop" && (
                 <div className="instruction-card instruction-card--featured">
                   <div className="instruction-card__header">
-                    <span className="instruction-card__tag">Desktop Browser</span>
-                    <h3>Install from Browser Address Bar</h3>
+                    <span className="instruction-card__tag">{t("install.tagDesktop")}</span>
+                    <h3>{t("install.desktopTitle")}</h3>
                   </div>
                   <ol className="instruction-steps">
                     <li className="instruction-step">
                       <div className="instruction-step__num">1</div>
                       <div className="instruction-step__content">
-                        Look at the right end of the address bar at the top of Chrome, Edge, or Brave.
+                        {t("install.desktopStep1")}
                       </div>
                     </li>
                     <li className="instruction-step">
                       <div className="instruction-step__num">2</div>
                       <div className="instruction-step__content">
-                        Click the small <strong>Install App icon (computer with down arrow)</strong>.
+                        {t("install.desktopStep2Pre")} <strong>{t("install.desktopStep2Action")}</strong>.
                       </div>
                     </li>
                     <li className="instruction-step">
                       <div className="instruction-step__num">3</div>
                       <div className="instruction-step__content">
-                        Click <strong>Install</strong> in the dialog box.
+                        {t("install.desktopStep3Pre")} <strong>{t("install.desktopStep3Action")}</strong> {t("install.desktopStep3Post")}
                       </div>
                     </li>
                   </ol>
@@ -216,11 +218,11 @@ export function InstallPage(): React.ReactElement {
               {platform === "other" && (
                 <div className="instruction-card">
                   <div className="instruction-card__header">
-                    <span className="instruction-card__tag">Universal</span>
-                    <h3>Browser Menu Installation</h3>
+                    <span className="instruction-card__tag">{t("install.tagUniversal")}</span>
+                    <h3>{t("install.universalTitle")}</h3>
                   </div>
                   <p className="instruction-card__note">
-                    Open your browser&apos;s settings or share menu and choose &quot;Add to Home Screen&quot; or &quot;Install PoultryOps&quot;.
+                    {t("install.universalNote")}
                   </p>
                 </div>
               )}
@@ -228,34 +230,34 @@ export function InstallPage(): React.ReactElement {
 
             {/* Why Install section */}
             <div className="install-benefits">
-              <h2 className="install-benefits__heading">Why Install PoultryOps?</h2>
+              <h2 className="install-benefits__heading">{t("install.whyTitle")}</h2>
               <div className="install-benefits__grid">
                 <div className="benefit-item">
                   <span className="benefit-item__icon">⚡</span>
                   <div>
-                    <h4>Instant Startup</h4>
-                    <p>Loads instantly without having to re-type web addresses or search bookmarks.</p>
+                    <h4>{t("install.benefitStartupTitle")}</h4>
+                    <p>{t("install.benefitStartupDesc")}</p>
                   </div>
                 </div>
                 <div className="benefit-item">
                   <span className="benefit-item__icon">📶</span>
                   <div>
-                    <h4>Offline Resilience</h4>
-                    <p>Browse cached attendance and core operational views even with poor shed connectivity.</p>
+                    <h4>{t("install.benefitOfflineTitle")}</h4>
+                    <p>{t("install.benefitOfflineDesc")}</p>
                   </div>
                 </div>
                 <div className="benefit-item">
                   <span className="benefit-item__icon">📱</span>
                   <div>
-                    <h4>Full-Screen Native Feel</h4>
-                    <p>No browser address bar or cluttered tabs—giving full screen space to records and camera tools.</p>
+                    <h4>{t("install.benefitFullscreenTitle")}</h4>
+                    <p>{t("install.benefitFullscreenDesc")}</p>
                   </div>
                 </div>
                 <div className="benefit-item">
                   <span className="benefit-item__icon">🔔</span>
                   <div>
-                    <h4>Real-time Notifications</h4>
-                    <p>Receive immediate alerts regarding attendance approvals, audits, and farm updates.</p>
+                    <h4>{t("install.benefitNotifyTitle")}</h4>
+                    <p>{t("install.benefitNotifyDesc")}</p>
                   </div>
                 </div>
               </div>
@@ -265,11 +267,11 @@ export function InstallPage(): React.ReactElement {
 
         <div className="install-footer">
           <Link to="/login" className="install-footer__link">
-            Return to Login
+            {t("install.returnToLogin")}
           </Link>
           <span className="install-footer__sep">•</span>
           <Link to="/dashboard" className="install-footer__link">
-            Go to App
+            {t("install.goToApp")}
           </Link>
         </div>
       </div>

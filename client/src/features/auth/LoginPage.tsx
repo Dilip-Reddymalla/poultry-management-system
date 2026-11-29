@@ -71,7 +71,8 @@ export function LoginPage(): React.ReactElement {
         <div className="signin__brand">
           <EggIcon className="signin__mark" />
           <span>
-            Poultry<strong>Ops</strong>
+            {t("common.brandPoultry")}
+            <strong>{t("common.brandOps")}</strong>
           </span>
         </div>
         <p className="signin__lede">
@@ -168,8 +169,8 @@ export function LoginPage(): React.ReactElement {
           </Button>
 
           <p className="signin__alt signin__install-link">
-            <span>Using a mobile device? </span>
-            <Link to="/install">Install app for fast access</Link>
+            <span>{t("login.usingMobileDevice")} </span>
+            <Link to="/install">{t("login.installFastAccess")}</Link>
           </p>
         </form>
 

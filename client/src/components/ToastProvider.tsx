@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   ToastContext,
@@ -14,6 +15,7 @@ export function ToastProvider({
 }: {
   children: React.ReactNode;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const [toasts, setToasts] = useState<Toast[]>([]);
   const nextId = useRef(1);
 
@@ -51,7 +53,7 @@ export function ToastProvider({
                 dismiss(toast.id);
               }}
             >
-              <span className="visually-hidden">Dismiss</span>×
+              <span className="visually-hidden">{t("toast.dismiss")}</span>×
             </button>
           </div>
         ))}

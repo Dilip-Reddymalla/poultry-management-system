@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Shift, Farm } from "../../api/types.js";
 import { SHIFTS } from "../../api/types.js";
 import { formatDate, todayInputValue } from "../../lib/display.js";
@@ -34,6 +35,7 @@ export function AttendanceCommandBar({
   onRefresh: () => void;
   isMobile?: boolean;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const resolvedIsMobile = useIsMobile();
   const isMobile = isMobileProp ?? resolvedIsMobile;
   const isToday = date === todayInputValue();
@@ -125,7 +127,7 @@ export function AttendanceCommandBar({
                 value={selectedFarmId}
                 onChange={(e) => onFarmChange(e.target.value)}
               >
-                <option value="">All Farms</option>
+                <option value="">{t("attendanceCommandBar.allFarms")}</option>
                 {farmList.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.code}
@@ -179,7 +181,7 @@ export function AttendanceCommandBar({
             }}
             onClick={() => onShiftChange("")}
           >
-            All Shifts ({totalRecordsCount})
+            {t("attendanceCommandBar.allShifts", { count: totalRecordsCount })}
           </button>
           {SHIFTS.map((s) => {
             const meta = SHIFT_CONFIG[s];
@@ -313,7 +315,7 @@ export function AttendanceCommandBar({
           }}
           onClick={() => onShiftChange("")}
         >
-          All Shifts ({totalRecordsCount})
+          {t("attendanceCommandBar.allShifts", { count: totalRecordsCount })}
         </button>
         {SHIFTS.map((s) => {
           const meta = SHIFT_CONFIG[s];
@@ -356,7 +358,7 @@ export function AttendanceCommandBar({
             value={selectedFarmId}
             onChange={(e) => onFarmChange(e.target.value)}
           >
-            <option value="">All Farms</option>
+            <option value="">{t("attendanceCommandBar.allFarms")}</option>
             {farmList.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.code} — {f.name}
@@ -371,7 +373,7 @@ export function AttendanceCommandBar({
           onClick={onRefresh}
           title="Refresh Attendance Data"
         >
-          🔄 Refresh
+          {t("attendanceCommandBar.refresh")}
         </Button>
       </div>
     </div>

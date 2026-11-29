@@ -132,9 +132,10 @@ export function ShedsPage(): React.ReactElement {
 
           {rows.length > 0 ? (
             <p className="filters__summary">
-              <span className="numeric">{formatNumber(rows.length)}</span> sheds ·{" "}
-              <span className="numeric">{formatNumber(capacity)}</span> birds of
-              capacity
+              {t("sheds.summary", {
+                count: formatNumber(rows.length),
+                birds: formatNumber(capacity),
+              })}
             </p>
           ) : null}
         </div>

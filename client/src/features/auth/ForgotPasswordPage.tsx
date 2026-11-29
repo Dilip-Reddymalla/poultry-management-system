@@ -111,7 +111,8 @@ export function ForgotPasswordPage(): React.ReactElement {
             <div className="signin__brand signin__brand--dark" style={{ margin: 0 }}>
               <EggIcon className="signin__mark" />
               <span>
-                Poultry<strong>Ops</strong>
+                {t("common.brandPoultry")}
+                <strong>{t("common.brandOps")}</strong>
               </span>
             </div>
             <LanguageSwitcher />

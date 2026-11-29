@@ -148,7 +148,8 @@ export function OtpLoginPage(): React.ReactElement {
             <div className="signin__brand signin__brand--dark" style={{ margin: 0 }}>
               <EggIcon className="signin__mark" />
               <span>
-                Poultry<strong>Ops</strong>
+                {t("common.brandPoultry")}
+                <strong>{t("common.brandOps")}</strong>
               </span>
             </div>
             <LanguageSwitcher />
@@ -304,8 +305,8 @@ export function OtpLoginPage(): React.ReactElement {
           </p>
 
           <p className="signin__alt signin__install-link">
-            <span>Using a mobile device? </span>
-            <Link to="/install">Install app for fast access</Link>
+            <span>{t("login.usingMobileDevice")} </span>
+            <Link to="/install">{t("login.installFastAccess")}</Link>
           </p>
         </div>
       </main>

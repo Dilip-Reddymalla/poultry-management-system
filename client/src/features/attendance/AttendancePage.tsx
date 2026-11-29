@@ -477,7 +477,7 @@ export function AttendancePage({
 
             {!personMode && shedOptions.length > 0 ? (
               <label className="filters__field" title="Filter by shed">
-                <span className="visually-hidden">Shed</span>
+                <span className="visually-hidden">{t("attendancePage.shed")}</span>
                 <select
                   className="input select"
                   value={shedId}
@@ -485,7 +485,7 @@ export function AttendancePage({
                     updateFilters({ shedId: event.target.value });
                   }}
                 >
-                  <option value="">All Sheds</option>
+                  <option value="">{t("attendancePage.allSheds")}</option>
                   {shedOptions
                     .filter((s) => s.status !== "INACTIVE")
                     .map((shed) => (
@@ -500,7 +500,7 @@ export function AttendancePage({
                 </select>
                 {usingStoredShed ? (
                   <span className="tag" style={{ marginLeft: "0.4rem", background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.72rem", whiteSpace: "nowrap" }}>
-                    ✦ from your marking
+                    {t("attendancePage.fromYourMarking")}
                   </span>
                 ) : null}
               </label>
@@ -650,7 +650,7 @@ export function AttendancePage({
                         {record.person.name}
                         {user?.id && record.recordedById === user.id ? (
                           <span className="tag" style={{ marginLeft: "0.35rem", background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.65rem", padding: "0 4px" }}>
-                            My
+                            {t("attendancePage.my")}
                           </span>
                         ) : null}
                       </div>
@@ -706,7 +706,7 @@ export function AttendancePage({
                               {record.person.name}
                               {user?.id && record.recordedById === user.id ? (
                                 <span className="tag" style={{ marginLeft: "0.35rem", background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.62rem", padding: "0 4px" }}>
-                                  My
+                                  {t("attendancePage.my")}
                                 </span>
                               ) : null}
                             </div>

@@ -49,7 +49,7 @@ export default defineConfig([
       // user-visible string must come from a locale key. Allowed: text that
       // has no letters (arrows, dashes, symbols, numbers).
       'no-restricted-syntax': [
-        'warn',
+        'error',
         {
           selector: 'JSXText[value=/[A-Za-z]{2,}/]',
           message:

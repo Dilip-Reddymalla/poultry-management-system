@@ -182,7 +182,7 @@ export function FaceAttendanceControls({
       {!shiftCheck.allowed && (
         <div style={{ marginBottom: 16 }}>
           <div style={{ ...styles.card, padding: 12, marginBottom: 0, ...styles.warning }}>
-            ⚠️ <strong>Shift Timing Warning:</strong> {shiftCheck.message}
+            ⚠️ <strong>{t("faceAttendanceControls.shiftTimingWarning")}:</strong> {shiftCheck.message}
           </div>
         </div>
       )}

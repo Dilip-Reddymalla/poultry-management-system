@@ -303,9 +303,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             fontSize: "0.74rem",
             fontWeight: 700,
           }}
-          title={record.notes || "Recorded outside farm 1KM geofence boundary"}
+          title={record.notes || t("attendanceApprovals.outsideFarmGeofence")}
         >
-          ⚠️ Outside farm area
+          {t("attendanceApprovals.outsideFarmArea")}
         </span>
       );
     }
@@ -324,9 +324,12 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             fontSize: "0.74rem",
             fontWeight: 700,
           }}
-          title={`IP: ${record.ipAddress || "Unknown"}, Accuracy: ±${record.accuracy ? Math.round(record.accuracy) + "m" : "N/A"}`}
+          title={t("attendanceApprovals.ipBadgeTitle", {
+            ip: record.ipAddress || t("attendance.roster.unknown"),
+            acc: record.accuracy ? Math.round(record.accuracy) + "m" : t("attendance.roster.na"),
+          })}
         >
-          🌐 Location not found
+          {t("attendanceApprovals.locationNotFound")}
         </span>
       );
     }
@@ -346,7 +349,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             fontWeight: 700,
           }}
         >
-          🤖 Checked by face {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
+          {t("attendanceApprovals.checkedByFace")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
         </span>
       );
     }
@@ -365,7 +368,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
           fontWeight: 600,
         }}
       >
-        📍 GPS Exact
+        {t("attendanceApprovals.gpsExact")}
       </span>
     );
   };
@@ -387,35 +390,35 @@ export function AttendanceApprovalsPage(): React.ReactElement {
       >
         {[
           {
-            label: "Total Records",
+            label: t("attendanceApprovals.totalRecords"),
             value: kpis.totalShown,
             color: "var(--ink-soft)",
             bg: "var(--surface-sunk)",
             filterSource: "ALL",
           },
           {
-            label: "Pending Review",
+            label: t("attendanceApprovals.pendingReview"),
             value: kpis.pending,
             color: "var(--clay)",
             bg: "var(--clay-soft)",
             tabKey: "PENDING",
           },
           {
-            label: "⚠️ Outside farm area",
+            label: t("attendanceApprovals.outsideFarmArea"),
             value: kpis.geofenceExceeded,
             color: "var(--rust)",
             bg: "var(--rust-soft)",
             filterSource: "GEOFENCE_EXCEEDED",
           },
           {
-            label: "🌐 Location not found",
+            label: t("attendanceApprovals.locationNotFound"),
             value: kpis.ipFallback,
             color: "var(--clay)",
             bg: "var(--clay-soft)",
             filterSource: "IP_FALLBACK",
           },
           {
-            label: "✅ Approved",
+            label: t("attendanceApprovals.approvedKpi"),
             value: kpis.approved,
             color: "var(--moss)",
             bg: "var(--moss-soft)",
@@ -440,7 +443,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               cursor: "pointer",
               transition: "transform 0.1s ease, box-shadow 0.1s ease",
             }}
-            title="Click to filter by this category"
+            title={t("attendanceApprovals.filterByCategory")}
           >
             <div
               style={{
@@ -504,7 +507,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   type="button"
                   className="button button--ghost"
                   onClick={() => setParam("date", "")}
-                  title="View all dates and past sessions"
+                  title={t("attendanceApprovals.viewAllDates")}
                   style={{
                     fontSize: "0.72rem",
                     padding: "0.2rem 0.45rem",
@@ -513,14 +516,14 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  ✕ All Dates
+                  {t("attendanceApprovals.allDates")}
                 </button>
               ) : (
                 <button
                   type="button"
                   className="button button--secondary"
                   onClick={() => setParam("date", todayInputValue())}
-                  title="Filter to today only"
+                  title={t("attendanceApprovals.filterToday")}
                   style={{
                     fontSize: "0.72rem",
                     padding: "0.2rem 0.5rem",
@@ -528,7 +531,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  📅 Today
+                  {t("attendanceApprovals.today")}
                 </button>
               )}
             </div>
@@ -545,7 +548,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   minWidth: 130,
                 }}
               >
-                <option value="">All Farms</option>
+                <option value="">{t("common.allFarms")}</option>
                 {farmOptions.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.name}
@@ -555,15 +558,15 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             )}
 
             {/* Shift Emoji Tabs */}
-            <div className="segmented" role="group" aria-label="Shift">
+            <div className="segmented" role="group" aria-label={t("attendance.shift.label")}>
               <button
                 type="button"
                 className={shift === "" ? "segmented__item segmented__item--active" : "segmented__item"}
                 aria-pressed={shift === ""}
-                title="All Shifts"
+                title={t("attendanceApprovals.allShiftsTitle")}
                 onClick={() => setParam("shift", "")}
               >
-                All
+                {t("attendanceApprovals.all")}
               </button>
               {SHIFTS.map((s) => (
                 <button
@@ -594,18 +597,18 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 fontWeight: 600,
               }}
             >
-              <option value="ALL">All Review Reasons</option>
-              <option value="GEOFENCE_EXCEEDED">⚠️ Outside farm area</option>
-              <option value="IP_FALLBACK">🌐 Location not found (No GPS)</option>
-              <option value="FACE_AI">🤖 Checked by face</option>
-              <option value="GPS_EXACT">📍 GPS Verified Exact</option>
+              <option value="ALL">{t("attendanceApprovals.allReviewReasons")}</option>
+              <option value="GEOFENCE_EXCEEDED">{t("attendanceApprovals.outsideFarmArea")}</option>
+              <option value="IP_FALLBACK">{t("attendanceApprovals.locationNotFoundNoGps")}</option>
+              <option value="FACE_AI">{t("attendanceApprovals.checkedByFace")}</option>
+              <option value="GPS_EXACT">{t("attendanceApprovals.gpsVerifiedExact")}</option>
             </select>
 
             {/* Search Input */}
             <input
               type="text"
               className="input"
-              placeholder="Search person, code, notes..."
+              placeholder={t("attendanceApprovals.searchPlaceholder")}
               value={search}
               onChange={(e) => setParam("q", e.target.value)}
               style={{
@@ -630,17 +633,17 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               [
                 {
                   key: "PENDING" as const,
-                  label: `✍️ Pending Review (${kpis.pending})`,
+                  label: t("attendanceApprovals.pendingReviewTab", { count: kpis.pending }),
                   color: "var(--clay)",
                 },
                 {
                   key: "APPROVED" as const,
-                  label: `✅ Approved Records (${kpis.approved})`,
+                  label: t("attendanceApprovals.approvedRecordsTab", { count: kpis.approved }),
                   color: "var(--moss)",
                 },
                 {
                   key: "ALL" as const,
-                  label: `All Sessions (${kpis.totalShown})`,
+                  label: t("attendanceApprovals.allSessionsTab", { count: kpis.totalShown }),
                   color: undefined,
                 },
               ] as const
@@ -697,7 +700,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 checked={allPendingSelected}
                 onChange={toggleSelectAll}
               />
-              Select All Pending ({pendingRecords.length})
+              {t("attendanceApprovals.selectAllPending", { count: pendingRecords.length })}
             </label>
 
             <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
@@ -709,8 +712,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 style={{ padding: "4px 12px", fontSize: 12 }}
               >
                 {bulkApproving
-                  ? "Approving…"
-                  : `✓ Approve Selected (${selectedIds.size})`}
+                  ? t("attendance.roster.approving")
+                  : t("attendanceApprovals.approveSelected", { count: selectedIds.size })}
               </Button>
               <Button
                 type="button"
@@ -724,7 +727,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   color: "var(--clay)",
                 }}
               >
-                ✓ Approve All Pending
+                {t("attendanceApprovals.approveAllPending")}
               </Button>
             </div>
           </div>
@@ -768,7 +771,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         fontSize: "0.95rem",
                       }}
                     >
-                      All attendance submissions have been reviewed and approved!
+                      {t("attendanceApprovals.allReviewedApproved")}
                     </div>
                     <div
                       style={{
@@ -777,7 +780,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         marginTop: 3,
                       }}
                     >
-                      {kpis.approved} record(s) are officially confirmed in the database.
+                      {t("attendanceApprovals.confirmedInDatabase", { count: kpis.approved })}
                     </div>
                   </div>
                 </div>
@@ -791,22 +794,22 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     padding: "0.35rem 0.75rem",
                   }}
                 >
-                  View Approved Records ({kpis.approved}) →
+                  {t("attendanceApprovals.viewApprovedRecords", { count: kpis.approved })}
                 </Button>
               </div>
             ) : (
               <EmptyState
                 title={
                   approvalTab === "PENDING"
-                    ? "No pending approvals"
-                    : "No records found"
+                    ? t("attendanceApprovals.noPendingApprovals")
+                    : t("attendanceApprovals.noRecordsFound")
                 }
                 description={
                   approvalTab === "PENDING"
                     ? date
-                      ? `All signed off for ${date}.`
-                      : "Nothing awaiting approval."
-                    : "Try another filter."
+                      ? t("attendanceApprovals.allSignedOff", { date })
+                      : t("attendanceApprovals.nothingAwaiting")
+                    : t("attendanceApprovals.tryAnotherFilter")
                 }
               />
             )}
@@ -877,7 +880,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                           {record.person.name}
                         </div>
                         <div style={{ fontSize: "0.75rem", color: "var(--ink-soft)" }}>
-                          {record.person.type === "EMPLOYEE" ? "👔 Emp" : "🚜 Wkr"} ·{" "}
+                          {record.person.type === "EMPLOYEE" ? t("attendanceApprovals.empAbbr") : t("attendanceApprovals.wkrAbbr")} ·{" "}
                           <span className="numeric">{record.person.code}</span>
                         </div>
                       </div>
@@ -905,10 +908,10 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         }}
                       >
                         <div style={{ fontWeight: 700, marginBottom: 2 }}>
-                          ⚠️ Outside farm area
+                          {t("attendanceApprovals.outsideFarmArea")}
                         </div>
                         <div style={{ fontSize: "0.72rem" }}>
-                          {record.notes || "Recorded outside farm 1KM geofence boundary."}
+                          {record.notes || t("attendanceApprovals.outsideFarmGeofence")}
                         </div>
                       </div>
                     ) : isIpFallback ? (
@@ -923,11 +926,10 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         }}
                       >
                         <div style={{ fontWeight: 700, marginBottom: 2 }}>
-                          🌐 Location not found (GPS Unavailable)
+                          {t("attendanceApprovals.locationNotFoundGpsUnavail")}
                         </div>
                         <div style={{ fontSize: "0.72rem" }}>
-                          IP: {record.ipAddress || "Unknown"} · Accuracy: ±
-                          {record.accuracy ? Math.round(record.accuracy) + "m" : "Approx"}
+                          {t("attendanceApprovals.ipLine", { ip: record.ipAddress || t("attendance.roster.unknown"), acc: record.accuracy ? Math.round(record.accuracy) + "m" : t("attendanceApprovals.approx") })}
                         </div>
                       </div>
                     ) : record.verificationMode === "FACE_AI" ? (
@@ -945,9 +947,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         }}
                       >
                         <div>
-                          <strong>🤖 Checked by face</strong>
+                          <strong>{t("attendanceApprovals.checkedByFace")}</strong>
                           <div style={{ fontSize: "0.72rem" }}>
-                            Confidence: {record.confidenceScore ? Math.round(record.confidenceScore) + "%" : "Verified"}
+                            {t("attendanceApprovals.confidence", { value: record.confidenceScore ? Math.round(record.confidenceScore) + "%" : t("attendanceApprovals.verified") })}
                           </div>
                         </div>
                         {record.snapshotUrl && (
@@ -963,7 +965,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                               })
                             }
                           >
-                            🔍 Photo
+                            {t("attendanceApprovals.photo")}
                           </button>
                         )}
                       </div>
@@ -984,7 +986,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     }}
                   >
                     <span>
-                      🏠 {record.farm.name} · {record.shed?.number ? `Shed ${record.shed.number}` : "General"}
+                      {t("attendanceApprovals.stationLine", { farm: record.farm.name, shed: record.shed?.number ? t("attendance.shedNumber", { number: record.shed.number }) : t("attendanceApprovals.generalStation") })}
                     </span>
                     {record.latitude != null && record.longitude != null && (
                       <a
@@ -993,7 +995,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         rel="noopener noreferrer"
                         style={{ color: "var(--focus)", fontWeight: 600, textDecoration: "none" }}
                       >
-                        📍 View Map ↗
+                        {t("attendanceApprovals.viewMap")}
                       </a>
                     )}
                   </div>
@@ -1011,9 +1013,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   >
                     <span style={{ color: "var(--muted)" }}>
                       {record.createdAt
-                        ? `Recorded at ${new Date(record.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+                        ? t("attendanceApprovals.recordedAt", { time: new Date(record.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })
                         : "—"}
-                      {record.recordedBy?.name ? ` by ${record.recordedBy.name}` : ""}
+                      {record.recordedBy?.name ? t("attendanceApprovals.byName", { name: record.recordedBy.name }) : ""}
                     </span>
 
                     <div style={{ display: "flex", gap: "0.4rem" }}>
@@ -1023,7 +1025,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         style={{ padding: "2px 8px", fontSize: "0.72rem" }}
                         onClick={() => setInspectingRecord(record)}
                       >
-                        🔍 Details
+                        {t("attendanceApprovals.details")}
                       </button>
                       {isPending ? (
                         <Button
@@ -1033,11 +1035,11 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                           onClick={() => handleApproveSingle(record.id)}
                           style={{ padding: "3px 10px", fontSize: "0.72rem" }}
                         >
-                          {approvingId === record.id ? "…" : "✓ Approve"}
+                          {approvingId === record.id ? "…" : t("attendanceApprovals.approve")}
                         </Button>
                       ) : (
                         <span style={{ color: "var(--moss)", fontWeight: 600, fontSize: "0.72rem" }}>
-                          ✓ Approved
+                          {t("attendanceApprovals.approvedCheck")}
                         </span>
                       )}
                     </div>
@@ -1058,18 +1060,18 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         type="checkbox"
                         checked={allPendingSelected}
                         onChange={toggleSelectAll}
-                        title="Select all pending"
+                        title={t("attendanceApprovals.selectAllPendingTitle")}
                       />
                     </th>
                   )}
-                  <th scope="col">Person & Role</th>
-                  <th scope="col">Review Trigger / Reason</th>
-                  <th scope="col">Location & Notes</th>
-                  <th scope="col">Farm & Station</th>
-                  <th scope="col">Shift & Status</th>
-                  <th scope="col">Recorded At & By</th>
+                  <th scope="col">{t("attendance.roster.colPersonRole")}</th>
+                  <th scope="col">{t("attendanceApprovals.colReviewTrigger")}</th>
+                  <th scope="col">{t("attendanceApprovals.colLocationNotes")}</th>
+                  <th scope="col">{t("attendanceApprovals.colFarmStation")}</th>
+                  <th scope="col">{t("attendanceApprovals.colShiftStatus")}</th>
+                  <th scope="col">{t("attendanceApprovals.colRecordedAtBy")}</th>
                   <th scope="col" style={{ textAlign: "right" }}>
-                    Action
+                    {t("attendanceApprovals.action")}
                   </th>
                 </tr>
               </thead>
@@ -1108,7 +1110,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       )}
 
                       {/* Person */}
-                      <td data-label="Person">
+                      <td data-label={t("attendanceApprovals.dataPerson")}>
                         <div
                           style={{
                             display: "flex",
@@ -1127,7 +1129,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                     setSnapshotPreview({
                                       url: record.person.photoUrl!,
                                       name: record.person.name,
-                                      title: `${record.person.type === "EMPLOYEE" ? "Employee" : "Worker"} Profile Photo`,
+                                      title: t("attendance.roster.profilePhotoTitle", { personType: record.person.type === "EMPLOYEE" ? t("attendanceApprovals.employeeWord") : t("attendanceApprovals.workerWord") }),
                                     })
                                 : undefined
                             }
@@ -1141,8 +1143,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                               style={{ fontSize: 11 }}
                             >
                               {record.person.type === "EMPLOYEE"
-                                ? "👔 Employee"
-                                : "🚜 Worker"}{" "}
+                                ? t("attendance.roster.employeeIcon")
+                                : t("attendance.roster.workerIcon")}{" "}
                               · {record.person.code}
                             </span>
                           </div>
@@ -1150,7 +1152,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       </td>
 
                       {/* Review Reason Badge & Biometrics */}
-                      <td data-label="Review Trigger">
+                      <td data-label={t("attendanceApprovals.dataReviewTrigger")}>
                         <div
                           style={{
                             display: "flex",
@@ -1178,14 +1180,14 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                   })
                                 }
                               >
-                                📸 View Face Photo
+                                {t("attendanceApprovals.viewFacePhoto")}
                               </button>
                             )}
                         </div>
                       </td>
 
                       {/* Location & Operator Notes */}
-                      <td data-label="Location & Notes" style={{ maxWidth: 260 }}>
+                      <td data-label={t("attendanceApprovals.colLocationNotes")} style={{ maxWidth: 260 }}>
                         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                           {record.notes ? (
                             <div
@@ -1228,17 +1230,17 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                   textDecoration: "none",
                                   fontWeight: 600,
                                 }}
-                                title="Open exact coordinate location in Google Maps"
+                                title={t("attendanceApprovals.openCoordTitle")}
                               >
                                 📍 {record.latitude.toFixed(4)},{" "}
                                 {record.longitude.toFixed(4)} ↗
                               </a>
                             ) : (
-                              <span className="muted">No GPS coordinates</span>
+                              <span className="muted">{t("attendanceApprovals.noGpsCoordinates")}</span>
                             )}
                             {record.accuracy && (
                               <span style={{ color: "var(--muted)", fontSize: "0.7rem" }}>
-                                (±{Math.round(record.accuracy)}m)
+                                {t("attendanceApprovals.coords", { value: Math.round(record.accuracy) })}
                               </span>
                             )}
                           </div>
@@ -1246,19 +1248,19 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       </td>
 
                       {/* Farm & Station */}
-                      <td data-label="Farm & Station">
+                      <td data-label={t("attendanceApprovals.colFarmStation")}>
                         <div style={{ fontSize: "0.82rem", fontWeight: 500 }}>
                           {record.farm.name}
                         </div>
                         <div style={{ fontSize: "0.75rem", color: "var(--muted)" }}>
                           {record.shed?.number
-                            ? `Shed ${record.shed.number}`
-                            : "General / Staff"}
+                            ? t("attendance.shedNumber", { number: record.shed.number })
+                            : t("attendance.generalStaff")}
                         </div>
                       </td>
 
                       {/* Shift & Status */}
-                      <td data-label="Shift & Status">
+                      <td data-label={t("attendanceApprovals.colShiftStatus")}>
                         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                           <StatusTag status={record.status} />
                           <span style={{ fontSize: "0.75rem", color: "var(--ink-soft)" }}>
@@ -1268,7 +1270,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       </td>
 
                       {/* Submitter & Time */}
-                      <td data-label="Recorded Time">
+                      <td data-label={t("attendanceApprovals.dataRecordedTime")}>
                         <div style={{ fontSize: "0.8rem", fontWeight: 500 }}>
                           {record.createdAt
                             ? new Date(record.createdAt).toLocaleTimeString([], {
@@ -1279,13 +1281,13 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                         </div>
                         <div style={{ fontSize: "0.72rem", color: "var(--muted)" }}>
                           {record.recordedBy?.name
-                            ? `by ${record.recordedBy.name}`
-                            : "System"}
+                            ? t("attendanceApprovals.byName", { name: record.recordedBy.name })
+                            : t("attendanceApprovals.system")}
                         </div>
                       </td>
 
                       {/* Action */}
-                      <td data-label="Action" style={{ textAlign: "right" }}>
+                      <td data-label={t("attendanceApprovals.action")} style={{ textAlign: "right" }}>
                         <div
                           style={{
                             display: "flex",
@@ -1303,9 +1305,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                               minHeight: 24,
                             }}
                             onClick={() => setInspectingRecord(record)}
-                            title="Inspect full audit trail and geofence data"
+                            title={t("attendanceApprovals.inspectTitle")}
                           >
-                            🔍 Inspect
+                            {t("attendanceApprovals.inspect")}
                           </button>
 
                           {isPending ? (
@@ -1323,8 +1325,8 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                               }}
                             >
                               {approvingId === record.id
-                                ? "Approving…"
-                                : "✓ Approve"}
+                                ? t("attendance.roster.approving")
+                                : t("attendanceApprovals.approve")}
                             </Button>
                           ) : (
                             <div style={{ textAlign: "right" }}>
@@ -1338,7 +1340,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                   fontWeight: 600,
                                 }}
                               >
-                                ✓ Approved
+                                {t("attendanceApprovals.approvedCheck")}
                               </span>
                               {record.approvedBy && (
                                 <div
@@ -1347,7 +1349,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                                     color: "var(--muted)",
                                   }}
                                 >
-                                  by {record.approvedBy.name}
+                                  {t("attendanceApprovals.byName", { name: record.approvedBy.name })}
                                 </div>
                               )}
                             </div>
@@ -1413,10 +1415,10 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             >
               <div>
                 <h3 style={{ margin: 0, fontSize: "1.1rem" }}>
-                  Attendance Verification Audit
+                  {t("attendanceApprovals.auditTitle")}
                 </h3>
                 <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
-                  ID: {inspectingRecord.id} · {formatDate(inspectingRecord.date)}
+                  {t("attendanceApprovals.idLine", { id: inspectingRecord.id, date: formatDate(inspectingRecord.date) })}
                 </span>
               </div>
               <button
@@ -1452,12 +1454,11 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   {inspectingRecord.person.name}
                 </div>
                 <div style={{ fontSize: "0.8rem", color: "var(--ink-soft)" }}>
-                  {inspectingRecord.person.type === "EMPLOYEE" ? "👔 Employee" : "🚜 Worker"} ·{" "}
+                  {inspectingRecord.person.type === "EMPLOYEE" ? t("attendance.roster.employeeIcon") : t("attendance.roster.workerIcon")} ·{" "}
                   <span className="numeric">{inspectingRecord.person.code}</span>
                 </div>
                 <div style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>
-                  Farm: {inspectingRecord.farm.name} ({inspectingRecord.farm.code}) ·{" "}
-                  {inspectingRecord.shed?.number ? `Shed ${inspectingRecord.shed.number}` : "General / Staff"}
+                  {t("attendanceApprovals.farmLine", { name: inspectingRecord.farm.name, code: inspectingRecord.farm.code, shed: inspectingRecord.shed?.number ? t("attendance.shedNumber", { number: inspectingRecord.shed.number }) : t("attendance.generalStaff") })}
                 </div>
               </div>
               <div style={{ textAlign: "right" }}>
@@ -1489,11 +1490,10 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       gap: 6,
                     }}
                   >
-                    <span>⚠️</span> Outside Farm Area
+                    <span>⚠️</span> {t("attendanceApprovals.outsideFarmAreaTitle")}
                   </div>
                   <p style={{ fontSize: "0.8rem", color: "var(--rust)", margin: "4px 0 0" }}>
-                    The attendance was recorded outside the permitted farm boundary.
-                    Managerial confirmation is required to verify legitimate off-site work.
+                    {t("attendanceApprovals.outsideFarmBody")}
                   </p>
                   {inspectingRecord.notes && (
                     <div
@@ -1531,15 +1531,14 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       gap: 6,
                     }}
                   >
-                    <span>🌐</span> Network IP-Based Location Fallback
+                    <span>🌐</span> {t("attendanceApprovals.ipFallbackTitle")}
                   </div>
                   <p style={{ fontSize: "0.8rem", color: "var(--clay)", margin: "4px 0 0" }}>
-                    Device GPS was unavailable at submission time. The system used IP network
-                    triangulation. Please confirm the worker was on farm premises.
+                    {t("attendanceApprovals.ipFallbackBody")}
                   </p>
                   <div style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "var(--clay)" }}>
-                    <strong>IP Address:</strong> {inspectingRecord.ipAddress || "Unknown"} ·{" "}
-                    <strong>Accuracy:</strong> ±{inspectingRecord.accuracy ? Math.round(inspectingRecord.accuracy) + "m" : "Approx"}
+                    <strong>{t("attendanceApprovals.ipAddressColon")}</strong> {inspectingRecord.ipAddress || t("attendance.roster.unknown")} ·{" "}
+                    <strong>{t("attendanceApprovals.accuracyColon")}</strong> ±{inspectingRecord.accuracy ? Math.round(inspectingRecord.accuracy) + "m" : t("attendanceApprovals.approx")}
                   </div>
                 </div>
               ) : inspectingRecord.verificationMode === "FACE_AI" ? (
@@ -1561,15 +1560,15 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       gap: 6,
                     }}
                   >
-                    <span>🤖</span> Checked by face
+                    <span>🤖</span> {t("attendanceApprovals.checkedByFaceTitle")}
                   </div>
                   <div style={{ fontSize: "0.8rem", color: "#1f4d8f", marginTop: 4 }}>
-                    Confidence Match:{" "}
+                    {t("attendanceApprovals.confidenceMatch")}{" "}
                     <strong>
-                      {inspectingRecord.confidenceScore ? Math.round(inspectingRecord.confidenceScore) + "%" : "Verified"}
+                      {inspectingRecord.confidenceScore ? Math.round(inspectingRecord.confidenceScore) + "%" : t("attendanceApprovals.verified")}
                     </strong>
                     {inspectingRecord.livenessScore != null && (
-                      <span> · Liveness: {(inspectingRecord.livenessScore * 100).toFixed(0)}%</span>
+                      <span>{t("attendanceApprovals.liveness", { value: (inspectingRecord.livenessScore * 100).toFixed(0) })}</span>
                     )}
                   </div>
                 </div>
@@ -1583,10 +1582,10 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   }}
                 >
                   <div style={{ fontWeight: 700, color: "var(--moss)", fontSize: "0.85rem" }}>
-                    📍 Standard GPS Submission
+                    {t("attendanceApprovals.standardGpsTitle")}
                   </div>
                   <p style={{ fontSize: "0.8rem", color: "var(--moss)", margin: "4px 0 0" }}>
-                    Recorded within normal operating tolerances.
+                    {t("attendanceApprovals.standardGpsBody")}
                   </p>
                 </div>
               )}
@@ -1596,11 +1595,11 @@ export function AttendanceApprovalsPage(): React.ReactElement {
             {inspectingRecord.snapshotUrl && (
               <div style={{ textAlign: "center", marginBottom: "1rem" }}>
                 <span style={{ fontSize: "0.75rem", color: "var(--muted)", display: "block", marginBottom: 4 }}>
-                  Verification Camera Snapshot
+                  {t("attendanceApprovals.cameraSnapshot")}
                 </span>
                 <img
                   src={inspectingRecord.snapshotUrl}
-                  alt={`Snapshot of ${inspectingRecord.person.name}`}
+                  alt={t("attendanceApprovals.snapshotAlt", { name: inspectingRecord.person.name })}
                   style={{
                     maxHeight: 180,
                     borderRadius: "var(--radius)",
@@ -1625,13 +1624,13 @@ export function AttendanceApprovalsPage(): React.ReactElement {
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span className="muted">Recorded Coordinates:</span>
+                <span className="muted">{t("attendanceApprovals.recordedCoordinates")}</span>
                 {inspectingRecord.latitude != null && inspectingRecord.longitude != null ? (
                   <span className="numeric font-medium">
                     {inspectingRecord.latitude.toFixed(6)}, {inspectingRecord.longitude.toFixed(6)}
                   </span>
                 ) : (
-                  <span className="muted">Not recorded</span>
+                  <span className="muted">{t("common.notRecorded")}</span>
                 )}
               </div>
               {inspectingRecord.latitude != null && inspectingRecord.longitude != null && (
@@ -1643,16 +1642,16 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     className="table__link"
                     style={{ fontSize: "0.78rem" }}
                   >
-                    Open in Google Maps ↗
+                    {t("attendanceApprovals.openGoogleMaps")}
                   </a>
                 </div>
               )}
               <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px dashed var(--line)", paddingTop: "0.4rem" }}>
-                <span className="muted">Recorded By:</span>
-                <span>{inspectingRecord.recordedBy?.name || "System"}</span>
+                <span className="muted">{t("attendanceApprovals.recordedByLabel")}</span>
+                <span>{inspectingRecord.recordedBy?.name || t("attendanceApprovals.system")}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span className="muted">Submission Time:</span>
+                <span className="muted">{t("attendanceApprovals.submissionTime")}</span>
                 <span>
                   {inspectingRecord.createdAt
                     ? new Date(inspectingRecord.createdAt).toLocaleString()
@@ -1660,14 +1659,14 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 </span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span className="muted">Approval Status:</span>
+                <span className="muted">{t("attendanceApprovals.approvalStatus")}</span>
                 <span>
                   {inspectingRecord.approvedAt ? (
                     <strong style={{ color: "var(--moss)" }}>
-                      Approved on {new Date(inspectingRecord.approvedAt).toLocaleDateString()} by {inspectingRecord.approvedBy?.name || "Manager"}
+                      {t("attendanceApprovals.approvedOn", { date: new Date(inspectingRecord.approvedAt).toLocaleDateString(), name: inspectingRecord.approvedBy?.name || t("attendanceApprovals.manager") })}
                     </strong>
                   ) : (
-                    <strong style={{ color: "var(--clay)" }}>Awaiting Manager Approval</strong>
+                    <strong style={{ color: "var(--clay)" }}>{t("attendanceApprovals.awaitingManager")}</strong>
                   )}
                 </span>
               </div>
@@ -1686,7 +1685,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                 className="button button--ghost"
                 style={{ fontSize: "0.82rem" }}
               >
-                Full Record Page ↗
+                {t("attendanceApprovals.fullRecordPage")}
               </Link>
 
               <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -1695,7 +1694,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                   variant="ghost"
                   onClick={() => setInspectingRecord(null)}
                 >
-                  Close
+                  {t("common.close")}
                 </Button>
                 {!inspectingRecord.approvedAt && (
                   <Button
@@ -1704,7 +1703,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                     disabled={approvingId === inspectingRecord.id}
                     onClick={() => handleApproveSingle(inspectingRecord.id)}
                   >
-                    {approvingId === inspectingRecord.id ? "Approving…" : "✓ Approve Record"}
+                    {approvingId === inspectingRecord.id ? t("attendance.roster.approving") : t("attendanceApprovals.approveRecord")}
                   </Button>
                 )}
               </div>

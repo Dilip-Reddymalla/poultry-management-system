@@ -92,7 +92,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
         actions={
           unreadCount > 0 ? (
             <Button variant="secondary" onClick={handleMarkAllRead}>
-              <CheckCircle size={15} style={{ marginRight: 6 }} /> Mark All Read
+              <CheckCircle size={15} style={{ marginRight: 6 }} /> {t("notificationsDashboard.markAllRead")}
             </Button>
           ) : undefined
         }
@@ -228,17 +228,17 @@ export function NotificationsDashboardPage(): React.ReactElement {
                 }
               }}
             >
-              🔊 Test Sound & Banner
+              {t("notificationsDashboard.testSoundBanner")}
             </Button>
 
             {isSupported && (
               isSubscribed ? (
                 <Button variant="ghost" onClick={() => void unsubscribe()} busy={pushBusy}>
-                  Disable on this Device
+                  {t("notificationsDashboard.disableOnDevice")}
                 </Button>
               ) : (
                 <Button variant="primary" onClick={() => void subscribe()} busy={pushBusy}>
-                  🔔 Enable Push Alerts
+                  {t("notificationsDashboard.enablePushAlerts")}
                 </Button>
               )
             )}
@@ -271,7 +271,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
       {loading ? (
         <Panel>
           <div style={{ padding: "2rem", textAlign: "center", color: "var(--ink-soft)" }}>
-            Loading notifications...
+            {t("notificationsDashboard.loading")}
           </div>
         </Panel>
       ) : notifications.length === 0 ? (
@@ -326,7 +326,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                               color: "#15803d",
                             }}
                           >
-                            RESOLVED
+                            {t("notificationsDashboard.resolved")}
                           </span>
                         ) : isUnread ? (
                           <span
@@ -336,7 +336,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                               color: is500 ? "#b91c1c" : "#b45309",
                             }}
                           >
-                            NEW
+                            {t("notificationsDashboard.new")}
                           </span>
                         ) : null}
                       </div>
@@ -354,7 +354,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                         style={{ fontSize: "0.76rem", padding: "0.25rem 0.5rem" }}
                         onClick={() => void handleMarkRead(item.id)}
                       >
-                        Mark as read
+                        {t("notificationsDashboard.markAsRead")}
                       </button>
                     )}
                     {item.linkUrl && (
@@ -394,7 +394,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                   <div className="notification-card__metadata">
                     {item.metadata.farmName && (
                       <span className="notification-card__pill">
-                        Farm: <strong>{String(item.metadata.farmName)}</strong>
+                        {t("notificationsDashboard.farm")}<strong>{String(item.metadata.farmName)}</strong>
                       </span>
                     )}
                     {item.metadata.resolvedBy && (
@@ -402,22 +402,22 @@ export function NotificationsDashboardPage(): React.ReactElement {
                         className="notification-card__pill"
                         style={{ background: "#dcfce7", color: "#15803d" }}
                       >
-                        Audited by: <strong>{String(item.metadata.resolvedBy)}</strong>
+                        {t("notificationsDashboard.auditedBy")}<strong>{String(item.metadata.resolvedBy)}</strong>
                       </span>
                     )}
                     {item.metadata.remainingPending !== undefined && !isResolved && (
                       <span className="notification-card__pill">
-                        Pending remaining: <strong>{String(item.metadata.remainingPending)}</strong>
+                        {t("notificationsDashboard.pendingRemaining")}<strong>{String(item.metadata.remainingPending)}</strong>
                       </span>
                     )}
                     {item.metadata.newCount !== undefined && !isResolved && (
                       <span className="notification-card__pill">
-                        New check-ins: <strong>{String(item.metadata.newCount)}</strong>
+                        {t("notificationsDashboard.newCheckIns")}<strong>{String(item.metadata.newCount)}</strong>
                       </span>
                     )}
                     {item.metadata.backlogCount !== undefined && Number(item.metadata.backlogCount) > 0 && !isResolved && (
                       <span className="notification-card__pill">
-                        Prior backlog: <strong>{String(item.metadata.backlogCount)}</strong>
+                        {t("notificationsDashboard.priorBacklog")}<strong>{String(item.metadata.backlogCount)}</strong>
                       </span>
                     )}
                     {item.metadata.requestId && (
@@ -425,7 +425,7 @@ export function NotificationsDashboardPage(): React.ReactElement {
                         className="notification-card__pill"
                         style={{ background: "#fee2e2", color: "#991b1b" }}
                       >
-                        Req ID: <code>{String(item.metadata.requestId)}</code>
+                        {t("notificationsDashboard.reqId")}<code>{String(item.metadata.requestId)}</code>
                       </span>
                     )}
                   </div>

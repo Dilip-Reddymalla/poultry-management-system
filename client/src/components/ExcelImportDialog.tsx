@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiError } from "../api/client.js";
 import {
   downloadEmployeeTemplateUrl,
@@ -21,6 +22,7 @@ export function ExcelImportDialog({
   onClose,
   onSuccess,
 }: ExcelImportDialogProps): React.ReactElement {
+  const { t } = useTranslation();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -120,9 +122,9 @@ export function ExcelImportDialog({
           }}
         >
           <div>
-            <strong>Need formatted template?</strong>
+            <strong>{t("excelImport.needTemplate")}</strong>
             <div style={{ color: "#64748b", fontSize: 12 }}>
-              Download our sample Excel file with pre-configured headers.
+              {t("excelImport.templateHint")}
             </div>
           </div>
           <a
@@ -141,7 +143,7 @@ export function ExcelImportDialog({
               gap: 6,
             }}
           >
-            📥 Template
+            {t("excelImport.template")}
           </a>
         </div>
 
@@ -172,14 +174,16 @@ export function ExcelImportDialog({
                 <div>
                   <strong style={{ color: "#166534" }}>{selectedFile.name}</strong>
                   <div style={{ fontSize: 12, color: "#4b5563" }}>
-                    {(selectedFile.size / 1024).toFixed(1)} KB — Click to change file
+                    {t("excelImport.clickToChange", {
+                      size: (selectedFile.size / 1024).toFixed(1),
+                    })}
                   </div>
                 </div>
               ) : (
                 <div>
-                  <strong>Click to upload or drag & drop Excel sheet</strong>
+                  <strong>{t("excelImport.uploadPrompt")}</strong>
                   <div style={{ fontSize: 12, color: "#6b7280" }}>
-                    Supports .xlsx, .xls, and .csv files
+                    {t("excelImport.supportedExts")}
                   </div>
                 </div>
               )}
@@ -187,7 +191,7 @@ export function ExcelImportDialog({
 
             <div className="dialog__footer">
               <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
-                Cancel
+                {t("common.cancel")}
               </Button>
               <Button
                 type="submit"
@@ -212,16 +216,16 @@ export function ExcelImportDialog({
               }}
             >
               <h4 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>
-                Import Results Summary
+                {t("excelImport.importResults")}
               </h4>
               <div style={{ marginTop: 8, fontSize: 14 }}>
-                <div>• Total Rows Processed: <strong>{summary.totalCount}</strong></div>
+                <div>{t("excelImport.totalProcessed")} <strong>{summary.totalCount}</strong></div>
                 <div style={{ color: "#166534" }}>
-                  • Successfully Added: <strong>{summary.addedCount}</strong>
+                  {t("excelImport.successfullyAdded")} <strong>{summary.addedCount}</strong>
                 </div>
                 {summary.failedCount > 0 && (
                   <div style={{ color: "#dc2626" }}>
-                    • Failed Rows: <strong>{summary.failedCount}</strong>
+                    {t("excelImport.failedRows")} <strong>{summary.failedCount}</strong>
                   </div>
                 )}
               </div>
@@ -238,10 +242,12 @@ export function ExcelImportDialog({
                 }}
               >
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>
-                  ⚠️ {summary.failedCount} row(s) could not be imported due to validation errors.
+                  {t("excelImport.failedValidation", { count: summary.failedCount })}
                 </div>
                 <p style={{ fontSize: 13, margin: "0 0 10px 0" }}>
-                  Click below to download an Excel sheet containing only the failed rows with the exact <strong>Error Reason</strong> for each row.
+                  {t("excelImport.downloadFailedIntro")}{" "}
+                  <strong>{t("excelImport.errorReason")}</strong>{" "}
+                  {t("excelImport.forEachRow")}
                 </p>
                 <Button
                   type="button"
@@ -249,14 +255,14 @@ export function ExcelImportDialog({
                   onClick={downloadFailedExcel}
                   style={{ background: "#dc2626", borderColor: "#dc2626" }}
                 >
-                  📥 Download Failed Rows Excel ({summary.failedCount})
+                  {t("excelImport.downloadFailedRows", { count: summary.failedCount })}
                 </Button>
               </div>
             )}
 
             <div className="dialog__footer">
               <Button type="button" variant="primary" onClick={onClose}>
-                Done
+                {t("excelImport.done")}
               </Button>
             </div>
           </div>

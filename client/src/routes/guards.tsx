@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 import { useAuth } from "../auth/use-auth.js";
@@ -6,10 +7,11 @@ import { PageHeader } from "../layout/PageHeader.js";
 
 /** The one place the app waits for the session answer from `/auth/me`. */
 function SessionSplash(): React.ReactElement {
+  const { t } = useTranslation();
   return (
     <div className="splash">
       <span className="spinner spinner--lg" role="status">
-        <span className="visually-hidden">Checking your session</span>
+        <span className="visually-hidden">{t("common.sessionChecking")}</span>
       </span>
     </div>
   );

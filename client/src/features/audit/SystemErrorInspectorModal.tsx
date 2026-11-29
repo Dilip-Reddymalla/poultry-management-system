@@ -120,7 +120,7 @@ export function SystemErrorInspectorModal({
                     flexShrink: 0,
                   }}
                 >
-                  HTTP {errorItem.statusCode}
+                  {t("systemErrorInspector.http", { code: errorItem.statusCode })}
                 </span>
                 <span
                   style={{

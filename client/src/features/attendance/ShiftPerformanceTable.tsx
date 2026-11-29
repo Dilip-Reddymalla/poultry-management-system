@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Shift } from "../../api/types.js";
 import { Panel } from "../../components/ui.js";
 import { SHIFT_CONFIG, type ShiftSummaryData } from "./attendance-dashboard-types.js";
@@ -14,6 +15,7 @@ export function ShiftPerformanceTable({
   onShiftSelect: (shift: Shift | "") => void;
   isMobile?: boolean;
 }): React.ReactElement {
+  const { t } = useTranslation();
   const resolvedIsMobile = useIsMobile();
   const isMobile = isMobileProp ?? resolvedIsMobile;
 
@@ -29,7 +31,7 @@ export function ShiftPerformanceTable({
             style={{ fontSize: "0.8rem", padding: "0.2rem 0.5rem" }}
             onClick={() => onShiftSelect("")}
           >
-            Show All Shifts ✕
+            {t("shiftPerformance.showAllShifts")}
           </button>
         ) : null
       }
@@ -65,7 +67,7 @@ export function ShiftPerformanceTable({
                   </span>
                   {isSelected && (
                     <span style={{ fontSize: "0.62rem", background: meta.color, color: "#fff", padding: "1px 4px", borderRadius: "4px" }}>
-                      Active
+                      {t("shiftPerformance.active")}
                     </span>
                   )}
                 </div>
@@ -81,7 +83,7 @@ export function ShiftPerformanceTable({
                 </div>
                 {s.absent > 0 && (
                   <span style={{ fontSize: "0.68rem", color: "var(--rust)", fontWeight: 600 }}>
-                    {s.absent} absent
+                    {t("shiftPerformance.absent", { count: s.absent })}
                   </span>
                 )}
               </div>
@@ -93,12 +95,12 @@ export function ShiftPerformanceTable({
         <table className="table" style={{ fontSize: "0.85rem" }}>
           <thead>
             <tr>
-              <th scope="col">Shift</th>
-              <th scope="col" style={{ textAlign: "center" }}>Total</th>
-              <th scope="col" style={{ textAlign: "center" }}>Present</th>
-              <th scope="col" style={{ textAlign: "center" }}>Absent</th>
-              <th scope="col" style={{ textAlign: "center" }}>Turnout</th>
-              <th scope="col" style={{ textAlign: "right" }}>Scope</th>
+              <th scope="col">{t("shiftPerformance.columnShift")}</th>
+              <th scope="col" style={{ textAlign: "center" }}>{t("shiftPerformance.columnTotal")}</th>
+              <th scope="col" style={{ textAlign: "center" }}>{t("shiftPerformance.columnPresent")}</th>
+              <th scope="col" style={{ textAlign: "center" }}>{t("shiftPerformance.columnAbsent")}</th>
+              <th scope="col" style={{ textAlign: "center" }}>{t("shiftPerformance.columnTurnout")}</th>
+              <th scope="col" style={{ textAlign: "right" }}>{t("shiftPerformance.columnScope")}</th>
             </tr>
           </thead>
           <tbody>

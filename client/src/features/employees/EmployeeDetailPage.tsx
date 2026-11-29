@@ -306,7 +306,7 @@ export function EmployeeDetailPage(): React.ReactElement {
                   setProvisioning(true);
                 }}
               >
-                Create login
+                {t("employeeDetail.createLogin")}
               </Button>
             ) : record.hasUser && can("user:update-role") ? (
               <Button
@@ -315,7 +315,7 @@ export function EmployeeDetailPage(): React.ReactElement {
                   setChangingRole(true);
                 }}
               >
-                Change role
+                {t("employeeDetail.changeRole")}
               </Button>
             ) : null
           }
@@ -323,17 +323,17 @@ export function EmployeeDetailPage(): React.ReactElement {
           {record.hasUser ? (
             <div className="stack" style={{ gap: "0.5rem" }}>
               <p className="panel__text">
-                This employee has a login and can sign in with their email or the phone number on the record.
+                {t("employeeDetail.hasLoginDesc")}
               </p>
               <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", fontSize: "0.9rem", marginTop: "0.25rem" }}>
                 {record.user?.email ? (
                   <div>
-                    <span style={{ color: "var(--color-muted, #64748b)" }}>Email: </span>
+                    <span style={{ color: "var(--color-muted, #64748b)" }}>{t("employeeDetail.email")}</span>
                     <strong className="numeric">{record.user.email}</strong>
                   </div>
                 ) : null}
                 <div>
-                  <span style={{ color: "var(--color-muted, #64748b)" }}>Assigned Role: </span>
+                  <span style={{ color: "var(--color-muted, #64748b)" }}>{t("employeeDetail.assignedRole")}</span>
                   <strong style={{ color: "var(--color-primary-700, #1d4ed8)" }}>
                     {record.user?.roles?.[0]?.name ?? "Configured"}
                   </strong>
@@ -342,7 +342,7 @@ export function EmployeeDetailPage(): React.ReactElement {
             </div>
           ) : (
             <p className="panel__text">
-              No login yet. Without one they cannot sign in to the app.
+              {t("employeeDetail.noLoginYet")}
             </p>
           )}
         </Panel>

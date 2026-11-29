@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 
 import { useAuth } from "../../auth/use-auth.js";
 import { PageHeader } from "../../layout/PageHeader.js";
@@ -213,14 +213,14 @@ export function AttendanceReportPage(): React.ReactElement {
             className={`att-report__pill-btn ${isToday ? "att-report__pill-btn--active" : ""}`}
             onClick={() => setQuickDate(0)}
           >
-            Today
+            {t("attendanceReport.today")}
           </button>
           <button
             type="button"
             className={`att-report__pill-btn ${isYesterday ? "att-report__pill-btn--active" : ""}`}
             onClick={() => setQuickDate(1)}
           >
-            Yesterday
+            {t("attendanceReport.yesterday")}
           </button>
           <button
             type="button"
@@ -235,7 +235,7 @@ export function AttendanceReportPage(): React.ReactElement {
         <div className="att-report__controls-grid">
           {/* Date Picker */}
           <div className="field">
-            <label className="field__label">Report Date</label>
+            <label className="field__label">{t("attendanceReport.reportDate")}</label>
             <input
               type="date"
               className="input"
@@ -247,13 +247,13 @@ export function AttendanceReportPage(): React.ReactElement {
           {/* Company Picker (System Admin Only) */}
           {isSystemAdmin && (
             <div className="field">
-              <label className="field__label">Company Scope</label>
+              <label className="field__label">{t("attendanceReport.companyScope")}</label>
               <select
                 className="input att-report__select"
                 value={selectedCompanyId}
                 onChange={(e) => setSelectedCompanyId(e.target.value)}
               >
-                <option value="">All Companies</option>
+                <option value="">{t("attendanceReport.allCompanies")}</option>
                 {companiesRes.data?.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
@@ -265,7 +265,7 @@ export function AttendanceReportPage(): React.ReactElement {
 
           {/* Farm Picker */}
           <div className="field">
-            <label className="field__label">Target Farm</label>
+            <label className="field__label">{t("attendanceReport.targetFarm")}</label>
             <select
               className="input att-report__select"
               value={selectedFarmId}
@@ -277,7 +277,7 @@ export function AttendanceReportPage(): React.ReactElement {
                 }
               }}
             >
-              <option value="">All Farms</option>
+              <option value="">{t("common.allFarms")}</option>
               {farmsRes.data?.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.code} - {f.name}
@@ -288,16 +288,16 @@ export function AttendanceReportPage(): React.ReactElement {
 
           {/* Shift Picker */}
           <div className="field">
-            <label className="field__label">Shift Window</label>
+            <label className="field__label">{t("attendanceReport.shiftWindow")}</label>
             <select
               className="input att-report__select"
               value={selectedShift}
               onChange={(e) => setSelectedShift(e.target.value as Shift | "")}
             >
-              <option value="">All Shifts</option>
+              <option value="">{t("attendance.allShifts")}</option>
               {SHIFTS.map((s) => (
                 <option key={s} value={s}>
-                  {SHIFT_CONFIG[s].label} Shift
+                  {t("attendanceReport.shiftOption", { shift: SHIFT_CONFIG[s].label })}
                 </option>
               ))}
             </select>
@@ -308,7 +308,7 @@ export function AttendanceReportPage(): React.ReactElement {
       {reportRes.loading && (
         <Panel>
           <div style={{ padding: "2.5rem", textAlign: "center" }}>
-            <span className="eyebrow">Aggregating attendance metrics across farms...</span>
+            <span className="eyebrow">{t("attendanceReport.aggregating")}</span>
           </div>
         </Panel>
       )}
@@ -325,46 +325,52 @@ export function AttendanceReportPage(): React.ReactElement {
           {/* ── Executive KPIs Grid ─────────────────────────────────────────── */}
           <div className="att-report__kpi-overview">
             <div className="att-report__kpi-card att-report__kpi-card--rate">
-              <p className="kpi__label eyebrow">Overall Attendance Rate</p>
+              <p className="kpi__label eyebrow">{t("attendanceReport.overallAttendanceRate")}</p>
               <p className="att-report__kpi-rate-large numeric">
                 {report.overview.overallAttendanceRate}%
               </p>
               <p className="kpi__detail">
-                {report.overview.totalPresent} of {report.overview.totalWorkforce} Workforce Present
+                {t("attendanceReport.workforcePresent", {
+                  present: report.overview.totalPresent,
+                  total: report.overview.totalWorkforce,
+                })}
               </p>
             </div>
 
             <div className="att-report__kpi-card att-report__kpi-card--present">
-              <p className="kpi__label eyebrow">Present Workforce</p>
+              <p className="kpi__label eyebrow">{t("attendanceReport.presentWorkforce")}</p>
               <p className="kpi__value numeric">{report.overview.totalPresent}</p>
-              <p className="kpi__detail">Active on site across sheds</p>
+              <p className="kpi__detail">{t("attendanceReport.activeOnSite")}</p>
             </div>
 
             <div className="att-report__kpi-card att-report__kpi-card--absent">
-              <p className="kpi__label eyebrow">Absent / Leave</p>
+              <p className="kpi__label eyebrow">{t("attendanceReport.absentLeave")}</p>
               <p className="kpi__value numeric">
                 {report.overview.totalAbsent + report.overview.totalLeave}
               </p>
               <p className="kpi__detail">
-                {report.overview.totalAbsent} absent · {report.overview.totalLeave} on leave
+                {t("attendanceReport.absentLeaveDetail", {
+                  absent: report.overview.totalAbsent,
+                  leave: report.overview.totalLeave,
+                })}
               </p>
             </div>
 
             <div className="att-report__kpi-card att-report__kpi-card--unmarked">
-              <p className="kpi__label eyebrow">Unmarked</p>
+              <p className="kpi__label eyebrow">{t("attendanceReport.unmarked")}</p>
               <p className="kpi__value numeric">{report.overview.totalUnmarked}</p>
-              <p className="kpi__detail">Pending shift punch-in</p>
+              <p className="kpi__detail">{t("attendanceReport.pendingPunchIn")}</p>
             </div>
 
             {report.overview.totalPendingApprovals > 0 && (
               <div className="att-report__kpi-card att-report__kpi-card--pending">
                 <p className="kpi__label eyebrow" style={{ color: "var(--clay)" }}>
-                  Pending Approval
+                  {t("attendanceReport.pendingApproval")}
                 </p>
                 <p className="kpi__value numeric" style={{ color: "var(--clay)" }}>
                   {report.overview.totalPendingApprovals}
                 </p>
-                <p className="kpi__detail">Requires manager sign-off</p>
+                <p className="kpi__detail">{t("attendanceReport.requiresSignoff")}</p>
               </div>
             )}
           </div>
@@ -375,10 +381,10 @@ export function AttendanceReportPage(): React.ReactElement {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                 <div>
                   <h3 style={{ fontSize: "var(--step-0)", fontWeight: 600 }}>
-                    7-Day Attendance Trend Analysis
+                    {t("attendanceReport.trendTitle")}
                   </h3>
                   <p className="kpi__detail" style={{ fontSize: "var(--step--1)" }}>
-                    Daily company-wide workforce turnout leading up to {selectedDate}. Tap any day to inspect.
+                    {t("attendanceReport.trendDescription", { date: selectedDate })}
                   </p>
                 </div>
               </div>
@@ -395,9 +401,13 @@ export function AttendanceReportPage(): React.ReactElement {
                         key={trend.date}
                         className={`att-report__trend-column ${isSelected ? "att-report__trend-column--selected" : ""}`}
                         onClick={() => setDate(trend.date)}
-                        title={`${trend.date}: ${trend.attendanceRate}% (${trend.present} Present)`}
+                        title={t("attendanceReport.trendBarTitle", {
+                          date: trend.date,
+                          rate: trend.attendanceRate,
+                          present: trend.present,
+                        })}
                       >
-                        <span className="att-report__trend-badge">Active</span>
+                        <span className="att-report__trend-badge">{t("common.active")}</span>
                         <span
                           className="att-report__trend-rate numeric"
                           style={{ color: isSelected ? "var(--moss)" : tier.color }}
@@ -438,56 +448,56 @@ export function AttendanceReportPage(): React.ReactElement {
                 <div className="att-report__comparison-header">
                   <div>
                     <h3 className="att-report__section-title">
-                      Cross-Farm Attendance Comparison & Difference
+                      {t("attendanceReport.comparisonTitle")}
                     </h3>
                     <p className="kpi__detail" style={{ fontSize: "var(--step--1)" }}>
-                      Comparative analysis across {farms.length} farms with distinct color mapping, delta variance, and benchmark indicators.
+                      {t("attendanceReport.comparisonDescription", { count: farms.length })}
                     </p>
                   </div>
                   <span className="att-report__comparison-count eyebrow">
-                    {farms.length} Farms Analyzed
+                    {t("attendanceReport.farmsAnalyzed", { count: farms.length })}
                   </span>
                 </div>
 
                 {/* KPI Summary Strip for Farm Differences */}
                 <div className="att-report__diff-kpi-strip">
                   <div className="att-report__diff-kpi-card">
-                    <span className="att-report__diff-kpi-label">Performance Gap</span>
+                    <span className="att-report__diff-kpi-label">{t("attendanceReport.performanceGap")}</span>
                     <span className="att-report__diff-kpi-value numeric" style={{ color: spreadGap > 20 ? "var(--rust)" : "var(--ink)" }}>
                       {spreadGap}%
                     </span>
                     <span className="att-report__diff-kpi-sub">
-                      Between top and lowest farm
+                      {t("attendanceReport.betweenTopLowest")}
                     </span>
                   </div>
 
                   <div className="att-report__diff-kpi-card">
-                    <span className="att-report__diff-kpi-label">Top Performer</span>
+                    <span className="att-report__diff-kpi-label">{t("attendanceReport.topPerformer")}</span>
                     <span className="att-report__diff-kpi-value numeric" style={{ color: "#10b981" }}>
                       {topFarm.attendanceRate}%
                     </span>
                     <span className="att-report__diff-kpi-sub" title={topFarm.farmName}>
-                      {topFarm.farmCode} • {topFarm.farmName}
+                      {t("attendanceReport.farmCodeName", { code: topFarm.farmCode, name: topFarm.farmName })}
                     </span>
                   </div>
 
                   <div className="att-report__diff-kpi-card">
-                    <span className="att-report__diff-kpi-label">Lowest Performer</span>
+                    <span className="att-report__diff-kpi-label">{t("attendanceReport.lowestPerformer")}</span>
                     <span className="att-report__diff-kpi-value numeric" style={{ color: "#f43f5e" }}>
                       {lowestFarm.attendanceRate}%
                     </span>
                     <span className="att-report__diff-kpi-sub" title={lowestFarm.farmName}>
-                      {lowestFarm.farmCode} • {lowestFarm.farmName} (-{spreadGap}%)
+                      {t("attendanceReport.lowestFarmDetail", { code: lowestFarm.farmCode, name: lowestFarm.farmName, gap: spreadGap })}
                     </span>
                   </div>
 
                   <div className="att-report__diff-kpi-card">
-                    <span className="att-report__diff-kpi-label">Company Avg Benchmark</span>
+                    <span className="att-report__diff-kpi-label">{t("attendanceReport.companyAvgBenchmark")}</span>
                     <span className="att-report__diff-kpi-value numeric">
                       {avgRate}%
                     </span>
                     <span className="att-report__diff-kpi-sub">
-                      {aboveAvgCount} of {farms.length} farms above avg
+                      {t("attendanceReport.farmsAboveAvg", { count: aboveAvgCount, total: farms.length })}
                     </span>
                   </div>
                 </div>
@@ -497,14 +507,14 @@ export function AttendanceReportPage(): React.ReactElement {
                   <div className="att-report__chart-title-row">
                     <div>
                       <h4 className="att-report__chart-title">
-                        {comparisonGraphMode === "rate" && "Cross-Farm Turnout Rate Comparison"}
-                        {comparisonGraphMode === "delta" && "Attendance Deviation from Company Average (±%)"}
-                        {comparisonGraphMode === "workforce" && "Staff Volume & Turnout Breakdown by Farm"}
+                        {comparisonGraphMode === "rate" && t("attendanceReport.modeRateTitle")}
+                        {comparisonGraphMode === "delta" && t("attendanceReport.modeDeltaTitle")}
+                        {comparisonGraphMode === "workforce" && t("attendanceReport.modeWorkforceTitle")}
                       </h4>
                       <p className="kpi__detail" style={{ fontSize: "0.72rem" }}>
-                        {comparisonGraphMode === "rate" && `Comparing all ${farms.length} farms against Company Average benchmark (${avgRate}%).`}
-                        {comparisonGraphMode === "delta" && `Visualizing performance variance above and below the ${avgRate}% average baseline.`}
-                        {comparisonGraphMode === "workforce" && `Workforce turnout volume: Present headcount vs total registered workers.`}
+                        {comparisonGraphMode === "rate" && t("attendanceReport.modeRateDesc", { count: farms.length, rate: avgRate })}
+                        {comparisonGraphMode === "delta" && t("attendanceReport.modeDeltaDesc", { rate: avgRate })}
+                        {comparisonGraphMode === "workforce" && t("attendanceReport.modeWorkforceDesc")}
                       </p>
                     </div>
 
@@ -515,21 +525,21 @@ export function AttendanceReportPage(): React.ReactElement {
                         className={`att-report__graph-tab-btn ${comparisonGraphMode === "rate" ? "att-report__graph-tab-btn--active" : ""}`}
                         onClick={() => setComparisonGraphMode("rate")}
                       >
-                        📊 Turnout %
+                        {t("attendanceReport.tabTurnout")}
                       </button>
                       <button
                         type="button"
                         className={`att-report__graph-tab-btn ${comparisonGraphMode === "delta" ? "att-report__graph-tab-btn--active" : ""}`}
                         onClick={() => setComparisonGraphMode("delta")}
                       >
-                        📉 Variance (±%)
+                        {t("attendanceReport.tabVariance")}
                       </button>
                       <button
                         type="button"
                         className={`att-report__graph-tab-btn ${comparisonGraphMode === "workforce" ? "att-report__graph-tab-btn--active" : ""}`}
                         onClick={() => setComparisonGraphMode("workforce")}
                       >
-                        👥 Workforce
+                        {t("attendanceReport.tabWorkforce")}
                       </button>
                     </div>
                   </div>
@@ -558,9 +568,9 @@ export function AttendanceReportPage(): React.ReactElement {
                       <div
                         className="att-report__chart-benchmark-line"
                         style={{ bottom: `${Math.min(96, Math.max(4, avgRate))}%` }}
-                        title={`Company Average: ${avgRate}%`}
+                        title={t("attendanceReport.chartBenchmarkTitle", { rate: avgRate })}
                       >
-                        <span className="att-report__chart-benchmark-tag">Avg {avgRate}%</span>
+                        <span className="att-report__chart-benchmark-tag">{t("attendanceReport.benchmarkTag", { rate: avgRate })}</span>
                       </div>
 
                       {/* Side-by-side multi-color bars */}
@@ -574,7 +584,14 @@ export function AttendanceReportPage(): React.ReactElement {
                             <div
                               key={fc.farmId}
                               className="att-report__chart-bar-col"
-                              title={`${fc.farmName} (${fc.farmCode}): ${fc.attendanceRate}% turnout (${fc.presentCount}/${fc.totalWorkforce} present). Delta vs avg: ${fc.deltaFromAvg >= 0 ? "+" : ""}${fc.deltaFromAvg}%`}
+                              title={t("attendanceReport.barTitle", {
+                                name: fc.farmName,
+                                code: fc.farmCode,
+                                rate: fc.attendanceRate,
+                                present: fc.presentCount,
+                                total: fc.totalWorkforce,
+                                delta: `${fc.deltaFromAvg >= 0 ? "+" : ""}${fc.deltaFromAvg}`,
+                              })}
                             >
                               <span className="att-report__chart-rate-label numeric">
                                 {fc.attendanceRate}%
@@ -604,7 +621,7 @@ export function AttendanceReportPage(): React.ReactElement {
                                   borderColor: palette.border,
                                   backgroundColor: palette.bg,
                                 }}
-                                title={`Go to ${fc.farmName} Dashboard`}
+                                title={t("attendanceReport.goToDashboard", { name: fc.farmName })}
                               >
                                 {fc.farmCode}
                               </Link>
@@ -623,13 +640,13 @@ export function AttendanceReportPage(): React.ReactElement {
                       <div className="att-report__chart-stage att-report__chart-stage--diverging">
                         {/* Center Zero Line (Average benchmark) */}
                         <div className="att-report__chart-zero-line">
-                          <span className="att-report__chart-zero-tag">Company Avg Baseline (0% diff)</span>
+                          <span className="att-report__chart-zero-tag">{t("attendanceReport.companyAvgBaseline")}</span>
                         </div>
 
                         {/* Top (+max) and Bottom (-max) guideline labels */}
                         <div className="att-report__chart-y-axis">
                           <span>+{maxAbsDelta}%</span>
-                          <span style={{ color: "var(--moss)", fontWeight: 700 }}>Avg</span>
+                          <span style={{ color: "var(--moss)", fontWeight: 700 }}>{t("attendanceReport.avgShort")}</span>
                           <span>-{maxAbsDelta}%</span>
                         </div>
 
@@ -643,7 +660,11 @@ export function AttendanceReportPage(): React.ReactElement {
                               <div
                                 key={fc.farmId}
                                 className="att-report__chart-diverge-col"
-                                title={`${fc.farmName}: ${fc.deltaFromAvg >= 0 ? "+" : ""}${fc.deltaFromAvg}% difference from company average (${avgRate}%)`}
+                                title={t("attendanceReport.divergeTitle", {
+                                  name: fc.farmName,
+                                  delta: `${fc.deltaFromAvg >= 0 ? "+" : ""}${fc.deltaFromAvg}`,
+                                  rate: avgRate,
+                                })}
                               >
                                 {isPositive && (
                                   <span className="att-report__diverge-val att-report__diverge-val--pos numeric">
@@ -728,7 +749,12 @@ export function AttendanceReportPage(): React.ReactElement {
                               <div
                                 key={fc.farmId}
                                 className="att-report__chart-bar-col"
-                                title={`${fc.farmName}: ${fc.presentCount} present, ${fc.absentCount} absent out of ${fc.totalWorkforce} staff`}
+                                title={t("attendanceReport.workforceBarTitle", {
+                                  name: fc.farmName,
+                                  present: fc.presentCount,
+                                  absent: fc.absentCount,
+                                  total: fc.totalWorkforce,
+                                })}
                               >
                                 <span className="att-report__chart-rate-label numeric">
                                   {fc.presentCount}/{fc.totalWorkforce}
@@ -742,7 +768,7 @@ export function AttendanceReportPage(): React.ReactElement {
                                     <div
                                       className="att-report__stacked-segment att-report__stacked-segment--absent"
                                       style={{ height: `${absentRatio * 100}%` }}
-                                      title={`Absent: ${fc.absentCount}`}
+                                      title={t("attendanceReport.stackedAbsentTitle", { count: fc.absentCount })}
                                     />
                                     <div
                                       className="att-report__stacked-segment"
@@ -750,7 +776,7 @@ export function AttendanceReportPage(): React.ReactElement {
                                         height: `${presentRatio * 100}%`,
                                         background: palette.bar,
                                       }}
-                                      title={`Present: ${fc.presentCount}`}
+                                      title={t("attendanceReport.stackedPresentTitle", { count: fc.presentCount })}
                                     />
                                   </div>
                                 </div>
@@ -825,14 +851,14 @@ export function AttendanceReportPage(): React.ReactElement {
                                 {fc.farmName}
                               </Link>
                               {fc.isBest && (
-                                <span className="att-report__crown-badge">★ Top</span>
+                                <span className="att-report__crown-badge">{t("attendanceReport.topBadge")}</span>
                               )}
                               {fc.isWorst && (
-                                <span className="att-report__trail-badge">▼ Lowest</span>
+                                <span className="att-report__trail-badge">{t("attendanceReport.lowestBadge")}</span>
                               )}
                             </div>
                             <span className="att-report__comparison-meta">
-                              {fc.presentCount}/{fc.totalWorkforce} present • {fc.totalWorkforce} staff
+                              {t("attendanceReport.farmMeta", { present: fc.presentCount, workforce: fc.totalWorkforce })}
                             </span>
                           </div>
 
@@ -849,7 +875,7 @@ export function AttendanceReportPage(): React.ReactElement {
                             <div
                               className="att-report__comparison-avg-marker"
                               style={{ left: `${avgMarkerPos}%` }}
-                              title={`Avg Benchmark: ${avgRate}%`}
+                              title={t("attendanceReport.avgMarkerTitle", { rate: avgRate })}
                             />
                           </div>
                         </div>
@@ -862,11 +888,11 @@ export function AttendanceReportPage(): React.ReactElement {
                           <span
                             className={`att-report__comparison-delta numeric ${deltaPositive ? "att-report__comparison-delta--up" : "att-report__comparison-delta--down"}`}
                           >
-                            {deltaPositive ? "▲ +" : "▼ "}{fc.deltaFromAvg}% vs avg
+                            {t("attendanceReport.deltaVsAvg", { delta: `${deltaPositive ? "▲ +" : "▼ "}${fc.deltaFromAvg}` })}
                           </span>
                           {idx > 0 && (
                             <span className="att-report__comparison-delta-top numeric">
-                              -{deltaFromTop}% vs #1
+                              {t("attendanceReport.deltaVsFirst", { delta: deltaFromTop })}
                             </span>
                           )}
                         </div>
@@ -881,11 +907,19 @@ export function AttendanceReportPage(): React.ReactElement {
                   <span className="kpi__detail">
                     {farms.length === 2 ? (
                       <>
-                        <strong>{topFarm.farmName}</strong> leads <strong>{lowestFarm.farmName}</strong> by <strong>{spreadGap}%</strong> turnout ({topFarm.presentCount} present vs {lowestFarm.presentCount} present).
+                        <Trans i18nKey="attendanceReport.legendTwo" values={{ leader: topFarm.farmName, trailer: lowestFarm.farmName, gap: spreadGap, presentTop: topFarm.presentCount, presentBottom: lowestFarm.presentCount }}>
+                          <strong />
+                          <strong />
+                          <strong />
+                        </Trans>
                       </>
                     ) : (
                       <>
-                        Spread: <strong>{spreadGap}%</strong> gap between leader <strong>{topFarm.farmName}</strong> ({topFarm.attendanceRate}%) and <strong>{lowestFarm.farmName}</strong> ({lowestFarm.attendanceRate}%). {aboveAvgCount} of {farms.length} farms exceed the company average ({avgRate}%).
+                        <Trans i18nKey="attendanceReport.legendMany" values={{ leader: topFarm.farmName, trailer: lowestFarm.farmName, gap: spreadGap, leaderRate: topFarm.attendanceRate, trailerRate: lowestFarm.attendanceRate, aboveAvg: aboveAvgCount, total: farms.length, avg: avgRate }}>
+                          <strong />
+                          <strong />
+                          <strong />
+                        </Trans>
                       </>
                     )}
                   </span>
@@ -898,15 +932,15 @@ export function AttendanceReportPage(): React.ReactElement {
           <div>
             <div style={{ marginBottom: "var(--space-3)" }}>
               <h3 style={{ fontSize: "var(--step-1)", fontWeight: 600 }}>
-                Farms ({report.farms.length})
+                {t("attendanceReport.farmsCount", { count: report.farms.length })}
               </h3>
             </div>
 
             {report.farms.length === 0 ? (
               <Panel>
                 <EmptyState
-                  title="No matching farms"
-                  description="Try another filter."
+                  title={t("attendanceReport.noMatchingFarms")}
+                  description={t("attendanceReport.tryAnotherFilter")}
                 />
               </Panel>
             ) : (
@@ -927,14 +961,14 @@ export function AttendanceReportPage(): React.ReactElement {
                               to={farmDashboardUrl}
                               className="att-report__farm-link"
                               onClick={() => setLastSelectedFarmId(farm.farmId)}
-                              title={`Open detailed attendance dashboard for ${farm.farmName}`}
+                              title={t("attendanceReport.openDashboardDetail", { name: farm.farmName })}
                             >
-                              {farm.farmName} ↗
+                              {t("attendanceReport.farmLink", { name: farm.farmName })}
                             </Link>
                           </div>
                           {isSystemAdmin && (
                             <p className="kpi__detail" style={{ marginTop: "2px" }}>
-                              Company: <strong>{farm.companyName}</strong>
+                              {t("attendanceReport.companyColon")} <strong>{farm.companyName}</strong>
                             </p>
                           )}
                         </div>
@@ -952,30 +986,30 @@ export function AttendanceReportPage(): React.ReactElement {
                           >
                             {farm.attendanceRate}%
                           </span>
-                          <p className="eyebrow" style={{ marginTop: "2px" }}>Rate</p>
+                          <p className="eyebrow" style={{ marginTop: "2px" }}>{t("attendance.kpi.rate")}</p>
                         </div>
                       </div>
 
                       {/* Headcount Breakdown Grid */}
                       <div className="att-report__headcount-row">
                         <div className="att-report__hc-item">
-                          <span className="eyebrow">Workforce</span>
+                          <span className="eyebrow">{t("attendanceReport.workforce")}</span>
                           <span className="att-report__hc-num numeric">{farm.totalWorkforce}</span>
                         </div>
                         <div className="att-report__hc-item">
-                          <span className="eyebrow" style={{ color: "var(--moss)" }}>Present</span>
+                          <span className="eyebrow" style={{ color: "var(--moss)" }}>{t("status.present")}</span>
                           <span className="att-report__hc-num numeric" style={{ color: "var(--moss)" }}>
                             {farm.presentCount}
                           </span>
                         </div>
                         <div className="att-report__hc-item">
-                          <span className="eyebrow" style={{ color: "var(--rust)" }}>Absent</span>
+                          <span className="eyebrow" style={{ color: "var(--rust)" }}>{t("status.absent")}</span>
                           <span className="att-report__hc-num numeric" style={{ color: "var(--rust)" }}>
                             {farm.absentCount}
                           </span>
                         </div>
                         <div className="att-report__hc-item">
-                          <span className="eyebrow" style={{ color: "var(--clay)" }}>Leave/Half</span>
+                          <span className="eyebrow" style={{ color: "var(--clay)" }}>{t("attendanceReport.leaveHalf")}</span>
                           <span className="att-report__hc-num numeric" style={{ color: "var(--clay)" }}>
                             {farm.halfDayCount + farm.leaveCount}
                           </span>
@@ -989,11 +1023,11 @@ export function AttendanceReportPage(): React.ReactElement {
                           className="linkbutton"
                           onClick={() => toggleFarmExpanded(farm.farmId)}
                         >
-                          {isExpanded ? "▾ Hide Shift Details" : "▸ View Shift Details"}
+                          {isExpanded ? t("attendanceReport.hideShiftDetails") : t("attendanceReport.viewShiftDetails")}
                         </button>
 
                         <Link to={farmDashboardUrl} className="att-report__drill-link">
-                          Open Farm Dashboard →
+                          {t("attendanceReport.openFarmDashboard")}
                         </Link>
                       </div>
 
@@ -1009,9 +1043,9 @@ export function AttendanceReportPage(): React.ReactElement {
                                   <span>{cfg.label}</span>
                                 </div>
                                 <div style={{ display: "flex", justifyContent: "space-between", color: "var(--ink-soft)", fontSize: "var(--step--1)" }}>
-                                  <span>P: <strong style={{ color: "var(--moss)" }}>{sData.present}</strong></span>
-                                  <span>A: <strong style={{ color: "var(--rust)" }}>{sData.absent}</strong></span>
-                                  <span>H: {sData.halfDay}</span>
+                                  <span>{t("attendanceReport.presentAbbr")} <strong style={{ color: "var(--moss)" }}>{sData.present}</strong></span>
+                                  <span>{t("attendanceReport.absentAbbr")} <strong style={{ color: "var(--rust)" }}>{sData.absent}</strong></span>
+                                  <span>{t("attendanceReport.halfDayAbbr")} {sData.halfDay}</span>
                                 </div>
                               </div>
                             );

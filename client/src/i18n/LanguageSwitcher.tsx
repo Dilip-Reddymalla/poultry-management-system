@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useToast } from "../components/use-toast.js";
 
 const LANGUAGES = [
   { code: "en", label: "EN", title: "English" },
@@ -8,15 +9,19 @@ const LANGUAGES = [
 
 export function LanguageSwitcher(): React.ReactElement {
   const { i18n } = useTranslation();
+  const { notify } = useToast();
   const currentLang = i18n.language?.slice(0, 2) || "en";
 
-  const handleSelect = (code: string): void => {
-    i18n.changeLanguage(code);
+  const handleSelect = async (code: string): Promise<void> => {
+    // Change language first, then read the "saved" message from the new
+    // language so the toast appears in the language just chosen.
+    await i18n.changeLanguage(code);
     try {
       localStorage.setItem("i18nextLng", code);
     } catch {
       // ignore storage error if any
     }
+    notify("success", i18n.t("common.languageSaved"));
   };
 
   return (

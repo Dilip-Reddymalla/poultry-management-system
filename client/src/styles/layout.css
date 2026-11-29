@@ -446,6 +446,13 @@
     flex-wrap: wrap;
   }
 
+  /* Keep the topbar on one line on mobile/medium: the save-status chip is
+   * non-essential here (the offline queue still works and reports via other
+   * cues), so hide it. */
+  .topbar .savestate {
+    display: none;
+  }
+
   .content {
     padding: var(--space-5) var(--space-4) var(--space-6);
     padding-left: max(var(--space-4), env(safe-area-inset-left));

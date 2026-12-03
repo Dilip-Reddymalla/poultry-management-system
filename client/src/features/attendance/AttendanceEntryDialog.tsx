@@ -228,7 +228,7 @@ export function AttendanceEntryDialog({
       title={t("attendance.recordAttendance")}
       description={
         <span className="dialog__description-inline">
-          {t("attendance.entry.description")} <SpeakButton sentenceId="attendance.entry.intro" />
+          {t("attendance.entry.description")} <SpeakButton labelKey="attendance.entry.description" />
         </span>
       }
       onClose={onClose}

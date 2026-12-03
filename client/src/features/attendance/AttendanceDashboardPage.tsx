@@ -666,7 +666,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
             <div>
               <h1 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
                 {t("attendanceDashboard.commandTitle")}{" "}
-                <SpeakButton sentenceId="attendance.dashboard.intro" />
+                <SpeakButton labelKey="attendance.liveTitle" />
               </h1>
               <p className="muted" style={{ fontSize: "0.75rem", margin: 0 }}>{t("attendanceDashboard.commandSubtitle")}</p>
             </div>
@@ -760,7 +760,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
           eyebrow="Operations"
           title={
             <span className="page-header__title-inline">
-              {t("attendance.liveTitle")} <SpeakButton sentenceId="attendance.dashboard.intro" />
+              {t("attendance.liveTitle")} <SpeakButton labelKey="attendance.liveTitle" />
             </span>
           }
           actions={

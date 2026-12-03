@@ -382,7 +382,7 @@ export function AttendanceApprovalsPage(): React.ReactElement {
       <PageHeader
         title={
           <span className="page-header__title-inline">
-            {t("attendance.approvalsTitle")} <SpeakButton sentenceId="attendance.approvals.intro" />
+            {t("attendance.approvalsTitle")} <SpeakButton labelKey="attendance.approvalsTitle" />
           </span>
         }
       />

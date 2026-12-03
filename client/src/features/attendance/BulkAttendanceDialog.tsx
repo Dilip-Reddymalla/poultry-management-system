@@ -273,7 +273,7 @@ export function BulkAttendanceDialog({
       title={t("attendance.bulk.title")}
       description={
         <span className="dialog__description-inline">
-          {t("attendance.bulk.description")} <SpeakButton sentenceId="attendance.bulk.intro" />
+          {t("attendance.bulk.description")} <SpeakButton labelKey="attendance.bulk.description" />
         </span>
       }
       onClose={onClose}

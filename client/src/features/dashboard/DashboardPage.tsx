@@ -149,7 +149,7 @@ export function DashboardPage(): React.ReactElement {
           <div className="quick-action__text">
             <p className="eyebrow">{t("dashboard.quickActionEyebrow")}</p>
             <h2 className="quick-action__title">
-              {t("dashboard.quickActionTitle")} <SpeakButton sentenceId="dashboard.quickAction" />
+              {t("dashboard.quickActionTitle")} <SpeakButton labelKey="dashboard.quickActionTitle" />
             </h2>
           </div>
           <Button

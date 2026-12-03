@@ -162,7 +162,7 @@ export function OtpLoginPage(): React.ReactElement {
 
           {step.name === "phone" ? (
             <form onSubmit={handlePhoneSubmit} className="stack" noValidate>
-              <h1 className="signin__title">{t("auth.otpLogin.title")} <SpeakButton sentenceId="login.otp" /></h1>
+              <h1 className="signin__title">{t("auth.otpLogin.title")} <SpeakButton labelKey="auth.otpLogin.title" /></h1>
               <p className="signin__subtitle">
                 {t("auth.otpLogin.subtitle")}
               </p>

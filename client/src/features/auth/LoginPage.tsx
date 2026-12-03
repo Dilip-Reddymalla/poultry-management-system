@@ -113,7 +113,7 @@ export function LoginPage(): React.ReactElement {
         </div>
         <form className="signin__form" onSubmit={handleSubmit} noValidate>
           <AuthMethodTabs />
-          <h1 className="signin__title">{t("auth.login.title")} <SpeakButton sentenceId="login.intro" /></h1>
+          <h1 className="signin__title">{t("auth.login.title")} <SpeakButton labelKey="auth.login.title" /></h1>
           <p className="signin__subtitle">
             {t("auth.login.subtitle")}
           </p>

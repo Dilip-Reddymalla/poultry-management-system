@@ -302,7 +302,7 @@ export function AttendancePage({
         eyebrow={t("attendance.pageEyebrow")}
         title={
           <span className="page-header__title-inline">
-            {t("attendance.pageTitle")} <SpeakButton sentenceId="attendance.list.intro" />
+            {t("attendance.pageTitle")} <SpeakButton labelKey="attendance.pageTitle" />
           </span>
         }
         actions={

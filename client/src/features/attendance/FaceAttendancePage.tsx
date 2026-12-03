@@ -642,7 +642,7 @@ export function FaceAttendancePage(): React.ReactElement {
       <div style={styles.header}>
         <h1 style={styles.title}><Target size={20} style={{ verticalAlign: "middle", marginRight: 8 }} /> {t("attendance.faceAttendance")}</h1>
         <p style={styles.subtitle}>
-          {t("faceAttendance.subtitle")} <SpeakButton sentenceId="attendance.face.intro" />
+          {t("faceAttendance.subtitle")} <SpeakButton labelKey="attendance.face.page.subtitle" />
         </p>
       </div>
 

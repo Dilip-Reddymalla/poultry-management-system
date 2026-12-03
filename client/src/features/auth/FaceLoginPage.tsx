@@ -202,7 +202,7 @@ export function FaceLoginPage(): React.ReactElement {
             <LanguageSwitcher />
           </div>
 
-          <h1 className="signin__title"><Camera size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("auth.faceLogin.title")} <SpeakButton sentenceId="login.face" /></h1>
+          <h1 className="signin__title"><Camera size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("auth.faceLogin.title")} <SpeakButton labelKey="auth.faceLogin.title" /></h1>
 
           <OfflineNotice />
           <AuthMethodTabs />

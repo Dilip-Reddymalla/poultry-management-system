@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, BarChart3, Brain, Search, Turtle, type LucideIcon } from "lucide-react";
+import { SpeakButton } from "../../../components/SpeakButton.js";
 
 /* ─── Phase thresholds (ms) ─────────────────────────────────────────────── */
 const PHASE_EXTENDED  = 1500;   // show rotating messages + progress
@@ -244,7 +245,7 @@ export function FaceProcessingOverlay({
                 }}
               />
               <span style={{ color: "#e0e7ff", fontSize: mobile ? 11 : 13, fontWeight: 600 }}>
-                {t("attendance.face.processing.analyzing")}
+                {t("attendance.face.processing.analyzing")} <SpeakButton labelKey="attendance.face.processing.analyzing" />
               </span>
             </div>
           </>
@@ -295,7 +296,7 @@ export function FaceProcessingOverlay({
                   whiteSpace: "nowrap",
                 }}
               >
-                {t(step.textKey)}
+                {t(step.textKey)} <SpeakButton labelKey={step.textKey} />
               </span>
               <span style={{ display: "flex", gap: 3, marginLeft: 2 }}>
                 {[0, 1, 2].map((i) => (
@@ -363,7 +364,14 @@ export function FaceProcessingOverlay({
             <span style={{ color: "#fef3c7", fontSize: warnText, fontWeight: 600, lineHeight: 1.3 }}>
               {mobile
                 ? t("attendance.face.processing.slowMobile")
-                : t("attendance.face.processing.slowDesktop")}
+                : t("attendance.face.processing.slowDesktop")}{" "}
+              <SpeakButton
+                labelKey={
+                  mobile
+                    ? "attendance.face.processing.slowMobile"
+                    : "attendance.face.processing.slowDesktop"
+                }
+              />
             </span>
           </div>
         )}
@@ -392,10 +400,18 @@ export function FaceProcessingOverlay({
               <span style={{ color: "#fecaca", fontSize: warnText, fontWeight: 600, display: "block", lineHeight: 1.3 }}>
                 {mobile
                   ? t("attendance.face.processing.verySlowMobile")
-                  : t("attendance.face.processing.verySlowDesktop")}
+                  : t("attendance.face.processing.verySlowDesktop")}{" "}
+                <SpeakButton
+                  labelKey={
+                    mobile
+                      ? "attendance.face.processing.verySlowMobile"
+                      : "attendance.face.processing.verySlowDesktop"
+                  }
+                />
               </span>
               <span style={{ color: "#fca5a5", fontSize: warnSubText, fontWeight: 500, lineHeight: 1.3 }}>
-                {t("attendance.face.processing.checkInternet")}
+                {t("attendance.face.processing.checkInternet")}{" "}
+                <SpeakButton labelKey="attendance.face.processing.checkInternet" />
               </span>
             </div>
           </div>

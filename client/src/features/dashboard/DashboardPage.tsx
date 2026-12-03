@@ -26,12 +26,14 @@ import "./DashboardPage.css";
 
 function Kpi({
   label,
+  labelKey,
   value,
   detail,
   icon,
   tone,
 }: {
   label: string;
+  labelKey?: string;
   value: string;
   detail?: string;
   icon?: React.ReactNode;
@@ -41,6 +43,7 @@ function Kpi({
     <div className={tone ? `kpi kpi--${tone}` : "kpi"}>
       <div className="kpi__head">
         <p className="kpi__label eyebrow">{label}</p>
+        {labelKey ? <SpeakButton labelKey={labelKey} /> : null}
         {icon ? <span className="kpi__icon" aria-hidden="true">{icon}</span> : null}
       </div>
       <p className="kpi__value numeric">{value}</p>
@@ -200,6 +203,7 @@ export function DashboardPage(): React.ReactElement {
           ) : (
             <Kpi
               label={t("dashboard.kpi.activeFarms")}
+              labelKey="dashboard.kpi.activeFarms"
               value={formatNumber(activeFarms.length)}
               icon={<Building2 size={18} />}
             />
@@ -215,6 +219,7 @@ export function DashboardPage(): React.ReactElement {
             <>
               <Kpi
                 label={t("dashboard.kpi.shedsAvailable")}
+                labelKey="dashboard.kpi.shedsAvailable"
                 value={formatNumber(available.length)}
                 detail={t("dashboard.kpi.shedsAvailableDetail", { total: formatNumber(shedList.length) })}
                 icon={<Tractor size={18} />}
@@ -222,6 +227,7 @@ export function DashboardPage(): React.ReactElement {
               />
               <Kpi
                 label={t("dashboard.kpi.birdCapacity")}
+                labelKey="dashboard.kpi.birdCapacity"
                 value={formatNumber(capacity)}
                 icon={<Egg size={18} />}
                 tone="clay"
@@ -235,7 +241,12 @@ export function DashboardPage(): React.ReactElement {
         <Panel
           eyebrow={t("dashboard.shedBoard.eyebrow")}
           title={t("dashboard.shedBoard.title")}
-          actions={<ShedLegend />}
+          actions={
+            <>
+              <ShedLegend />
+              <SpeakButton labelKey="dashboard.shedBoard.title" />
+            </>
+          }
           bleed
         >
           {sheds.loading ? (

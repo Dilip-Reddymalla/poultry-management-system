@@ -360,7 +360,9 @@ export function BulkAttendanceDialog({
         />
 
         <div className="field">
-          <span className="field__label">{t("attendance.bulk.personType")}</span>
+          <span className="field__label">
+            {t("attendance.bulk.personType")} <SpeakButton labelKey="attendance.bulk.personType" />
+          </span>
           <div className="segmented" role="group" aria-label={t("attendance.bulk.personType")}>
             <button
               type="button"

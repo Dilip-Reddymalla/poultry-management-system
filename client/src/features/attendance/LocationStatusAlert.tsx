@@ -3,6 +3,7 @@ import { Button, Spinner } from "../../components/ui.js";
 import { useTranslation } from "react-i18next";
 import { Globe, MapPin, Wifi } from "lucide-react";
 import type { LocationSource } from "../../hooks/useGeolocation.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 interface LocationStatusAlertProps {
   latitude: number | null;
@@ -97,6 +98,7 @@ export function LocationStatusAlert({
             <strong>{t("attendance.location.simpleFallback")}</strong>{" "}
             {t("attendance.location.simpleFallbackNote")}
           </span>
+          <SpeakButton labelKey="attendance.location.simpleFallback" />
           {onRetry && (
             <Button
               type="button"
@@ -171,6 +173,7 @@ export function LocationStatusAlert({
             <MapPin size={14} style={{ verticalAlign: "middle", marginRight: 4 }} />{" "}
             <strong>{t("attendance.location.simpleOk")}</strong>
           </span>
+          <SpeakButton labelKey="attendance.location.simpleOk" />
           {onRetry && (
             <button type="button" style={{ background: "transparent", border: "none", color: "#15803d", fontSize: 12, cursor: "pointer", textDecoration: "underline" }} onClick={onRetry}>
               {t("attendance.location.refresh")}
@@ -234,6 +237,7 @@ export function LocationStatusAlert({
           <span style={{ display: "block", fontSize: 11, color: "#b45309", marginTop: 2 }}>
             {t("attendance.location.willSubmitApproval")}
           </span>
+          <SpeakButton labelKey="attendance.location.ipFallbackActive" />
         </div>
         {onRetry && (
           <Button
@@ -362,6 +366,15 @@ export function LocationStatusAlert({
           {isExact ? <MapPin size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> : <Wifi size={14} style={{ verticalAlign: "middle", marginRight: 4 }} />} <strong>{label}:</strong> {latitude.toFixed(6)}, {longitude.toFixed(6)}
           {accuracy ? ` (±${Math.round(accuracy)}m)` : ""}
         </span>
+        <SpeakButton
+          labelKey={
+            isExact
+              ? "attendance.location.gpsVerified"
+              : locationSource === "CACHED_GPS"
+                ? "attendance.location.cachedGps"
+                : "attendance.location.networkFix"
+          }
+        />
         {onRetry && (
           <button
             type="button"

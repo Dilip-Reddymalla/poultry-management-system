@@ -8,6 +8,7 @@ import { Dialog } from "../../components/Dialog.js";
 import { PasswordStrengthBar } from "../../components/PasswordStrengthBar.js";
 import { Button, FormAlert, TextField } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 interface ChangePasswordDialogProps {
   onClose: () => void;
@@ -72,7 +73,11 @@ export function ChangePasswordDialog({
   return (
     <Dialog
       title={t("profile.changePasswordDialog.title")}
-      description={t("profile.changePasswordDialog.description")}
+      description={
+        <>
+          {t("profile.changePasswordDialog.description")} <SpeakButton labelKey="profile.changePasswordDialog.description" />
+        </>
+      }
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>

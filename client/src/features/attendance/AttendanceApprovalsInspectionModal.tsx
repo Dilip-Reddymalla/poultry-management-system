@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Bot, Globe } from "lucide-react";
 import { statusLabel, formatDate } from "../../lib/display.js";
 import { Button, StatusTag } from "../../components/ui.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { AttendanceAvatar } from "./AttendanceAvatar.js";
 import type { Attendance } from "../../api/types.js";
 
@@ -108,6 +109,11 @@ export function AttendanceApprovalsInspectionModal({
             <div style={{ fontSize: "0.8rem", color: "var(--ink-soft)" }}>
               {record.person.type === "EMPLOYEE" ? t("attendance.roster.employeeIcon") : t("attendance.roster.workerIcon")} ·{" "}
               <span className="numeric">{record.person.code}</span>
+              {record.person.type === "EMPLOYEE" ? (
+                <SpeakButton labelKey="attendance.roster.employeeIcon" />
+              ) : (
+                <SpeakButton labelKey="attendance.roster.workerIcon" />
+              )}
             </div>
             <div style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>
               {t("attendanceApprovals.farmLine", {

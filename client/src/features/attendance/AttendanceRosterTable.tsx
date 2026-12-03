@@ -8,6 +8,7 @@ import { EmptyState, Panel, StatusTag, Button } from "../../components/ui.js";
 import { AttendanceAvatar } from "./AttendanceAvatar.js";
 import { SHIFT_CONFIG, type SnapshotPreviewData } from "./attendance-dashboard-types.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 export function AttendanceRosterTable({
   records,
@@ -486,12 +487,12 @@ export function AttendanceRosterTable({
           <table className="table">
             <thead>
               <tr>
-                <th scope="col">{t("attendance.roster.colPersonRole")}</th>
-                <th scope="col">{t("attendance.roster.colStationShed")}</th>
+                <th scope="col">{t("attendance.roster.colPersonRole")} <SpeakButton labelKey="attendance.roster.colPersonRole" /></th>
+                <th scope="col">{t("attendance.roster.colStationShed")} <SpeakButton labelKey="attendance.roster.colStationShed" /></th>
                 <th scope="col">{t("attendance.shift.label")}</th>
                 <th scope="col">{t("common.status")}</th>
-                <th scope="col">{t("attendance.roster.colVerificationMethod")}</th>
-                <th scope="col">{t("attendance.roster.colRecordedTimeBy")}</th>
+                <th scope="col">{t("attendance.roster.colVerificationMethod")} <SpeakButton labelKey="attendance.roster.colVerificationMethod" /></th>
+                <th scope="col">{t("attendance.roster.colRecordedTimeBy")} <SpeakButton labelKey="attendance.roster.colRecordedTimeBy" /></th>
                 <th scope="col">{t("attendance.approval")}</th>
                 <th scope="col" style={{ textAlign: "right" }}>{t("common.actions")}</th>
               </tr>

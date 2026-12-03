@@ -18,6 +18,7 @@ import type {
 import { useAuth } from "../../auth/use-auth.js";
 import { ConfirmDialog } from "../../components/Dialog.js";
 import { PlusIcon, SearchIcon } from "../../components/icons.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { BarChart3 } from "lucide-react";
 import { getActorRank, ROLE_HIERARCHY } from "./roles-hierarchy.js";
 import {
@@ -181,7 +182,11 @@ export function EmployeesPage(): React.ReactElement {
     <div className="stack">
       <PageHeader
         eyebrow={t("employees.pageEyebrow")}
-        title={t("employees.pageTitle")}
+        title={
+          <>
+            {t("employees.pageTitle")} <SpeakButton labelKey="employees.pageTitle" />
+          </>
+        }
         actions={
           can("employee:create") ? (
             <div style={{ display: "flex", gap: 8 }}>

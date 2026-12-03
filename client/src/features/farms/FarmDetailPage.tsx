@@ -26,6 +26,7 @@ import { setLastSelectedFarmId } from "../../lib/farm-selection.js";
 import { FarmFormDialog } from "./FarmFormDialog.js";
 import { FarmRolesTab } from "./FarmRolesTab.js";
 import { FarmShiftTimingsTab } from "./FarmShiftTimingsTab.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 export function FarmDetailPage(): React.ReactElement {
   const { t } = useTranslation();
@@ -175,7 +176,14 @@ export function FarmDetailPage(): React.ReactElement {
       {activeTab === "overview" && (
         <>
           <div className="split">
-            <Panel title={t("farms.detail.recordPanel")}>
+            <Panel>
+              <header className="panel__head">
+                <div>
+                  <h2 className="panel__title">
+                    {t("farms.detail.recordPanel")} <SpeakButton labelKey="farms.detail.recordPanel" />
+                  </h2>
+                </div>
+              </header>
               <DetailList
                 items={[
                   {
@@ -248,7 +256,14 @@ export function FarmDetailPage(): React.ReactElement {
             </Panel>
 
             {can("shed:view") ? (
-              <Panel title={t("farms.detail.capacityPanel")}>
+              <Panel>
+                <header className="panel__head">
+                  <div>
+                    <h2 className="panel__title">
+                      {t("farms.detail.capacityPanel")} <SpeakButton labelKey="farms.detail.capacityPanel" />
+                    </h2>
+                  </div>
+                </header>
                 <DetailList
                   items={[
                     {
@@ -283,19 +298,21 @@ export function FarmDetailPage(): React.ReactElement {
           </div>
 
           {can("shed:view") ? (
-            <Panel
-              eyebrow={t("farms.detail.shedBoardEyebrow")}
-              title={t("farms.detail.shedBoardTitle")}
-              actions={
-                <>
+            <Panel bleed>
+              <header className="panel__head">
+                <div>
+                  <p className="eyebrow">{t("farms.detail.shedBoardEyebrow")}</p>
+                  <h2 className="panel__title">
+                    {t("farms.detail.shedBoardTitle")} <SpeakButton labelKey="farms.detail.shedBoardTitle" />
+                  </h2>
+                </div>
+                <div className="panel__actions">
                   <ShedLegend />
                   <Link className="button button--secondary" to={`/sheds?farmId=${id}`}>
                     {t("farms.detail.manageSheds")}
                   </Link>
-                </>
-              }
-              bleed
-            >
+                </div>
+              </header>
               {sheds.loading ? (
                 <div className="panel__pad">
                   <CardSkeleton />

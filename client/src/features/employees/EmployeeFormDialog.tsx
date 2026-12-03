@@ -12,6 +12,7 @@ import {
 import type { Designation, Employee, Farm } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
 import { CameraPhotoInput } from "../../components/CameraPhotoInput.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { PhoneField } from "../../components/PhoneField.js";
 import {
   Button,
@@ -167,9 +168,12 @@ export function EmployeeFormDialog({
     <Dialog
       title={editing ? t("employees.form.editTitle") : t("employees.form.addTitle")}
       description={
-        editing
-          ? t("employees.form.editDescription")
-          : t("employees.form.addDescription")
+        <span className="dialog__description-inline">
+          {editing ? t("employees.form.editDescription") : t("employees.form.addDescription")}{" "}
+          <SpeakButton
+            labelKey={editing ? "employees.form.editDescription" : "employees.form.addDescription"}
+          />
+        </span>
       }
       onClose={onClose}
     >

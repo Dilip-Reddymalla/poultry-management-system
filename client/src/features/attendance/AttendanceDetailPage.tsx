@@ -23,6 +23,7 @@ import { PageHeader } from "../../layout/PageHeader.js";
 import { formatDate, statusLabel } from "../../lib/display.js";
 import { AttendanceCorrectionDialog } from "./AttendanceCorrectionDialog.js";
 import { AttendanceAvatar } from "./AttendanceDashboardPage.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 export function AttendanceDetailPage(): React.ReactElement {
   const { id = "" } = useParams();
@@ -317,9 +318,11 @@ export function AttendanceDetailPage(): React.ReactElement {
             ]}
           />
           <p className="panel__text" style={{ marginTop: "var(--space-4)" }}>
-            {approved
-              ? t("attendance.detail.approvedInfo")
-              : t("attendance.detail.pendingInfo")}
+            {approved ? (
+              <>{t("attendance.detail.approvedInfo")} <SpeakButton labelKey="attendance.detail.approvedInfo" /></>
+            ) : (
+              <>{t("attendance.detail.pendingInfo")} <SpeakButton labelKey="attendance.detail.pendingInfo" /></>
+            )}
           </p>
         </Panel>
       </div>

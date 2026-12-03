@@ -679,12 +679,12 @@ export function AttendancePage({
                 <thead>
                   <tr>
                     <th scope="col">{t("attendance.date")}</th>
-                    <th scope="col">{t("attendance.person")}</th>
+                    <th scope="col">{t("attendance.person")} <SpeakButton labelKey="attendance.person" /></th>
                     {showFarm ? <th scope="col">{t("common.farm")}</th> : null}
-                    <th scope="col">{t("attendance.shed")}</th>
+                    <th scope="col">{t("attendance.shed")} <SpeakButton labelKey="attendance.shed" /></th>
                     <th scope="col">{t("attendance.shift.label")}</th>
                     <th scope="col">{t("common.status")}</th>
-                    <th scope="col">{t("attendance.approval")}</th>
+                    <th scope="col">{t("attendance.approval")} <SpeakButton labelKey="attendance.approval" /></th>
                   </tr>
                 </thead>
                 <tbody>

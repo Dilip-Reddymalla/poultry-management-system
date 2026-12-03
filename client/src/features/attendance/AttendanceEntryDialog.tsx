@@ -325,7 +325,9 @@ export function AttendanceEntryDialog({
         </SelectField>
 
         <div className="field">
-          <span className="field__label">{t("attendance.person")}</span>
+          <span className="field__label">
+            {t("attendance.person")} <SpeakButton labelKey="attendance.person" />
+          </span>
           <div className="segmented" role="group" aria-label={t("attendance.entry.personTypeAria")}>
             {PERSON_TABS.map((tab) => (
               <button

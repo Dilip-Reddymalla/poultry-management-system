@@ -12,6 +12,7 @@ import type { Farm, Worker, WorkerStatus } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
 import { ConfirmDialog } from "../../components/Dialog.js";
 import { PlusIcon, SearchIcon } from "../../components/icons.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { BarChart3 } from "lucide-react";
 import {
   Button,
@@ -147,7 +148,11 @@ export function WorkersPage(): React.ReactElement {
     <div className="stack">
       <PageHeader
         eyebrow={t("workers.pageEyebrow")}
-        title={t("workers.pageTitle")}
+        title={
+          <>
+            {t("workers.pageTitle")} <SpeakButton labelKey="workers.pageTitle" />
+          </>
+        }
         actions={
           can("worker:create") ? (
             <div style={{ display: "flex", gap: 8 }}>

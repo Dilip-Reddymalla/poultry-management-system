@@ -9,6 +9,7 @@ import {
 } from "../../api/resources.js";
 import type { Company, Farm } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import {
   Button,
   FormAlert,
@@ -128,9 +129,12 @@ export function FarmFormDialog({
     <Dialog
       title={editing ? t("farms.form.editTitle") : t("farms.form.addTitle")}
       description={
-        editing
-          ? t("farms.form.editDescription")
-          : t("farms.form.addDescription")
+        <span className="dialog__description-inline">
+          {editing ? t("farms.form.editDescription") : t("farms.form.addDescription")}{" "}
+          <SpeakButton
+            labelKey={editing ? "farms.form.editDescription" : "farms.form.addDescription"}
+          />
+        </span>
       }
       onClose={onClose}
     >

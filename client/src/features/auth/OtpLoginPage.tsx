@@ -164,7 +164,7 @@ export function OtpLoginPage(): React.ReactElement {
             <form onSubmit={handlePhoneSubmit} className="stack" noValidate>
               <h1 className="signin__title">{t("auth.otpLogin.title")} <SpeakButton labelKey="auth.otpLogin.title" /></h1>
               <p className="signin__subtitle">
-                {t("auth.otpLogin.subtitle")}
+                {t("auth.otpLogin.subtitle")} <SpeakButton labelKey="auth.otpLogin.subtitle" />
               </p>
 
               <FormAlert error={error} />
@@ -229,9 +229,9 @@ export function OtpLoginPage(): React.ReactElement {
 
           {step.name === "otp" ? (
             <form onSubmit={handleVerifyOtp} className="stack" noValidate>
-              <h1 className="signin__title">{t("auth.otpLogin.enterCodeTitle")}</h1>
+              <h1 className="signin__title">{t("auth.otpLogin.enterCodeTitle")} <SpeakButton labelKey="auth.otpLogin.enterCodeTitle" /></h1>
               <p className="signin__subtitle">
-                {t("auth.otpLogin.sentTo")} <span className="numeric">{phone}</span>.
+                {t("auth.otpLogin.sentTo")} <SpeakButton labelKey="auth.otpLogin.sentTo" /> <span className="numeric">{phone}</span>.
               </p>
 
               <FormAlert error={error} />
@@ -271,9 +271,9 @@ export function OtpLoginPage(): React.ReactElement {
 
           {step.name === "select" ? (
             <div className="stack">
-              <h1 className="signin__title">{t("auth.otpLogin.chooseAccount")}</h1>
+              <h1 className="signin__title">{t("auth.otpLogin.chooseAccount")} <SpeakButton labelKey="auth.otpLogin.chooseAccount" /></h1>
               <p className="signin__subtitle">
-                {t("auth.otpLogin.multipleAccounts")}
+                {t("auth.otpLogin.multipleAccounts")} <SpeakButton labelKey="auth.otpLogin.multipleAccounts" />
               </p>
 
               <FormAlert error={error} />

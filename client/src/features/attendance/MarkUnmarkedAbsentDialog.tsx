@@ -16,6 +16,7 @@ import { useResource } from "../../hooks/useResource.js";
 import { useGeolocation } from "../../hooks/useGeolocation.js";
 import { ShiftChoice } from "./ShiftChoice.js";
 import { LocationStatusAlert } from "./LocationStatusAlert.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { getCurrentShift } from "../../lib/shift-timing.js";
 import {
   getLastSelectedFarmId,
@@ -242,7 +243,9 @@ export function MarkUnmarkedAbsentDialog({
         <ShiftChoice value={shift} onChange={setShift} />
 
         <div className="field">
-          <span className="field__label">{t("attendance.markAbsentDialog.targetWorkforce")}</span>
+          <span className="field__label">
+            {t("attendance.markAbsentDialog.targetWorkforce")} <SpeakButton labelKey="attendance.markAbsentDialog.targetWorkforce" />
+          </span>
           <div className="segmented" role="group" aria-label={t("attendance.markAbsentDialog.targetWorkforceAria")}>
             <button
               type="button"
@@ -301,7 +304,7 @@ export function MarkUnmarkedAbsentDialog({
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--moss)" }}>
               <span style={{ fontSize: "1.25rem" }}>✓</span>
               <strong style={{ fontSize: "0.9rem" }}>
-                {t("attendance.markAbsentDialog.allMarkedTitle")}
+                {t("attendance.markAbsentDialog.allMarkedTitle")} <SpeakButton labelKey="attendance.markAbsentDialog.allMarkedTitle" />
               </strong>
             </div>
           ) : (

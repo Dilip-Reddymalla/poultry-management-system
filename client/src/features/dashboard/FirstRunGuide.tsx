@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Camera, ClipboardList, Home } from "lucide-react";
 
 import { useAuth } from "../../auth/use-auth.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 /**
  * A short, plain-language "how do I start" card on the dashboard. It lists the
@@ -19,27 +20,36 @@ export function FirstRunGuide(): React.ReactElement {
   if (can("attendance:create")) {
     steps.push(
       <li className="guide__item" key="record">
-        <Link className="button button--secondary" to="/attendance/face">
-          <Camera size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepRecord")}
-        </Link>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <Link className="button button--secondary" to="/attendance/face">
+            <Camera size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepRecord")}
+          </Link>
+          <SpeakButton labelKey="guide.stepRecord" />
+        </span>
       </li>,
     );
   }
   if (can("attendance:view")) {
     steps.push(
       <li className="guide__item" key="check">
-        <Link className="button button--secondary" to="/attendance">
-          <ClipboardList size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepCheck")}
-        </Link>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <Link className="button button--secondary" to="/attendance">
+            <ClipboardList size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepCheck")}
+          </Link>
+          <SpeakButton labelKey="guide.stepCheck" />
+        </span>
       </li>,
     );
   }
   if (can("shed:view")) {
     steps.push(
       <li className="guide__item" key="shed">
-        <Link className="button button--secondary" to="/sheds">
-          <Home size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepShed")}
-        </Link>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <Link className="button button--secondary" to="/sheds">
+            <Home size={16} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("guide.stepShed")}
+          </Link>
+          <SpeakButton labelKey="guide.stepShed" />
+        </span>
       </li>,
     );
   }
@@ -47,7 +57,9 @@ export function FirstRunGuide(): React.ReactElement {
   return (
     <section className="guide" aria-label={t("guide.title")}>
       <div className="guide__content">
-        <h2 className="guide__title">{t("guide.title")}</h2>
+        <h2 className="guide__title">
+          {t("guide.title")} <SpeakButton labelKey="guide.title" />
+        </h2>
         <ul className="guide__list">{steps}</ul>
       </div>
     </section>

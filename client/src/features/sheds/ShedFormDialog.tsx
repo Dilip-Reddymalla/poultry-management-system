@@ -5,6 +5,7 @@ import { ApiError } from "../../api/client.js";
 import { createShed, fetchFarms, updateShed } from "../../api/resources.js";
 import type { Farm, Shed } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import {
   Button,
   FormAlert,
@@ -82,9 +83,12 @@ export function ShedFormDialog({
     <Dialog
       title={editing ? t("sheds.form.editTitle") : t("sheds.form.addTitle")}
       description={
-        editing
-          ? t("sheds.form.editDescription")
-          : t("sheds.form.addDescription")
+        <span className="dialog__description-inline">
+          {editing ? t("sheds.form.editDescription") : t("sheds.form.addDescription")}{" "}
+          <SpeakButton
+            labelKey={editing ? "sheds.form.editDescription" : "sheds.form.addDescription"}
+          />
+        </span>
       }
       onClose={onClose}
     >

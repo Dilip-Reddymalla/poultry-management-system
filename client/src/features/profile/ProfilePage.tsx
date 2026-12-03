@@ -10,6 +10,7 @@ import { ProfileDocumentsPanel } from "./ProfileDocumentsPanel.js";
 import { ProfileSessionsPanel } from "./ProfileSessionsPanel.js";
 import { ChangePasswordDialog } from "./ChangePasswordDialog.js";
 import { UpdateProfilePhotoDialog } from "./UpdateProfilePhotoDialog.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import "./ProfilePage.css";
 
 export function ProfilePage(): React.ReactElement {
@@ -46,8 +47,8 @@ export function ProfilePage(): React.ReactElement {
       {canViewAttendance && user.employee?.id ? (
         <section className="ph-section">
           <div className="ph-section__header">
-            <h2 className="ph-section__title">{t("profile.attendanceAnalyticsTitle")}</h2>
-            <p className="ph-section__sub">{t("profile.attendanceAnalyticsSub")}</p>
+            <h2 className="ph-section__title">{t("profile.attendanceAnalyticsTitle")} <SpeakButton labelKey="profile.attendanceAnalyticsTitle" /></h2>
+            <p className="ph-section__sub">{t("profile.attendanceAnalyticsSub")} <SpeakButton labelKey="profile.attendanceAnalyticsSub" /></p>
           </div>
           <ProfileAttendanceStats employeeId={user.employee.id} />
         </section>
@@ -73,8 +74,8 @@ export function ProfilePage(): React.ReactElement {
       {user.employee?.id ? (
         <section className="ph-section">
           <div className="ph-section__header">
-            <h2 className="ph-section__title">{t("profile.attendanceHistoryTitle")}</h2>
-            <p className="ph-section__sub">{t("profile.attendanceHistorySub")}</p>
+            <h2 className="ph-section__title">{t("profile.attendanceHistoryTitle")} <SpeakButton labelKey="profile.attendanceHistoryTitle" /></h2>
+            <p className="ph-section__sub">{t("profile.attendanceHistorySub")} <SpeakButton labelKey="profile.attendanceHistorySub" /></p>
           </div>
           <AttendancePage employeeId={user.employee.id} />
         </section>

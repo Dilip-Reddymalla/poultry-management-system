@@ -10,6 +10,7 @@ import { EggIcon } from "../../components/icons.js";
 import { Button, FormAlert, TextField } from "../../components/ui.js";
 import { PasswordStrengthBar } from "../../components/PasswordStrengthBar.js";
 import { LanguageSwitcher } from "../../i18n/LanguageSwitcher.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { OfflineNotice } from "../../pwa/OfflineNotice.js";
 import "./AuthPages.css";
 
@@ -81,7 +82,7 @@ export function SetPasswordPage(): React.ReactElement {
           <OfflineNotice />
 
           <form onSubmit={handleSubmit} className="stack" noValidate>
-            <h1 className="signin__title">{t("auth.setPassword.title")}</h1>
+            <h1 className="signin__title">{t("auth.setPassword.title")} <SpeakButton labelKey="auth.setPassword.title" /></h1>
             <p className="signin__subtitle">
               {t("auth.setPassword.subtitle", {
                 name: user ? `, ${user.employee.name}` : "",

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { fetchAttendance } from "../../api/attendance.api.js";
 import type { Attendance } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { useResource } from "../../hooks/useResource.js";
 import { formatDate, formatNumber, todayInputValue } from "../../lib/display.js";
 import { Panel } from "../../components/ui.js";
@@ -85,14 +86,15 @@ export function TodayOverview(): React.ReactElement {
       ) : (
         <>
           <div className="today-overview__grid">
-            <Stat label={t("dashboard.today.present")} value={totals.present} tone="moss" />
-            <Stat label={t("dashboard.today.absent")} value={totals.absent} tone="rust" />
+            <Stat label={t("dashboard.today.present")} labelKey="dashboard.today.present" value={totals.present} tone="moss" />
+            <Stat label={t("dashboard.today.absent")} labelKey="dashboard.today.absent" value={totals.absent} tone="rust" />
             <Stat label={t("dashboard.today.halfDay")} value={totals.halfDay} tone="clay" />
             <Stat label={t("dashboard.today.leave")} value={totals.leave} tone="ink" />
             <Stat label={t("dashboard.today.recorded")} value={totals.recorded} tone="ink" />
             {canApprove ? (
               <Stat
                 label={t("dashboard.today.pendingApprovals")}
+                labelKey="dashboard.today.pendingApprovals"
                 value={totals.pending}
                 tone={totals.pending > 0 ? "clay" : "moss"}
                 {...(totals.pendingLocation > 0
@@ -121,11 +123,13 @@ export function TodayOverview(): React.ReactElement {
 
 function Stat({
   label,
+  labelKey,
   value,
   tone,
   hint,
 }: {
   label: string;
+  labelKey?: string;
   value: number;
   tone: "moss" | "rust" | "clay" | "ink";
   hint?: string;
@@ -133,7 +137,10 @@ function Stat({
   return (
     <div className={`today-overview__stat today-overview__stat--${tone}`}>
       <p className="today-overview__stat-value numeric">{formatNumber(value)}</p>
-      <p className="today-overview__stat-label">{label}</p>
+      <p className="today-overview__stat-label">
+        {label}
+        {labelKey ? <SpeakButton labelKey={labelKey} /> : null}
+      </p>
       {hint ? <p className="today-overview__stat-hint">{hint}</p> : null}
     </div>
   );

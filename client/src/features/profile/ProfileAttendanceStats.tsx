@@ -14,6 +14,7 @@ import type { Attendance } from "../../api/types.js";
 import { useResource } from "../../hooks/useResource.js";
 import { todayInputValue } from "../../lib/display.js";
 import { Spinner } from "../../components/ui.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 /** Return yyyy-mm-dd for N days ago (in local timezone) */
 function daysAgo(n: number): string {
@@ -154,7 +155,7 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
       <div className="ph-charts-row">
         {/* Attendance rate donut */}
         <div className="ph-chart-panel">
-          <p className="ph-chart-panel__title">{t("profile.attendanceStats.attendanceRate")}</p>
+          <p className="ph-chart-panel__title">{t("profile.attendanceStats.attendanceRate")} <SpeakButton labelKey="profile.attendanceStats.attendanceRate" /></p>
           <div className="ph-ring-wrap">
             <svg viewBox="0 0 128 128" className="ph-ring" aria-hidden="true">
               <circle cx="64" cy="64" r={R} fill="none" stroke="var(--line)" strokeWidth="12" />
@@ -186,7 +187,7 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
 
         {/* Shift breakdown bar chart */}
         <div className="ph-chart-panel">
-          <p className="ph-chart-panel__title">{t("profile.attendanceStats.shiftBreakdown")}</p>
+          <p className="ph-chart-panel__title">{t("profile.attendanceStats.shiftBreakdown")} <SpeakButton labelKey="profile.attendanceStats.shiftBreakdown" /></p>
           {shiftCounts.length === 0 ? (
             <p className="ph-chart-panel__empty">{t("profile.attendanceStats.noData")}</p>
           ) : (
@@ -211,7 +212,7 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
 
       {/* 30-day heatmap */}
       <div className="ph-heatmap-panel">
-        <p className="ph-chart-panel__title">{t("profile.attendanceStats.calendarTitle")}</p>
+        <p className="ph-chart-panel__title">{t("profile.attendanceStats.calendarTitle")} <SpeakButton labelKey="profile.attendanceStats.calendarTitle" /></p>
         <div className="ph-heatmap">
           {days.map((day) => {
             const status = byDay.get(day);

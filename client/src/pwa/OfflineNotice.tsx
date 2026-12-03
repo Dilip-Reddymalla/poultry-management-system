@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Ban, ClipboardList, RefreshCw, WifiOff } from "lucide-react";
 import { OfflineIcon } from "../components/icons.js";
 import { useOfflineQueue } from "../hooks/useOfflineQueue.js";
+import { SpeakButton } from "../components/SpeakButton.js";
 import "./Pwa.css";
 
 /**
@@ -69,6 +70,7 @@ export function OfflineNotice(): React.ReactElement | null {
       </span>
       <span className="mobile-hide-label" style={{ fontWeight: 400 }}>
         {statusText}
+        {online ? (syncing ? <SpeakButton labelKey="offline.syncing" /> : null) : <SpeakButton labelKey="offline.notice" />}
       </span>
     </div>
   );

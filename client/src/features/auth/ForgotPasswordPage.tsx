@@ -9,6 +9,7 @@ import { PhoneField } from "../../components/PhoneField.js";
 import { Button, FormAlert, TextField } from "../../components/ui.js";
 import { PasswordStrengthBar } from "../../components/PasswordStrengthBar.js";
 import { LanguageSwitcher } from "../../i18n/LanguageSwitcher.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { OfflineNotice } from "../../pwa/OfflineNotice.js";
 import "./AuthPages.css";
 
@@ -122,9 +123,9 @@ export function ForgotPasswordPage(): React.ReactElement {
 
           {step === "request" ? (
             <form onSubmit={handleSendOtp} className="stack" noValidate>
-              <h1 className="signin__title">{t("auth.forgotPassword.resetTitle")}</h1>
+              <h1 className="signin__title">{t("auth.forgotPassword.resetTitle")} <SpeakButton labelKey="auth.forgotPassword.resetTitle" /></h1>
               <p className="signin__subtitle">
-                {t("auth.forgotPassword.resetSubtitle")}
+                {t("auth.forgotPassword.resetSubtitle")} <SpeakButton labelKey="auth.forgotPassword.resetSubtitle" />
               </p>
 
               <FormAlert error={error} />
@@ -152,7 +153,7 @@ export function ForgotPasswordPage(): React.ReactElement {
 
           {step === "reset" ? (
             <form onSubmit={handleResetPassword} className="stack" noValidate>
-              <h1 className="signin__title">{t("auth.forgotPassword.newPasswordTitle")}</h1>
+              <h1 className="signin__title">{t("auth.forgotPassword.newPasswordTitle")} <SpeakButton labelKey="auth.forgotPassword.newPasswordTitle" /></h1>
               <p className="signin__subtitle">
                 {t("auth.forgotPassword.codeSentTo")}{" "}
                 <span className="numeric">{phone}</span>.
@@ -257,9 +258,9 @@ export function ForgotPasswordPage(): React.ReactElement {
 
           {step === "success" ? (
             <div className="stack" style={{ textAlign: "center", padding: "1rem 0" }}>
-              <h1 className="signin__title">{t("auth.forgotPassword.successTitle")}</h1>
+              <h1 className="signin__title">{t("auth.forgotPassword.successTitle")} <SpeakButton labelKey="auth.forgotPassword.successTitle" /></h1>
               <p className="signin__subtitle">
-                {t("auth.forgotPassword.successSubtitle")}
+                {t("auth.forgotPassword.successSubtitle")} <SpeakButton labelKey="auth.forgotPassword.successSubtitle" />
               </p>
 
               <Button

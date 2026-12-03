@@ -11,6 +11,7 @@ import {
 } from "./attendance-dashboard-types.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { useTranslation } from "react-i18next";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 export function ShiftShedMatrixTable({
   shiftShedMatrix,
@@ -102,7 +103,7 @@ export function ShiftShedMatrixTable({
         <table className="table" style={{ fontSize: "0.85rem" }}>
           <thead>
             <tr>
-              <th scope="col" style={{ minWidth: "160px" }}>{t("attendance.matrix.shedStation")}</th>
+              <th scope="col" style={{ minWidth: "160px" }}>{t("attendance.matrix.shedStation")} <SpeakButton labelKey="attendance.matrix.shedStation" /></th>
               {SHIFTS.map((s) => {
                 const meta = SHIFT_CONFIG[s];
                 const isColActive = dashboardShift === s;
@@ -130,7 +131,7 @@ export function ShiftShedMatrixTable({
                 );
               })}
               <th scope="col" style={{ textAlign: "center", minWidth: "100px" }}>
-                {t("attendance.matrix.stationTotal")}
+                {t("attendance.matrix.stationTotal")} <SpeakButton labelKey="attendance.matrix.stationTotal" />
               </th>
             </tr>
           </thead>
@@ -330,7 +331,7 @@ export function ShiftShedMatrixTable({
           {shiftShedMatrix.length > 0 && (
             <tfoot>
               <tr style={{ background: "var(--surface-sunk)", fontWeight: 700 }}>
-                <td>{t("attendance.matrix.shiftGrandTotals")}</td>
+                <td>{t("attendance.matrix.shiftGrandTotals")} <SpeakButton labelKey="attendance.matrix.shiftGrandTotals" /></td>
                 {SHIFTS.map((s) => {
                   const shiftSum = shiftSummaries.find((sum) => sum.shift === s);
                   const totalPresent = (shiftSum?.present ?? 0) + (shiftSum?.halfDay ?? 0);

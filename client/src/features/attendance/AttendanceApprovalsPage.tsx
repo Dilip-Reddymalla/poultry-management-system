@@ -1073,7 +1073,9 @@ export function AttendanceApprovalsPage(): React.ReactElement {
                       />
                     </th>
                   )}
-                  <th scope="col">{t("attendance.roster.colPersonRole")}</th>
+                  <th scope="col">
+                    {t("attendance.roster.colPersonRole")} <SpeakButton labelKey="attendance.roster.colPersonRole" />
+                  </th>
                   <th scope="col">{t("attendanceApprovals.colReviewTrigger")}</th>
                   <th scope="col">{t("attendanceApprovals.colLocationNotes")}</th>
                   <th scope="col">{t("attendanceApprovals.colFarmStation")}</th>

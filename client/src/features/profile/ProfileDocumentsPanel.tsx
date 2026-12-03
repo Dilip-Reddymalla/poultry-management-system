@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { FileText, IdCard, User } from "lucide-react";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 interface Props {
   photoUrl?: string | null | undefined;
@@ -11,7 +12,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
   return (
     <div className="ph-docs">
       <div className="ph-docs__header">
-        <p className="eyebrow">{t("profile.documents.eyebrow")}</p>
+        <p className="eyebrow">{t("profile.documents.eyebrow")} <SpeakButton labelKey="profile.documents.eyebrow" /></p>
       </div>
 
       <div className="ph-docs__grid">
@@ -27,7 +28,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
             )}
           </div>
           <div className="ph-doc-card__info">
-            <p className="ph-doc-card__title">{t("profile.documents.profilePhoto")}</p>
+            <p className="ph-doc-card__title">{t("profile.documents.profilePhoto")} <SpeakButton labelKey="profile.documents.profilePhoto" /></p>
             <p className="ph-doc-card__sub">{photoUrl ? t("profile.documents.uploaded") : t("profile.documents.notUploaded")}</p>
           </div>
         </div>
@@ -38,7 +39,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
             <span className="ph-doc-card__placeholder-icon" aria-hidden="true"><FileText size={26} /></span>
           </div>
           <div className="ph-doc-card__info">
-            <p className="ph-doc-card__title">{t("profile.documents.backupLetter")}</p>
+            <p className="ph-doc-card__title">{t("profile.documents.backupLetter")} <SpeakButton labelKey="profile.documents.backupLetter" /></p>
             <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")}</p>
           </div>
         </div>
@@ -49,7 +50,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
             <span className="ph-doc-card__placeholder-icon" aria-hidden="true"><IdCard size={26} /></span>
           </div>
           <div className="ph-doc-card__info">
-            <p className="ph-doc-card__title">{t("profile.documents.idCard")}</p>
+            <p className="ph-doc-card__title">{t("profile.documents.idCard")} <SpeakButton labelKey="profile.documents.idCard" /></p>
             <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")}</p>
           </div>
         </div>

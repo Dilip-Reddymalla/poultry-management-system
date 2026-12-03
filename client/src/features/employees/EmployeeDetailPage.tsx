@@ -29,6 +29,7 @@ import { formatDate } from "../../lib/display.js";
 import { EmployeeFormDialog } from "./EmployeeFormDialog.js";
 import { ProvisionUserDialog } from "./ProvisionUserDialog.js";
 import { ChangeRoleDialog } from "./ChangeRoleDialog.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { getActorRank, ROLE_HIERARCHY } from "./roles-hierarchy.js";
 
 export function EmployeeDetailPage(): React.ReactElement {
@@ -125,7 +126,11 @@ export function EmployeeDetailPage(): React.ReactElement {
     return (
       <div className="stack">
         <PageHeader
-          title={t("employees.detail.title")}
+          title={
+            <>
+              {t("employees.detail.title")} <SpeakButton labelKey="employees.detail.title" />
+            </>
+          }
           back={{ to: "/employees", label: t("employees.detail.allEmployees") }}
         />
         <Panel>
@@ -139,7 +144,11 @@ export function EmployeeDetailPage(): React.ReactElement {
     return (
       <div className="stack">
         <PageHeader
-          title={t("employees.detail.title")}
+          title={
+            <>
+              {t("employees.detail.title")} <SpeakButton labelKey="employees.detail.title" />
+            </>
+          }
           back={{ to: "/employees", label: t("employees.detail.allEmployees") }}
         />
         <Panel>

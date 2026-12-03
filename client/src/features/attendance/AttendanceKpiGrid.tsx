@@ -3,6 +3,7 @@ import { SHIFT_CONFIG, type AttendanceMetrics } from "./attendance-dashboard-typ
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { useTranslation } from "react-i18next";
 import { Briefcase, CheckCircle2, Globe, Hourglass, ScanFace, Tractor, TrendingUp, UserX } from "lucide-react";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 export function AttendanceKpiGrid({
   metrics,
@@ -93,7 +94,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.rate")}</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.rate")} <SpeakButton labelKey="attendance.kpi.rate" /></span>
               <TrendingUp size={16} aria-hidden="true" style={{ color: "var(--moss)" }} />
             </div>
             <div style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--moss)", lineHeight: 1.1 }}>
@@ -128,7 +129,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.presentTitle")}</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.presentTitle")} <SpeakButton labelKey="attendance.kpi.presentTitle" /></span>
               <CheckCircle2 size={16} aria-hidden="true" style={{ color: "var(--moss)" }} />
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.3rem" }}>
@@ -161,7 +162,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.absencesTitle")}</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.absencesTitle")} <SpeakButton labelKey="attendance.kpi.absencesTitle" /></span>
               <UserX size={16} aria-hidden="true" style={{ color: "var(--rust)" }} />
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.3rem" }}>
@@ -196,7 +197,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.faceAiTitle")}</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.faceAiTitle")} <SpeakButton labelKey="attendance.kpi.faceAiTitle" /></span>
               <ScanFace size={16} aria-hidden="true" style={{ color: "#1f4d8f" }} />
             </div>
             <div style={{ fontSize: "1.4rem", fontWeight: 700, color: "#1f4d8f", lineHeight: 1.1 }}>
@@ -222,7 +223,7 @@ export function AttendanceKpiGrid({
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.pendingTitle")}</span>
+              <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.pendingTitle")} <SpeakButton labelKey="attendance.kpi.pendingTitle" /></span>
               <Hourglass size={16} aria-hidden="true" style={{ color: metrics.pendingApprovalCount > 0 ? "var(--clay)" : "var(--moss)" }} />
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -262,7 +263,7 @@ export function AttendanceKpiGrid({
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.ipFallbackTitle")}</span>
+                <span className="eyebrow" style={{ fontSize: "0.68rem" }}>{t("attendance.kpi.ipFallbackTitle")} <SpeakButton labelKey="attendance.kpi.ipFallbackTitle" /></span>
                 <Globe size={16} aria-hidden="true" style={{ color: "#d97706" }} />
               </div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -351,6 +352,7 @@ export function AttendanceKpiGrid({
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>
               {dashboardShift ? t("attendance.kpi.shiftAttendance", { shift: SHIFT_CONFIG[dashboardShift].label }) : t("attendance.kpi.attendanceRate")}
+              <SpeakButton labelKey="attendance.kpi.attendanceRate" />
             </span>
             <span style={{ fontSize: "1.1rem" }}>📈</span>
           </div>
@@ -395,7 +397,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.presentOnDuty")}</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.presentOnDuty")} <SpeakButton labelKey="attendance.kpi.presentOnDuty" /></span>
             <span style={{ fontSize: "1.1rem" }}>🟢</span>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
@@ -428,7 +430,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.absencesAndLeaves")}</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.absencesAndLeaves")} <SpeakButton labelKey="attendance.kpi.absencesAndLeaves" /></span>
             <span style={{ fontSize: "1.1rem" }}>🔴</span>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem" }}>
@@ -463,7 +465,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.faceAiVerification")}</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.faceAiVerification")} <SpeakButton labelKey="attendance.kpi.faceAiVerification" /></span>
             <span style={{ fontSize: "1.1rem" }}>📸</span>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
@@ -497,7 +499,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.managerApprovals")}</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.managerApprovals")} <SpeakButton labelKey="attendance.kpi.managerApprovals" /></span>
             <span style={{ fontSize: "1.1rem" }}>✍️</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -538,7 +540,7 @@ export function AttendanceKpiGrid({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.ipFallbackAudit")}</span>
+            <span className="eyebrow" style={{ color: "var(--ink-soft)" }}>{t("attendance.kpi.ipFallbackAudit")} <SpeakButton labelKey="attendance.kpi.ipFallbackAudit" /></span>
             <span style={{ fontSize: "1.1rem" }}>🌐</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>

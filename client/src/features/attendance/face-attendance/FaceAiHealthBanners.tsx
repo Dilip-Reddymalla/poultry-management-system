@@ -1,6 +1,7 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import type { FaceAiHealthState } from "./face-attendance.types.js";
+import { SpeakButton } from "../../../components/SpeakButton.js";
 
 interface FaceAiHealthBannersProps {
   faceAiStatus: FaceAiHealthState | null;
@@ -54,12 +55,18 @@ export function FaceAiHealthBanners({
           />
           <div>
             <div style={{ fontWeight: 700, color: "#fff", fontSize: 15, marginBottom: 3 }}>
-              {t("attendance.face.health.warmingUpTitle")}
+              {t("attendance.face.health.warmingUpTitle")}{" "}
+              <SpeakButton labelKey="attendance.face.health.warmingUpTitle" />
             </div>
             <div style={{ color: "#bfdbfe", fontSize: 13, lineHeight: 1.5 }}>
-              {t("attendance.face.health.warmingUpIntro")} <strong style={{ color: "#fff" }}>{t("attendance.face.health.warmingUpDuration")}</strong>.
-              {t("attendance.face.health.warmingUpChecking")} <strong style={{ color: "#fbbf24" }}>{warmingUpCountdown}s</strong>…
+              {t("attendance.face.health.warmingUpIntro")}
+              <SpeakButton labelKey="attendance.face.health.warmingUpIntro" />{" "}
+              <strong style={{ color: "#fff" }}>{t("attendance.face.health.warmingUpDuration")}</strong>.{" "}
+              {t("attendance.face.health.warmingUpChecking")}
+              <SpeakButton labelKey="attendance.face.health.warmingUpChecking" />{" "}
+              <strong style={{ color: "#fbbf24" }}>{warmingUpCountdown}s</strong>…{" "}
               {t("attendance.face.health.warmingUpNoRefresh")}
+              <SpeakButton labelKey="attendance.face.health.warmingUpNoRefresh" />
             </div>
           </div>
         </div>
@@ -125,10 +132,12 @@ export function FaceAiHealthBanners({
           <span style={{ fontSize: 28, lineHeight: 1 }}>⚡</span>
           <div>
             <div style={{ fontWeight: 700, color: "#92400e", fontSize: 15 }}>
-              {t("attendance.face.health.unavailableTitle")}
+              {t("attendance.face.health.unavailableTitle")}{" "}
+              <SpeakButton labelKey="attendance.face.health.unavailableTitle" />
             </div>
             <div style={{ color: "#b45309", fontSize: 13, marginTop: 3 }}>
-              {t("attendance.face.health.unavailableBody")}
+              {t("attendance.face.health.unavailableBody")}{" "}
+              <SpeakButton labelKey="attendance.face.health.unavailableBody" />
             </div>
           </div>
         </div>

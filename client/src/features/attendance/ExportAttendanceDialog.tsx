@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { Farm } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
 import { Button, TextField } from "../../components/ui.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { useResource } from "../../hooks/useResource.js";
 import { fetchFarms, exportAttendanceUrl, type ExportAttendanceQuery } from "../../api/resources.js";
 import { todayInputValue } from "../../lib/display.js";
@@ -69,7 +70,15 @@ export function ExportAttendanceDialog({
   };
 
   return (
-    <Dialog title={t("attendance.export.title")} description={t("attendance.export.description")} onClose={onClose}>
+    <Dialog
+      title={t("attendance.export.title")}
+      description={
+        <span className="dialog__description-inline">
+          {t("attendance.export.description")} <SpeakButton labelKey="attendance.export.description" />
+        </span>
+      }
+      onClose={onClose}
+    >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
         <label className="field-row">
           <span className="label">{t("attendance.export.scope")}</span>

@@ -23,6 +23,7 @@ import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { WorkerFormDialog } from "./WorkerFormDialog.js";
 import { PromoteWorkerDialog } from "./PromoteWorkerDialog.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 export function WorkerDetailPage(): React.ReactElement {
   const { t } = useTranslation();
@@ -216,7 +217,14 @@ export function WorkerDetailPage(): React.ReactElement {
       ) : null}
 
       <div className="split">
-        <Panel title={t("workers.detail.recordPanel")}>
+        <Panel>
+          <header className="panel__head">
+            <div>
+              <h2 className="panel__title">
+                {t("workers.detail.recordPanel")} <SpeakButton labelKey="workers.detail.recordPanel" />
+              </h2>
+            </div>
+          </header>
           {record.photoUrl ? (
             <div style={{ marginBottom: 16, textAlign: "center" }}>
               <img

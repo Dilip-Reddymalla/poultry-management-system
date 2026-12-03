@@ -210,8 +210,8 @@ export function FaceLoginPage(): React.ReactElement {
 
           {step.name === "select" ? (
             <div className="stack">
-              <h2 className="signin__subtitle">{t("auth.otpLogin.chooseAccount")}</h2>
-              <p className="signin__subtitle">{t("auth.faceLogin.multipleAccounts")}</p>
+              <h2 className="signin__subtitle">{t("auth.otpLogin.chooseAccount")} <SpeakButton labelKey="auth.otpLogin.chooseAccount" /></h2>
+              <p className="signin__subtitle">{t("auth.faceLogin.multipleAccounts")} <SpeakButton labelKey="auth.faceLogin.multipleAccounts" /></p>
 
               <ul className="accountlist">
                 {step.accounts.map((account) => (

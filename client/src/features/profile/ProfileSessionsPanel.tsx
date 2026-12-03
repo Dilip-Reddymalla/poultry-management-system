@@ -4,6 +4,7 @@ import { Monitor } from "lucide-react";
 import { listSessions, revokeSession, logoutAll, type SessionInfo } from "../../api/auth.js";
 import { useToast } from "../../components/use-toast.js";
 import { Button } from "../../components/ui.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 /**
  * Lists the account's active sessions (refresh tokens) and lets the user revoke
@@ -67,9 +68,9 @@ export function ProfileSessionsPanel(): React.ReactElement {
   return (
     <section className="ph-section">
       <div className="ph-section__header">
-        <h2 className="ph-section__title">{t("profile.sessions.title")}</h2>
+        <h2 className="ph-section__title">{t("profile.sessions.title")} <SpeakButton labelKey="profile.sessions.title" /></h2>
         <p className="ph-section__sub">
-          {t("profile.sessions.subtitle")}
+          {t("profile.sessions.subtitle")} <SpeakButton labelKey="profile.sessions.subtitle" />
         </p>
       </div>
 
@@ -77,7 +78,7 @@ export function ProfileSessionsPanel(): React.ReactElement {
         {loading ? (
           <p className="muted">{t("profile.sessions.loading")}</p>
         ) : sessions.length === 0 ? (
-          <p className="muted">{t("profile.sessions.none")}</p>
+          <p className="muted">{t("profile.sessions.none")} <SpeakButton labelKey="profile.sessions.none" /></p>
         ) : (
           sessions.map((s) => (
             <div

@@ -6,6 +6,7 @@ import { fetchFarms, fetchSheds } from "../../api/resources.js";
 import type { Farm, Shed, ShedStatus } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
 import { PlusIcon } from "../../components/icons.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import {
   Button,
   EmptyState,
@@ -75,7 +76,11 @@ export function ShedsPage(): React.ReactElement {
     <div className="stack">
       <PageHeader
         eyebrow={t("sheds.pageEyebrow")}
-        title={t("sheds.pageTitle")}
+        title={
+          <>
+            {t("sheds.pageTitle")} <SpeakButton labelKey="sheds.pageTitle" />
+          </>
+        }
         actions={
           can("shed:create") ? (
             <Button

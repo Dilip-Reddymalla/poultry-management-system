@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AlertTriangle, CheckCircle2, Search } from "lucide-react";
 import type { FrameProcessResult } from "../../../api/face-attendance.api.js";
 import { styles } from "./face-attendance.styles.js";
+import { SpeakButton } from "../../../components/SpeakButton.js";
 
 interface FaceAttendanceFeedbackProps {
   result: FrameProcessResult | null;
@@ -36,13 +37,17 @@ export function FaceAttendanceFeedback({
             <div style={{ fontSize: 28, fontWeight: 700, color: "#6366f1" }}>
               {result.faceCount}
             </div>
-            <div style={{ fontSize: 13, color: "#6b7280" }}>{t("attendance.face.feedback.facesDetected")}</div>
+            <div style={{ fontSize: 13, color: "#6b7280" }}>
+              {t("attendance.face.feedback.facesDetected")} <SpeakButton labelKey="attendance.face.feedback.facesDetected" />
+            </div>
           </div>
           <div style={{ ...styles.card, flex: 1, minWidth: 140, textAlign: "center", marginBottom: 0 }}>
             <div style={{ fontSize: 28, fontWeight: 700, color: "#10b981" }}>
               {liveFaces.length}
             </div>
-            <div style={{ fontSize: 13, color: "#6b7280" }}>{t("attendance.face.feedback.liveFaces")}</div>
+            <div style={{ fontSize: 13, color: "#6b7280" }}>
+              {t("attendance.face.feedback.liveFaces")} <SpeakButton labelKey="attendance.face.feedback.liveFaces" />
+            </div>
           </div>
           <div style={{ ...styles.card, flex: 1, minWidth: 140, textAlign: "center", marginBottom: 0 }}>
             <div style={{ fontSize: 28, fontWeight: 700, color: "#f59e0b" }}>
@@ -129,10 +134,12 @@ export function FaceAttendanceFeedback({
         >
           <div style={{ marginBottom: 8 }}><Search size={32} aria-hidden="true" /></div>
           <div style={{ fontWeight: 700, color: "#92400e", fontSize: 16 }}>
-            {t("attendance.face.feedback.noFacesTitle")}
+            {t("attendance.face.feedback.noFacesTitle")}{" "}
+            <SpeakButton labelKey="attendance.face.feedback.noFacesTitle" />
           </div>
           <div style={{ color: "#b45309", fontSize: 14, marginTop: 6, maxWidth: 600, margin: "6px auto 0" }}>
-            {t("attendance.face.feedback.noFacesBody")}
+            {t("attendance.face.feedback.noFacesBody")}{" "}
+            <SpeakButton labelKey="attendance.face.feedback.noFacesBody" />
           </div>
         </div>
       )}
@@ -150,10 +157,12 @@ export function FaceAttendanceFeedback({
         >
           <div style={{ marginBottom: 8 }}><AlertTriangle size={32} aria-hidden="true" /></div>
           <div style={{ fontWeight: 700, color: "#991b1b", fontSize: 16 }}>
-            {t("attendance.face.feedback.cannotVerifyTitle")}
+            {t("attendance.face.feedback.cannotVerifyTitle")}{" "}
+            <SpeakButton labelKey="attendance.face.feedback.cannotVerifyTitle" />
           </div>
           <div style={{ color: "#b91c1c", fontSize: 14, marginTop: 6, maxWidth: 600, margin: "6px auto 0" }}>
-            {t("attendance.face.feedback.cannotVerifyBody")}
+            {t("attendance.face.feedback.cannotVerifyBody")}{" "}
+            <SpeakButton labelKey="attendance.face.feedback.cannotVerifyBody" />
           </div>
         </div>
       )}

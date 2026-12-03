@@ -2,6 +2,7 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Ban, Globe, Radio, Smartphone } from "lucide-react";
 import { styles } from "./face-attendance.styles.js";
+import { SpeakButton } from "../../../components/SpeakButton.js";
 
 interface GpsGuidanceBannersProps {
   deviceLocationOff: boolean;
@@ -53,10 +54,12 @@ export function GpsGuidanceBanners({
           <div>
             <strong style={{ color: "#92400e", fontSize: 14, display: "block" }}>
               {t("attendance.face.gps.ipFallbackTitle")}
-              {ipAddress ? t("attendance.face.gps.ipFallbackIpPart", { ip: ipAddress }) : ""}
+              {ipAddress ? t("attendance.face.gps.ipFallbackIpPart", { ip: ipAddress }) : ""}{" "}
+              <SpeakButton labelKey="attendance.face.gps.ipFallbackTitle" />
             </strong>
             <p style={{ margin: "2px 0 0", fontSize: 12, color: "#78350f" }}>
-              {t("attendance.face.gps.ipFallbackDesc")}
+              {t("attendance.face.gps.ipFallbackDesc")}{" "}
+              <SpeakButton labelKey="attendance.face.gps.ipFallbackDesc" />
             </p>
           </div>
         </div>
@@ -123,11 +126,19 @@ export function GpsGuidanceBanners({
           <span style={{ display: "inline-flex", alignItems: "center" }}><Smartphone size={28} aria-hidden="true" /></span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#92400e", fontSize: 15, display: "block", marginBottom: 6 }}>
-              {isIOS ? t("attendance.face.gps.iphoneLocationOff") : t("attendance.face.gps.phoneLocationOff")}
+              {isIOS ? t("attendance.face.gps.iphoneLocationOff") : t("attendance.face.gps.phoneLocationOff")}{" "}
+              <SpeakButton
+                labelKey={
+                  isIOS
+                    ? "attendance.face.gps.iphoneLocationOff"
+                    : "attendance.face.gps.phoneLocationOff"
+                }
+              />
             </strong>
             {isIOS ? (
               <div style={{ fontSize: 13, color: "#78350f", lineHeight: 1.6 }}>
                 {t("attendance.face.gps.iphoneOffIntro")}
+                <SpeakButton labelKey="attendance.face.gps.iphoneOffIntro" />{" "}
                 <br />
                 <strong>{t("attendance.face.gps.howToIphone")}</strong>
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
@@ -141,6 +152,7 @@ export function GpsGuidanceBanners({
             ) : (
               <div style={{ fontSize: 13, color: "#78350f", lineHeight: 1.6 }}>
                 {t("attendance.face.gps.androidLocationOffIntro")}
+                <SpeakButton labelKey="attendance.face.gps.androidLocationOffIntro" />{" "}
                 <br />
                 <strong>{t("attendance.face.gps.howToAndroid")}</strong>
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
@@ -191,7 +203,8 @@ export function GpsGuidanceBanners({
           <span style={{ display: "inline-flex", alignItems: "center" }}><Ban size={28} aria-hidden="true" /></span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#991b1b", fontSize: 15, display: "block", marginBottom: 6 }}>
-              {t("attendance.face.gps.permissionBlockedTitle")}
+              {t("attendance.face.gps.permissionBlockedTitle")}{" "}
+              <SpeakButton labelKey="attendance.face.gps.permissionBlockedTitle" />
             </strong>
             {isIOS ? (
               <div style={{ fontSize: 13, color: "#7f1d1d", lineHeight: 1.6 }}>
@@ -258,7 +271,8 @@ export function GpsGuidanceBanners({
           <span style={{ display: "inline-flex", alignItems: "center" }}><Radio size={28} aria-hidden="true" /></span>
           <div style={{ flex: 1 }}>
             <strong style={{ color: "#1e40af", fontSize: 15, display: "block", marginBottom: 6 }}>
-              {t("attendance.face.gps.timeoutTitle")}
+              {t("attendance.face.gps.timeoutTitle")}{" "}
+              <SpeakButton labelKey="attendance.face.gps.timeoutTitle" />
             </strong>
             <div style={{ fontSize: 13, color: "#1e3a8a", lineHeight: 1.6 }}>
               {t("attendance.face.gps.timeoutIntro")}

@@ -4,6 +4,7 @@ import { Camera } from "lucide-react";
 import type { SessionUser } from "../../api/types.js";
 import { initials } from "../../lib/display.js";
 import { usePhotoViewer } from "../../components/PhotoViewer.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 const SCOPE_LABEL: Record<string, string> = {
   FARM: "Farm",
@@ -83,22 +84,22 @@ export function ProfileHeroCard({
 
           <dl className="ph-hero__detail-list">
             <div className="ph-hero__detail">
-              <dt>{t("profile.employeeID")}</dt>
+              <dt>{t("profile.employeeID")} <SpeakButton labelKey="profile.employeeID" /></dt>
               <dd className="numeric">{employeeId ?? "—"}</dd>
             </div>
             <div className="ph-hero__detail">
-              <dt>{t("profile.email")}</dt>
+              <dt>{t("profile.email")} <SpeakButton labelKey="profile.email" /></dt>
               <dd>{email}</dd>
             </div>
             {employee.phone && (
               <div className="ph-hero__detail">
-                <dt>{t("profile.phone")}</dt>
+                <dt>{t("profile.phone")} <SpeakButton labelKey="profile.phone" /></dt>
                 <dd>{employee.phone}</dd>
               </div>
             )}
             {employee.joiningDate && (
               <div className="ph-hero__detail">
-                <dt>{t("profile.joined")}</dt>
+                <dt>{t("profile.joined")} <SpeakButton labelKey="profile.joined" /></dt>
                 <dd>
                   {new Date(employee.joiningDate).toLocaleDateString(undefined, {
                     day: "2-digit",

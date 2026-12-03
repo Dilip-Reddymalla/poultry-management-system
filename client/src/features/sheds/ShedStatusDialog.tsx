@@ -10,6 +10,7 @@ import {
 } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
 import { Button, FormAlert, SelectField } from "../../components/ui.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { statusLabel } from "../../lib/display.js";
 
 interface ShedStatusDialogProps {
@@ -65,7 +66,11 @@ export function ShedStatusDialog({
   return (
     <Dialog
       title={t("sheds.status.title", { number: shed.number })}
-      description={t("sheds.status.description")}
+      description={
+        <span className="dialog__description-inline">
+          {t("sheds.status.description")} <SpeakButton labelKey="sheds.status.description" />
+        </span>
+      }
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>

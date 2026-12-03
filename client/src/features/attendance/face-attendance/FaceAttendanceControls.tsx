@@ -4,6 +4,7 @@ import type { Farm, Shed, Shift } from "../../../api/types.js";
 import { SHIFTS } from "../../../api/types.js";
 import { SHIFT_ICONS, SHIFT_TIMINGS, validateShiftTiming } from "../../../lib/shift-timing.js";
 import { styles } from "./face-attendance.styles.js";
+import { SpeakButton } from "../../../components/SpeakButton.js";
 
 function shiftLabel(shift: Shift): string {
   return SHIFT_TIMINGS[shift]?.label ?? shift;
@@ -159,7 +160,16 @@ export function FaceAttendanceControls({
             color: hasValidLocation ? "#166534" : isGpsLoading ? "#854d0e" : "#991b1b",
           }}
         >
-          <span>{gpsDot} {gpsShortLabel}</span>
+          <span>
+            {gpsDot} {gpsShortLabel}{" "}
+            {isGpsLoading ? (
+              <SpeakButton labelKey="attendance.face.controls.gpsLoading" />
+            ) : hasValidLocation ? (
+              <SpeakButton labelKey="attendance.face.controls.gpsOk" />
+            ) : (
+              <SpeakButton labelKey="attendance.face.controls.gpsNone" />
+            )}
+          </span>
           <button
             type="button"
             disabled={isGpsLoading}

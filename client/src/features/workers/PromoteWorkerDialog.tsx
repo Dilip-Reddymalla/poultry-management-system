@@ -9,6 +9,7 @@ import {
 import type { Designation, Employee, Worker } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
 import { PhoneField } from "../../components/PhoneField.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import {
   Button,
   FormAlert,
@@ -76,10 +77,15 @@ export function PromoteWorkerDialog({
   return (
     <Dialog
       title={t("workers.promoteDialog.title", "Promote to Employee")}
-      description={t(
-        "workers.promoteDialog.description",
-        "Advance this worker to regular staff. Their historical attendance and biometrics will be safely preserved and transferred.",
-      )}
+      description={
+        <span className="dialog__description-inline">
+          {t(
+            "workers.promoteDialog.description",
+            "Advance this worker to regular staff. Their historical attendance and biometrics will be safely preserved and transferred.",
+          )}{" "}
+          <SpeakButton labelKey="workers.promoteDialog.description" />
+        </span>
+      }
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>

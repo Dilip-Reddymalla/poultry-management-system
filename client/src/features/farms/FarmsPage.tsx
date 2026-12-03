@@ -6,6 +6,7 @@ import { fetchFarms } from "../../api/resources.js";
 import type { Farm, FarmStatus } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
 import { PlusIcon } from "../../components/icons.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import {
   Button,
   EmptyState,
@@ -43,7 +44,11 @@ export function FarmsPage(): React.ReactElement {
     <div className="stack">
       <PageHeader
         eyebrow={t("farms.pageEyebrow")}
-        title={t("farms.pageTitle")}
+        title={
+          <>
+            {t("farms.pageTitle")} <SpeakButton labelKey="farms.pageTitle" />
+          </>
+        }
         actions={
           can("farm:create") ? (
             <Button

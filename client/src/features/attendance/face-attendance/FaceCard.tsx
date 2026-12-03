@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { ProcessedFace } from "../../../api/face-attendance.api.js";
 import type { FaceSelection } from "./face-attendance.types.js";
 import { styles, statusColor } from "./face-attendance.styles.js";
+import { SpeakButton } from "../../../components/SpeakButton.js";
 
 /* ------------------------------------------------------------------ */
 /*  Person Avatar with Fallback                                        */
@@ -185,10 +186,12 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
           </div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, color: "#92400e" }}>
-              {t("attendance.face.card.unrecognizedTitle")}
+              {t("attendance.face.card.unrecognizedTitle")}{" "}
+              <SpeakButton labelKey="attendance.face.card.unrecognizedTitle" />
             </div>
             <div style={{ fontSize: 12, color: "#b45309" }}>
-              {t("attendance.face.card.unrecognizedBody")}
+              {t("attendance.face.card.unrecognizedBody")}{" "}
+              <SpeakButton labelKey="attendance.face.card.unrecognizedBody" />
             </div>
           </div>
         </div>
@@ -227,7 +230,8 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
               marginBottom: 8,
             }}
           >
-            {t("attendance.face.card.candidateMatches")}
+            {t("attendance.face.card.candidateMatches")}{" "}
+            <SpeakButton labelKey="attendance.face.card.candidateMatches" />
           </div>
           {face.candidates.map((c) => {
             const pct = Math.round(c.similarity * 100);
@@ -326,7 +330,14 @@ export function FaceCard({ face, selection, onSelect }: FaceCardProps): React.Re
         >
           {face.status === "SPOOF"
             ? t("attendance.face.card.spoof")
-            : t("attendance.face.card.lowQuality")}
+            : t("attendance.face.card.lowQuality")}{" "}
+          <SpeakButton
+            labelKey={
+              face.status === "SPOOF"
+                ? "attendance.face.card.spoof"
+                : "attendance.face.card.lowQuality"
+            }
+          />
         </div>
       )}
     </div>

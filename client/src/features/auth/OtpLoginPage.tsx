@@ -16,6 +16,7 @@ import { EggIcon } from "../../components/icons.js";
 import { PhoneField } from "../../components/PhoneField.js";
 import { Button, FormAlert, TextField } from "../../components/ui.js";
 import { LanguageSwitcher } from "../../i18n/LanguageSwitcher.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { OfflineNotice } from "../../pwa/OfflineNotice.js";
 import { AuthMethodTabs } from "./AuthMethodTabs.js";
 import "./AuthPages.css";
@@ -161,7 +162,7 @@ export function OtpLoginPage(): React.ReactElement {
 
           {step.name === "phone" ? (
             <form onSubmit={handlePhoneSubmit} className="stack" noValidate>
-              <h1 className="signin__title">{t("auth.otpLogin.title")}</h1>
+              <h1 className="signin__title">{t("auth.otpLogin.title")} <SpeakButton sentenceId="login.otp" /></h1>
               <p className="signin__subtitle">
                 {t("auth.otpLogin.subtitle")}
               </p>

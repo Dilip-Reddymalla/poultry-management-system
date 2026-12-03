@@ -10,6 +10,7 @@ import { EggIcon } from "../../components/icons.js";
 import { AlertTriangle, Camera, RefreshCw } from "lucide-react";
 import { Button, FormAlert } from "../../components/ui.js";
 import { LanguageSwitcher } from "../../i18n/LanguageSwitcher.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { OfflineNotice } from "../../pwa/OfflineNotice.js";
 import { AuthMethodTabs } from "./AuthMethodTabs.js";
 import "./AuthPages.css";
@@ -201,7 +202,7 @@ export function FaceLoginPage(): React.ReactElement {
             <LanguageSwitcher />
           </div>
 
-          <h1 className="signin__title"><Camera size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("auth.faceLogin.title")}</h1>
+          <h1 className="signin__title"><Camera size={18} style={{ verticalAlign: "middle", marginRight: 6 }} /> {t("auth.faceLogin.title")} <SpeakButton sentenceId="login.face" /></h1>
 
           <OfflineNotice />
           <AuthMethodTabs />

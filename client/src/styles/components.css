@@ -1508,10 +1508,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--moss);
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-soft);
+  background: var(--moss-soft);
+  color: var(--moss);
   cursor: pointer;
   line-height: 1;
   transition: border-color 120ms ease, background-color 120ms ease,
@@ -1519,8 +1519,8 @@
 }
 
 .speak-btn:hover {
-  border-color: var(--moss);
-  color: var(--moss);
+  background: var(--moss);
+  color: #fff;
 }
 
 .speak-btn:active {
@@ -1528,32 +1528,32 @@
 }
 
 .speak-btn--sm {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
 }
 
 .speak-btn--sm svg {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
 }
 
 .speak-btn--md {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
 }
 
 .speak-btn--md svg {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
 }
 
 @media (max-width: 560px) {
   .speak-btn--md {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
   }
   .speak-btn--md svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   }
 }

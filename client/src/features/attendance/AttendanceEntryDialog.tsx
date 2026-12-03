@@ -44,6 +44,7 @@ import { useGeolocation } from "../../hooks/useGeolocation.js";
 import { StatusChoice } from "./StatusChoice.js";
 import { ShiftChoice } from "./ShiftChoice.js";
 import { LocationStatusAlert } from "./LocationStatusAlert.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 interface AttendanceEntryDialogProps {
   defaultDate: string;
@@ -225,7 +226,11 @@ export function AttendanceEntryDialog({
   return (
     <Dialog
       title={t("attendance.recordAttendance")}
-      description={t("attendance.entry.description")}
+      description={
+        <span className="dialog__description-inline">
+          {t("attendance.entry.description")} <SpeakButton sentenceId="attendance.entry.intro" />
+        </span>
+      }
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>

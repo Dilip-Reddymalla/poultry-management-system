@@ -7,7 +7,7 @@ import "./Dialog.css";
 
 interface DialogProps {
   title: string;
-  description?: string;
+  description?: React.ReactNode;
   onClose: () => void;
   children: React.ReactNode;
 }

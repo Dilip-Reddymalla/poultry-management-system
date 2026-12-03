@@ -13,6 +13,7 @@
     "cancel": "Cancel",
     "save": "Save",
     "languageSaved": "Language changed to English",
+    "readAloud": "Read aloud",
     "edit": "Edit",
     "delete": "Delete",
     "close": "Close",
@@ -1045,6 +1046,7 @@
     },
     "bulk": {
       "title": "Mark many people at once",
+      "description": "Select the people to mark and choose a status.",
       "locationBlocked": "⛔ Attendance Blocked: Location could not be acquired via GPS or network. Please check connection and allow location access.",
       "savedOffline": "Saved {{count}} record(s) offline — will sync when back online.",
       "partialFailure": "Saved {{fulfilled}} records. Failed to save {{rejected}} records (likely already recorded).",

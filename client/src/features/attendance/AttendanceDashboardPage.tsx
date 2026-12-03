@@ -19,6 +19,7 @@ import {
 import type { Shift, Shed, Attendance, Farm } from "../../api/types.js";
 import { SHIFTS } from "../../api/types.js";
 import { PageHeader } from "../../layout/PageHeader.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { useResource } from "../../hooks/useResource.js";
 import { useToast } from "../../components/use-toast.js";
 import { statusLabel, todayInputValue } from "../../lib/display.js";
@@ -663,7 +664,10 @@ export function AttendanceDashboardPage(): React.ReactElement {
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div>
-              <h1 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>{t("attendanceDashboard.commandTitle")}</h1>
+              <h1 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
+                {t("attendanceDashboard.commandTitle")}{" "}
+                <SpeakButton sentenceId="attendance.dashboard.intro" />
+              </h1>
               <p className="muted" style={{ fontSize: "0.75rem", margin: 0 }}>{t("attendanceDashboard.commandSubtitle")}</p>
             </div>
           </div>
@@ -754,7 +758,11 @@ export function AttendanceDashboardPage(): React.ReactElement {
       ) : (
         <PageHeader
           eyebrow="Operations"
-          title={t("attendance.liveTitle")}
+          title={
+            <span className="page-header__title-inline">
+              {t("attendance.liveTitle")} <SpeakButton sentenceId="attendance.dashboard.intro" />
+            </span>
+          }
           actions={
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
               <Button

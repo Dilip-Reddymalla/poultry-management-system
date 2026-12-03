@@ -15,6 +15,7 @@ import {
 import type { Attendance, Farm, Shift } from "../../api/types.js";
 import { SHIFTS } from "../../api/types.js";
 import { PageHeader } from "../../layout/PageHeader.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { useResource } from "../../hooks/useResource.js";
 import { useToast } from "../../components/use-toast.js";
 import { statusLabel, todayInputValue } from "../../lib/display.js";
@@ -378,7 +379,13 @@ export function AttendanceApprovalsPage(): React.ReactElement {
   return (
     <>
       <div className="stack" style={{ gap: isMobile ? "0.85rem" : "1.25rem" }}>
-      <PageHeader title={t("attendance.approvalsTitle")} />
+      <PageHeader
+        title={
+          <span className="page-header__title-inline">
+            {t("attendance.approvalsTitle")} <SpeakButton sentenceId="attendance.approvals.intro" />
+          </span>
+        }
+      />
 
       {/* KPI Insight Metric Cards */}
       <div

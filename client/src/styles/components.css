@@ -1500,3 +1500,60 @@
     min-height: 28px;
   }
 }
+
+/* Read-aloud button ------------------------------------------------------ */
+
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  line-height: 1;
+  transition: border-color 120ms ease, background-color 120ms ease,
+    color 120ms ease;
+}
+
+.speak-btn:hover {
+  border-color: var(--moss);
+  color: var(--moss);
+}
+
+.speak-btn:active {
+  transform: scale(0.96);
+}
+
+.speak-btn--sm {
+  width: 26px;
+  height: 26px;
+}
+
+.speak-btn--sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.speak-btn--md {
+  width: 34px;
+  height: 34px;
+}
+
+.speak-btn--md svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 560px) {
+  .speak-btn--md {
+    width: 30px;
+    height: 30px;
+  }
+  .speak-btn--md svg {
+    width: 16px;
+    height: 16px;
+  }
+}

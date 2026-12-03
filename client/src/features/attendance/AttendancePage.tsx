@@ -30,6 +30,7 @@ import "./Attendance.css";
 import { useToast } from "../../components/use-toast.js";
 import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { formatDate, statusLabel, todayInputValue } from "../../lib/display.js";
 import { useAutoSelectFarm } from "../../lib/farm-selection.js";
 import {
@@ -299,7 +300,11 @@ export function AttendancePage({
     <div className="stack">
       <PageHeader
         eyebrow={t("attendance.pageEyebrow")}
-        title={t("attendance.pageTitle")}
+        title={
+          <span className="page-header__title-inline">
+            {t("attendance.pageTitle")} <SpeakButton sentenceId="attendance.list.intro" />
+          </span>
+        }
         actions={
           can("attendance:create") || can("report:export") ? (
             <div className="attendance-actions">

@@ -28,6 +28,7 @@ import { FaceAttendanceFeedback } from "./face-attendance/FaceAttendanceFeedback
 import { FaceCard } from "./face-attendance/FaceCard.js";
 import { TourOverlay } from "../../components/TourOverlay.js";
 import { HelpIcon } from "../../components/icons.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { Target } from "lucide-react";
 import "./Attendance.css";
 
@@ -641,7 +642,7 @@ export function FaceAttendancePage(): React.ReactElement {
       <div style={styles.header}>
         <h1 style={styles.title}><Target size={20} style={{ verticalAlign: "middle", marginRight: 8 }} /> {t("attendance.faceAttendance")}</h1>
         <p style={styles.subtitle}>
-          {t("faceAttendance.subtitle")}
+          {t("faceAttendance.subtitle")} <SpeakButton sentenceId="attendance.face.intro" />
         </p>
       </div>
 

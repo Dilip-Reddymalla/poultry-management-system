@@ -9,6 +9,7 @@ import { useAuth } from "../../auth/use-auth.js";
 import { EggIcon } from "../../components/icons.js";
 import { Button, FormAlert, TextField } from "../../components/ui.js";
 import { LanguageSwitcher } from "../../i18n/LanguageSwitcher.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { InstallButton } from "../../pwa/InstallButton.js";
 import { OfflineNotice } from "../../pwa/OfflineNotice.js";
 import { AuthMethodTabs } from "./AuthMethodTabs.js";
@@ -76,7 +77,7 @@ export function LoginPage(): React.ReactElement {
           </span>
         </div>
         <p className="signin__lede">
-          {t("auth.login.tagline")}
+          {t("auth.login.tagline")} <SpeakButton sentenceId="login.intro" />
         </p>
         <ShedRowMotif />
         <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: "8px", paddingTop: "1.5rem" }}>

@@ -17,6 +17,7 @@ import {
 import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { formatNumber } from "../../lib/display.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { AttendanceAvatar } from "../attendance/AttendanceAvatar.js";
 import { FirstRunGuide } from "./FirstRunGuide.js";
 import { FieldHome } from "./FieldHome.js";
@@ -147,7 +148,9 @@ export function DashboardPage(): React.ReactElement {
         <section className="quick-action">
           <div className="quick-action__text">
             <p className="eyebrow">{t("dashboard.quickActionEyebrow")}</p>
-            <h2 className="quick-action__title">{t("dashboard.quickActionTitle")}</h2>
+            <h2 className="quick-action__title">
+              {t("dashboard.quickActionTitle")} <SpeakButton sentenceId="dashboard.quickAction" />
+            </h2>
           </div>
           <Button
             variant="success"

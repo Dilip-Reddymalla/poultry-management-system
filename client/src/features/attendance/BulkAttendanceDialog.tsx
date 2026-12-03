@@ -39,6 +39,7 @@ import {
 import { ShiftChoice } from "./ShiftChoice.js";
 import { LocationStatusAlert } from "./LocationStatusAlert.js";
 import { AttendanceAvatar } from "./AttendanceAvatar.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 interface BulkAttendanceDialogProps {
   defaultDate: string;
@@ -268,7 +269,15 @@ export function BulkAttendanceDialog({
     (personType === "EMPLOYEE" ? employees.loading : workers.loading) || markedIds.loading;
 
   return (
-    <Dialog title={t("attendance.bulk.title")} onClose={onClose}>
+    <Dialog
+      title={t("attendance.bulk.title")}
+      description={
+        <span className="dialog__description-inline">
+          {t("attendance.bulk.description")} <SpeakButton sentenceId="attendance.bulk.intro" />
+        </span>
+      }
+      onClose={onClose}
+    >
       <form className="stack" onSubmit={handleSubmit}>
         <LocationStatusAlert
           latitude={latitude}

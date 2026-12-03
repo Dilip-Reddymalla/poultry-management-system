@@ -77,7 +77,7 @@ export function LoginPage(): React.ReactElement {
           </span>
         </div>
         <p className="signin__lede">
-          {t("auth.login.tagline")} <SpeakButton sentenceId="login.intro" />
+          {t("auth.login.tagline")}
         </p>
         <ShedRowMotif />
         <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: "8px", paddingTop: "1.5rem" }}>
@@ -113,7 +113,7 @@ export function LoginPage(): React.ReactElement {
         </div>
         <form className="signin__form" onSubmit={handleSubmit} noValidate>
           <AuthMethodTabs />
-          <h1 className="signin__title">{t("auth.login.title")}</h1>
+          <h1 className="signin__title">{t("auth.login.title")} <SpeakButton sentenceId="login.intro" /></h1>
           <p className="signin__subtitle">
             {t("auth.login.subtitle")}
           </p>

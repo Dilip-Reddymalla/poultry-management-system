@@ -1574,4 +1574,19 @@
   .page-header__title .speak-btn {
     margin-left: 0.2rem;
   }
+  /* Compact inline labels (KPI chip eyebrows, thin table headers) keep the
+   * button tiny so a fixed-width chip or narrow column never overflows. */
+  .eyebrow .speak-btn,
+  .field__label .speak-btn,
+  th .speak-btn {
+    width: 20px;
+    height: 20px;
+    margin-left: 0.15rem;
+  }
+  .eyebrow .speak-btn svg,
+  .field__label .speak-btn svg,
+  th .speak-btn svg {
+    width: 11px;
+    height: 11px;
+  }
 }

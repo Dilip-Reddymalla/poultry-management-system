@@ -240,11 +240,17 @@ export function WorkersPage(): React.ReactElement {
         ) : rows.length === 0 ? (
           <div className="panel__pad">
             <EmptyState
-              title={filtered ? t("workers.noMatches.title") : t("workers.noWorkers.title")}
+              title={
+                <>
+                  {filtered ? t("workers.noMatches.title") : t("workers.noWorkers.title")}{" "}
+                  <SpeakButton labelKey={filtered ? "workers.noMatches.title" : "workers.noWorkers.title"} />
+                </>
+              }
               description={
-                filtered
-                  ? t("workers.noMatches.description")
-                  : t("workers.noWorkers.description")
+                <>
+                  {filtered ? t("workers.noMatches.description") : t("workers.noWorkers.description")}{" "}
+                  <SpeakButton labelKey={filtered ? "workers.noMatches.description" : "workers.noWorkers.description"} />
+                </>
               }
               {...(filtered
                 ? {

@@ -291,11 +291,17 @@ export function EmployeesPage(): React.ReactElement {
         ) : rows.length === 0 ? (
           <div className="panel__pad">
             <EmptyState
-              title={filtered ? t("employees.noMatches.title") : t("employees.noEmployees.title")}
+              title={
+                <>
+                  {filtered ? t("employees.noMatches.title") : t("employees.noEmployees.title")}{" "}
+                  <SpeakButton labelKey={filtered ? "employees.noMatches.title" : "employees.noEmployees.title"} />
+                </>
+              }
               description={
-                filtered
-                  ? t("employees.noMatches.description")
-                  : t("employees.noEmployees.description")
+                <>
+                  {filtered ? t("employees.noMatches.description") : t("employees.noEmployees.description")}{" "}
+                  <SpeakButton labelKey={filtered ? "employees.noMatches.description" : "employees.noEmployees.description"} />
+                </>
               }
               {...(filtered
                 ? {

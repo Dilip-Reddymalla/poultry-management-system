@@ -404,8 +404,8 @@ export function EmptyState({
   action,
   icon,
 }: {
-  title: string;
-  description: string;
+  title: React.ReactNode;
+  description: React.ReactNode;
   action?: React.ReactNode;
   icon?: React.ComponentType<{ className?: string }>;
 }): React.ReactElement {

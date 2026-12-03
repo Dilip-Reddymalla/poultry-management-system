@@ -82,15 +82,15 @@ export function TodayOverview(): React.ReactElement {
           <div className="skeleton" style={{ height: "48px", maxWidth: "420px" }} />
         </div>
       ) : resource.error ? (
-        <div className="panel__pad muted">{t("dashboard.today.unavailable")}</div>
+        <div className="panel__pad muted">{t("dashboard.today.unavailable")} <SpeakButton labelKey="dashboard.today.unavailable" /></div>
       ) : (
         <>
           <div className="today-overview__grid">
             <Stat label={t("dashboard.today.present")} labelKey="dashboard.today.present" value={totals.present} tone="moss" />
             <Stat label={t("dashboard.today.absent")} labelKey="dashboard.today.absent" value={totals.absent} tone="rust" />
-            <Stat label={t("dashboard.today.halfDay")} value={totals.halfDay} tone="clay" />
-            <Stat label={t("dashboard.today.leave")} value={totals.leave} tone="ink" />
-            <Stat label={t("dashboard.today.recorded")} value={totals.recorded} tone="ink" />
+            <Stat label={t("dashboard.today.halfDay")} labelKey="dashboard.today.halfDay" value={totals.halfDay} tone="clay" />
+            <Stat label={t("dashboard.today.leave")} labelKey="dashboard.today.leave" value={totals.leave} tone="ink" />
+            <Stat label={t("dashboard.today.recorded")} labelKey="dashboard.today.recorded" value={totals.recorded} tone="ink" />
             {canApprove ? (
               <Stat
                 label={t("dashboard.today.pendingApprovals")}
@@ -109,7 +109,7 @@ export function TodayOverview(): React.ReactElement {
           </div>
           {totals.recorded === 0 ? (
             <div className="today-overview__empty">
-              <p className="muted">{t("dashboard.today.noneYet")}</p>
+              <p className="muted">{t("dashboard.today.noneYet")} <SpeakButton labelKey="dashboard.today.noneYet" /></p>
               <Link className="button button--primary" to="/attendance/face">
                 {t("dashboard.today.recordFirst")}
               </Link>

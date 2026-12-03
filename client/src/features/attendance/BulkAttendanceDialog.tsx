@@ -295,8 +295,10 @@ export function BulkAttendanceDialog({
         />
 
         <div className="filters">
-          <label className="filters__field">
-            {t("attendance.bulk.date")}
+          <div className="filters__field">
+            <span className="field__label">
+              {t("attendance.bulk.date")} <SpeakButton labelKey="attendance.bulk.date" />
+            </span>
             <input
               type="date"
               className="input"
@@ -307,10 +309,12 @@ export function BulkAttendanceDialog({
               }}
               required
             />
-          </label>
+          </div>
           {showFarm && !soleFarmId && (
-            <label className="filters__field">
-              {t("attendance.bulk.farm")}
+            <div className="filters__field">
+              <span className="field__label">
+                {t("attendance.bulk.farm")} <SpeakButton labelKey="attendance.bulk.farm" />
+              </span>
               <select
                 className="input select"
                 value={farmId}
@@ -328,10 +332,13 @@ export function BulkAttendanceDialog({
                   </option>
                 ))}
               </select>
-            </label>
+            </div>
           )}
-          <label className="filters__field">
-            {t("attendance.bulk.shedLocation")}
+          <div className="filters__field">
+            <span className="field__label">
+              {t("attendance.bulk.shedLocation")}{" "}
+              <SpeakButton labelKey="attendance.bulk.shedLocation" />
+            </span>
             <select className="input select" value={shedId} onChange={(e) => setShedId(e.target.value)}>
               <option value="">{t("attendance.bulk.noSpecificShed")}</option>
               {sheds.data
@@ -347,7 +354,7 @@ export function BulkAttendanceDialog({
                   </option>
                 ))}
             </select>
-          </label>
+          </div>
         </div>
 
         <ShiftChoice
@@ -389,32 +396,30 @@ export function BulkAttendanceDialog({
           </div>
         </div>
         <div>
-          <label>
-            <span className="field__label">{t("attendance.bulk.search")}</span>
-            <input
-              type="text"
-              className="input"
-              placeholder={t("attendance.bulk.searchPlaceholder")}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </label>
+          <span className="field__label">{t("attendance.bulk.search")}</span>{" "}
+          <SpeakButton labelKey="attendance.bulk.search" />
+          <input
+            type="text"
+            className="input"
+            placeholder={t("attendance.bulk.searchPlaceholder")}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </div>
         <div>
-          <label>
-            <span className="field__label">{t("attendance.bulk.statusToApply")}</span>
-            <select
-              className="input select"
-              value={status}
-              onChange={(e) => setStatus(e.target.value as AttendanceStatus)}
-            >
-              {ATTENDANCE_STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {statusLabel(s)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <span className="field__label">{t("attendance.bulk.statusToApply")}</span>{" "}
+          <SpeakButton labelKey="attendance.bulk.statusToApply" />
+          <select
+            className="input select"
+            value={status}
+            onChange={(e) => setStatus(e.target.value as AttendanceStatus)}
+          >
+            {ATTENDANCE_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {statusLabel(s)}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div
@@ -462,7 +467,7 @@ export function BulkAttendanceDialog({
                   aria-label={t("attendance.bulk.selectAll")}
                   style={{ margin: 0, accentColor: "var(--moss)" }}
                 />
-                <span>{t("attendance.bulk.selectAll")}</span>
+                <span>{t("attendance.bulk.selectAll")} <SpeakButton labelKey="attendance.bulk.selectAll" /></span>
               </li>
               {displayedPeople.map((person) => {
                 const selected = selectedIds.has(person.id);

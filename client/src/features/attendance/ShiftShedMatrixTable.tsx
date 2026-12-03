@@ -139,7 +139,7 @@ export function ShiftShedMatrixTable({
             {shiftShedMatrix.length === 0 ? (
               <tr>
                 <td colSpan={6} style={{ textAlign: "center", padding: "2rem" }} className="muted">
-                  {t("attendance.matrix.noStationRecords")}
+                  <>{t("attendance.matrix.noStationRecords")} <SpeakButton labelKey="attendance.matrix.noStationRecords" /></>
                 </td>
               </tr>
             ) : (

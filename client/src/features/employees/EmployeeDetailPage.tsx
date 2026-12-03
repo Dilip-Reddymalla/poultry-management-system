@@ -225,9 +225,12 @@ export function EmployeeDetailPage(): React.ReactElement {
             gap: "8px",
           }}
         >
-          <span style={{ fontWeight: 600, color: "#6d28d9", fontSize: "0.9rem" }}>
-            ⭐ {t("employees.detail.promotedFrom", "From")}: {record.promotedFromWorker.workerId}
-          </span>
+            <span
+              style={{ fontWeight: 600, color: "#6d28d9", fontSize: "0.9rem" }}
+            >
+              ⭐ {t("employees.detail.promotedFrom", "From")}: {record.promotedFromWorker.workerId}{" "}
+              <SpeakButton labelKey="employees.detail.promotedFrom" />
+            </span>
           <Link
             to={`/workers/${record.promotedFromWorker.id}`}
             className="button button--secondary"

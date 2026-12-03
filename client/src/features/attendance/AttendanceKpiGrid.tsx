@@ -411,8 +411,8 @@ export function AttendanceKpiGrid({
             )}
           </div>
           <div style={{ display: "flex", gap: "0.75rem", fontSize: "0.78rem", color: "var(--ink-soft)" }}>
-            <span>👔 {t("attendance.kpi.employees")}: <strong>{metrics.presentEmployees}</strong></span>
-            <span>🚜 {t("attendance.kpi.workers")}: <strong>{metrics.presentWorkers}</strong></span>
+            <span>👔 {t("attendance.kpi.employees")}: <SpeakButton labelKey="attendance.kpi.employees" /> <strong>{metrics.presentEmployees}</strong></span>
+            <span>🚜 {t("attendance.kpi.workers")}: <SpeakButton labelKey="attendance.kpi.workers" /> <strong>{metrics.presentWorkers}</strong></span>
           </div>
         </div>
 
@@ -437,7 +437,7 @@ export function AttendanceKpiGrid({
             <span style={{ fontSize: "2rem", fontWeight: 700, color: "var(--rust)", lineHeight: 1 }}>
               {metrics.absentCount}
             </span>
-            <span className="muted" style={{ fontSize: "0.85rem" }}>{t("attendance.kpi.absent")}</span>
+            <span className="muted" style={{ fontSize: "0.85rem" }}>{t("attendance.kpi.absent")} <SpeakButton labelKey="attendance.kpi.absent" /></span>
             {metrics.leaveCount > 0 && (
               <span style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--clay)" }}>
                 {t("attendance.kpi.onLeave", { count: metrics.leaveCount })}
@@ -507,7 +507,7 @@ export function AttendanceKpiGrid({
               <span style={{ fontSize: "2rem", fontWeight: 700, color: metrics.pendingApprovalCount > 0 ? "var(--clay)" : "var(--moss)", lineHeight: 1 }}>
                 {metrics.pendingApprovalCount}
               </span>
-              <span className="muted" style={{ fontSize: "0.85rem" }}>{t("attendance.kpi.pending")}</span>
+              <span className="muted" style={{ fontSize: "0.85rem" }}>{t("attendance.kpi.pending")} <SpeakButton labelKey="attendance.kpi.pending" /></span>
             </div>
             {metrics.pendingApprovalCount > 0 && canApprove && (
               <button

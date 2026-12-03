@@ -80,22 +80,27 @@ export function ExportAttendanceDialog({
       onClose={onClose}
     >
       <form className="dialog__form" onSubmit={handleSubmit} noValidate>
-        <label className="field-row">
-          <span className="label">{t("attendance.export.scope")}</span>
+        <div className="field-row">
+          <span className="label">
+            {t("attendance.export.scope")} <SpeakButton labelKey="attendance.export.scope" />
+          </span>
           <select className="input select" value={scope} onChange={(e) => setScope(e.target.value as any)}>
             <option value="all">{t("attendance.export.allPeople")}</option>
             <option value="employees">{t("attendance.export.employeesOnly")}</option>
             <option value="workers">{t("attendance.export.workersOnly")}</option>
           </select>
-        </label>
+        </div>
 
-        <label className="field-row">
-          <span className="label">{t("attendance.export.dateFilter")}</span>
+        <div className="field-row">
+          <span className="label">
+            {t("attendance.export.dateFilter")}{" "}
+            <SpeakButton labelKey="attendance.export.dateFilter" />
+          </span>
           <select className="input select" value={dateMode} onChange={(e) => setDateMode(e.target.value as any)}>
             <option value="day">{t("attendance.export.specificDay")}</option>
             <option value="range">{t("attendance.export.dateRange")}</option>
           </select>
-        </label>
+        </div>
 
         {dateMode === "day" ? (
           <TextField
@@ -124,8 +129,11 @@ export function ExportAttendanceDialog({
           </div>
         )}
 
-        <label className="field-row">
-          <span className="label">{t("attendance.export.farmOptional")}</span>
+        <div className="field-row">
+          <span className="label">
+            {t("attendance.export.farmOptional")}{" "}
+            <SpeakButton labelKey="attendance.export.farmOptional" />
+          </span>
           <select className="input select" value={farmId} onChange={(e) => setFarmId(e.target.value)}>
             <option value="">{t("attendance.export.allFarms")}</option>
             {(farms.data ?? []).map((farm) => (
@@ -134,7 +142,7 @@ export function ExportAttendanceDialog({
               </option>
             ))}
           </select>
-        </label>
+        </div>
 
         {error && (
           <p

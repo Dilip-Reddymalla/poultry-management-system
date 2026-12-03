@@ -298,7 +298,7 @@ export function MarkUnmarkedAbsentDialog({
         >
           {summaryResource.loading ? (
             <p style={{ margin: 0, fontSize: "0.875rem" }}>
-              <Spinner label={t("attendance.markAbsentDialog.checkingRoster")} /> {t("attendance.markAbsentDialog.checkingRosterDesc")}
+              <Spinner label={t("attendance.markAbsentDialog.checkingRoster")} /> {t("attendance.markAbsentDialog.checkingRosterDesc")} <SpeakButton labelKey="attendance.markAbsentDialog.checkingRosterDesc" />
             </p>
           ) : targetCount === 0 ? (
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--moss)" }}>

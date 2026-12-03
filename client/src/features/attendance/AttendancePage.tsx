@@ -397,7 +397,7 @@ export function AttendancePage({
 
       {personMode ? (
         <div className="notice">
-          <span>{t("attendance.personHistory")}</span>
+          <span>{t("attendance.personHistory")} <SpeakButton labelKey="attendance.personHistory" /></span>
           <Link className="notice__link" to="/attendance">
             {t("attendance.backToRoster")}
           </Link>
@@ -678,12 +678,12 @@ export function AttendancePage({
               <table className="table">
                 <thead>
                   <tr>
-                    <th scope="col">{t("attendance.date")}</th>
+                    <th scope="col">{t("attendance.date")} <SpeakButton labelKey="attendance.date" /></th>
                     <th scope="col">{t("attendance.person")} <SpeakButton labelKey="attendance.person" /></th>
                     {showFarm ? <th scope="col">{t("common.farm")}</th> : null}
                     <th scope="col">{t("attendance.shed")} <SpeakButton labelKey="attendance.shed" /></th>
-                    <th scope="col">{t("attendance.shift.label")}</th>
-                    <th scope="col">{t("common.status")}</th>
+                    <th scope="col">{t("attendance.shift.label")} <SpeakButton labelKey="attendance.shift.label" /></th>
+                    <th scope="col">{t("common.status")} <SpeakButton labelKey="common.status" /></th>
                     <th scope="col">{t("attendance.approval")} <SpeakButton labelKey="attendance.approval" /></th>
                   </tr>
                 </thead>

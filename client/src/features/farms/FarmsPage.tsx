@@ -106,9 +106,15 @@ export function FarmsPage(): React.ReactElement {
             <table className="table">
               <thead>
                 <tr>
-                  <th scope="col">{t("farms.code")}</th>
-                  <th scope="col">{t("common.farm")}</th>
-                  <th scope="col">{t("farms.company")}</th>
+                  <th scope="col">
+                    {t("farms.code")} <SpeakButton labelKey="farms.code" />
+                  </th>
+                  <th scope="col">
+                    {t("common.farm")} <SpeakButton labelKey="common.farm" />
+                  </th>
+                  <th scope="col">
+                    {t("farms.company")} <SpeakButton labelKey="farms.company" />
+                  </th>
                   <th scope="col">{t("common.status")}</th>
                 </tr>
               </thead>

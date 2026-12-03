@@ -191,7 +191,9 @@ export function FarmFormDialog({
 
         <div style={{ marginTop: "1rem", padding: "0.75rem", border: "1px solid var(--border-color, #e2e8f0)", borderRadius: "8px", background: "var(--card-bg, #f8fafc)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-            <span style={{ fontWeight: 600, fontSize: "0.875rem" }}>{t("farms.form.geofencingTitle")}</span>
+            <span style={{ fontWeight: 600, fontSize: "0.875rem" }}>
+              {t("farms.form.geofencingTitle")} <SpeakButton labelKey="farms.form.geofencingTitle" />
+            </span>
             <Button
               type="button"
               variant="secondary"
@@ -258,7 +260,7 @@ export function FarmFormDialog({
             <span>{t("farms.form.enableAutoAbsent")}</span>
           </label>
           <p className="muted" style={{ fontSize: "0.75rem", marginTop: "0.25rem", marginLeft: "1.6rem", marginBottom: autoAbsentEnabled ? "0.75rem" : 0 }}>
-            {t("farms.form.autoAbsentDescription")}
+            {t("farms.form.autoAbsentDescription")} <SpeakButton labelKey="farms.form.autoAbsentDescription" />
           </p>
 
           {autoAbsentEnabled && (

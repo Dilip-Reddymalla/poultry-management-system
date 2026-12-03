@@ -384,9 +384,13 @@ export function EmployeesPage(): React.ReactElement {
                         </span>
                       </button>
                     </th>
-                    <th scope="col">{t("employees.designation")}</th>
+                    <th scope="col">
+                      {t("employees.designation")} <SpeakButton labelKey="employees.designation" />
+                    </th>
                     {showFarm ? <th scope="col">{t("common.farm")}</th> : null}
-                    <th scope="col">{t("employees.joined")}</th>
+                    <th scope="col">
+                      {t("employees.joined")} <SpeakButton labelKey="employees.joined" />
+                    </th>
                     <th scope="col">
                       <button
                         type="button"

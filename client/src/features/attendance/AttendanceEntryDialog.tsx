@@ -349,14 +349,19 @@ export function AttendanceEntryDialog({
           </div>
         </div>
 
-        <TextField
-          id="attendance-search"
-          label={t("attendance.entry.searchPerson")}
-          value={search}
-          placeholder={t("attendance.entry.typeNameOrCode")}
-          disabled={farmId === ""}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+        <div className="field">
+          <label className="field__label" htmlFor="attendance-search">
+            {t("attendance.entry.searchPerson")} <SpeakButton labelKey="attendance.entry.searchPerson" />
+          </label>
+          <input
+            id="attendance-search"
+            className="input"
+            value={search}
+            placeholder={t("attendance.entry.typeNameOrCode")}
+            disabled={farmId === ""}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </div>
 
         {peopleError ? <FormAlert error={peopleError} /> : null}
 
@@ -407,16 +412,30 @@ export function AttendanceEntryDialog({
           compact
         />
 
-        <TextField
-          id="attendance-notes"
-          label={t("attendance.entry.notes")}
-          value={notes}
-          hint={t("attendance.entry.notesHint")}
-          errors={error?.fieldErrors?.notes}
-          onChange={(event) => {
-            setNotes(event.target.value);
-          }}
-        />
+        <div className="field">
+          <label className="field__label" htmlFor="attendance-notes">
+            {t("attendance.entry.notes")} <SpeakButton labelKey="attendance.entry.notes" />
+          </label>
+          <input
+            id="attendance-notes"
+            className="input"
+            value={notes}
+            aria-invalid={error?.fieldErrors?.notes ? true : undefined}
+            aria-describedby={error?.fieldErrors?.notes ? "attendance-notes-error" : undefined}
+            onChange={(event) => {
+              setNotes(event.target.value);
+            }}
+          />
+          {error?.fieldErrors?.notes ? (
+            <p className="field__error" id="attendance-notes-error">
+              {error.fieldErrors.notes[0]}
+            </p>
+          ) : (
+            <p className="field__hint">
+              {t("attendance.entry.notesHint")} <SpeakButton labelKey="attendance.entry.notesHint" />
+            </p>
+          )}
+        </div>
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>

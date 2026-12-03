@@ -155,7 +155,7 @@ export function ForgotPasswordPage(): React.ReactElement {
             <form onSubmit={handleResetPassword} className="stack" noValidate>
               <h1 className="signin__title">{t("auth.forgotPassword.newPasswordTitle")} <SpeakButton labelKey="auth.forgotPassword.newPasswordTitle" /></h1>
               <p className="signin__subtitle">
-                {t("auth.forgotPassword.codeSentTo")}{" "}
+                {t("auth.forgotPassword.codeSentTo")} <SpeakButton labelKey="auth.forgotPassword.codeSentTo" />{" "}
                 <span className="numeric">{phone}</span>.
               </p>
 

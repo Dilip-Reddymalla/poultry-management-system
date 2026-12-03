@@ -16,6 +16,7 @@ import {
   StatusTag,
 } from "../../components/ui.js";
 import { useToast } from "../../components/use-toast.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { useResource } from "../../hooks/useResource.js";
 import { PageHeader } from "../../layout/PageHeader.js";
 import { formatNumber } from "../../lib/display.js";
@@ -205,8 +206,8 @@ export function CompanyDetailPage(): React.ReactElement {
                     <thead>
                       <tr>
                         <th scope="col">{t("companies.detail.codeColumn")}</th>
-                        <th scope="col">{t("common.farm")}</th>
-                        <th scope="col">{t("common.status")}</th>
+                        <th scope="col">{t("common.farm")} <SpeakButton labelKey="common.farm" /></th>
+                        <th scope="col">{t("common.status")} <SpeakButton labelKey="common.status" /></th>
                       </tr>
                     </thead>
                     <tbody>

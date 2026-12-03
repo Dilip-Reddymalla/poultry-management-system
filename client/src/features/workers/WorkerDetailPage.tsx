@@ -272,7 +272,9 @@ export function WorkerDetailPage(): React.ReactElement {
                     {record.promotedToEmployee.employeeId} →
                   </Link>
                 ) : (
-                  <span className="muted">{t("workers.detail.appAccessText")}</span>
+                  <span className="muted">
+                    {t("workers.detail.appAccessText")} <SpeakButton labelKey="workers.detail.appAccessText" />
+                  </span>
                 ),
               },
             ]}

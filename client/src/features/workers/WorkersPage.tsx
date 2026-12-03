@@ -337,7 +337,11 @@ export function WorkersPage(): React.ReactElement {
                         </span>
                       </button>
                     </th>
-                    {showFarm ? <th scope="col">{t("common.farm")}</th> : null}
+                    {showFarm ? (
+                      <th scope="col">
+                        {t("common.farm")} <SpeakButton labelKey="common.farm" />
+                      </th>
+                    ) : null}
                     <th scope="col">
                       <button
                         type="button"

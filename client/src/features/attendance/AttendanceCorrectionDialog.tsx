@@ -7,9 +7,10 @@ import {
 } from "../../api/resources.js";
 import type { Attendance, AttendanceStatus } from "../../api/types.js";
 import { Dialog } from "../../components/Dialog.js";
-import { Button, FormAlert, TextField } from "../../components/ui.js";
+import { Button, FormAlert } from "../../components/ui.js";
 import { useTranslation } from "react-i18next";
 import { StatusChoice } from "./StatusChoice.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 
 interface AttendanceCorrectionDialogProps {
   record: Attendance;
@@ -73,16 +74,29 @@ export function AttendanceCorrectionDialog({
           errors={error?.fieldErrors?.status}
         />
 
-        <TextField
-          id="correct-notes"
-          label={t("attendance.correction.notes")}
-          value={notes}
-          hint={t("attendance.correction.leaveBlank")}
-          errors={error?.fieldErrors?.notes}
-          onChange={(event) => {
-            setNotes(event.target.value);
-          }}
-        />
+        <div className="field">
+          <label className="field__label" htmlFor="correct-notes">
+            {t("attendance.correction.notes")} <SpeakButton labelKey="attendance.correction.notes" />
+          </label>
+          <input
+            id="correct-notes"
+            className="input"
+            value={notes}
+            onChange={(event) => {
+              setNotes(event.target.value);
+            }}
+          />
+          {error?.fieldErrors?.notes ? (
+            <p className="field__error" id="correct-notes-error">
+              {error.fieldErrors.notes[0]}
+            </p>
+          ) : (
+            <p className="field__hint">
+              {t("attendance.correction.leaveBlank")}{" "}
+              <SpeakButton labelKey="attendance.correction.leaveBlank" />
+            </p>
+          )}
+        </div>
 
         <div className="dialog__footer">
           <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>

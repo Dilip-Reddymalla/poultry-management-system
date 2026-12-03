@@ -183,10 +183,18 @@ export function ShedsPage(): React.ReactElement {
             <table className="table">
               <thead>
                 <tr>
-                  <th scope="col">{t("nav.sheds")}</th>
-                  <th scope="col">{t("common.farm")}</th>
-                  <th scope="col">{t("sheds.capacity")}</th>
-                  <th scope="col">{t("common.status")}</th>
+                  <th scope="col">
+                    {t("nav.sheds")} <SpeakButton labelKey="nav.sheds" />
+                  </th>
+                  <th scope="col">
+                    {t("common.farm")} <SpeakButton labelKey="common.farm" />
+                  </th>
+                  <th scope="col">
+                    {t("sheds.capacity")} <SpeakButton labelKey="sheds.capacity" />
+                  </th>
+                  <th scope="col">
+                    {t("common.status")} <SpeakButton labelKey="common.status" />
+                  </th>
                 </tr>
               </thead>
               <tbody>

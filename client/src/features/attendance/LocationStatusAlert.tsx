@@ -69,7 +69,7 @@ export function LocationStatusAlert({
           }}
         >
           <Spinner label={t("attendance.location.simpleAcquiring")} />
-          <span>{t("attendance.location.simpleAcquiring")}</span>
+          <span>{t("attendance.location.simpleAcquiring")} <SpeakButton labelKey="attendance.location.simpleAcquiring" /></span>
         </div>
       );
     }
@@ -131,7 +131,7 @@ export function LocationStatusAlert({
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-            <strong>{t("attendance.location.simpleError")}</strong>
+            <strong>{t("attendance.location.simpleError")}</strong> <SpeakButton labelKey="attendance.location.simpleError" />
             {onRetry && (
               <Button type="button" variant="ghost" style={{ padding: "4px 10px", fontSize: 12, background: "#fff", border: "1px solid #fca5a5", color: "#991b1b", fontWeight: 600 }} onClick={onRetry}>
                 {t("attendance.location.simpleRetry")}
@@ -204,7 +204,7 @@ export function LocationStatusAlert({
         }}
       >
         <Spinner label={t("attendance.location.acquiringGps")} />
-        <span>{t("attendance.location.detectingGps")}</span>
+        <span>{t("attendance.location.detectingGps")} <SpeakButton labelKey="attendance.location.detectingGps" /></span>
       </div>
     );
   }
@@ -235,7 +235,7 @@ export function LocationStatusAlert({
             {accuracy ? ` (±${Math.round(accuracy > 1000 ? accuracy / 1000 : accuracy)}${accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m")})` : ""}.
           </span>
           <span style={{ display: "block", fontSize: 11, color: "#b45309", marginTop: 2 }}>
-            {t("attendance.location.willSubmitApproval")}
+            {t("attendance.location.willSubmitApproval")} <SpeakButton labelKey="attendance.location.willSubmitApproval" />
           </span>
           <SpeakButton labelKey="attendance.location.ipFallbackActive" />
         </div>
@@ -279,7 +279,7 @@ export function LocationStatusAlert({
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <strong>{t("attendance.location.gpsNotAcquired")}</strong>
+            <strong>{t("attendance.location.gpsNotAcquired")}</strong> <SpeakButton labelKey="attendance.location.gpsNotAcquired" />
             {error && <span style={{ display: "block", fontSize: 12, marginTop: 2 }}>{error}</span>}
           </div>
           {onRetry && (
@@ -313,7 +313,7 @@ export function LocationStatusAlert({
             }}
           >
             <div style={{ flex: 1, fontSize: 12, color: "#92400e" }}>
-              <strong>{t("attendance.location.cantGetGps")}</strong> {t("attendance.location.useIpInstead")}
+              <strong>{t("attendance.location.cantGetGps")}</strong> <SpeakButton labelKey="attendance.location.cantGetGps" /> {t("attendance.location.useIpInstead")} <SpeakButton labelKey="attendance.location.useIpInstead" />
             </div>
             <Button
               type="button"

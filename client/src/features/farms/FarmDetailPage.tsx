@@ -301,7 +301,9 @@ export function FarmDetailPage(): React.ReactElement {
             <Panel bleed>
               <header className="panel__head">
                 <div>
-                  <p className="eyebrow">{t("farms.detail.shedBoardEyebrow")}</p>
+                  <p className="eyebrow">
+                    {t("farms.detail.shedBoardEyebrow")} <SpeakButton labelKey="farms.detail.shedBoardEyebrow" />
+                  </p>
                   <h2 className="panel__title">
                     {t("farms.detail.shedBoardTitle")} <SpeakButton labelKey="farms.detail.shedBoardTitle" />
                   </h2>

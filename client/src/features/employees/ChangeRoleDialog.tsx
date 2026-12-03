@@ -6,6 +6,7 @@ import { fetchRoles, updateEmployeeUserRole } from "../../api/resources.js";
 import type { Employee, Role } from "../../api/types.js";
 import { useAuth } from "../../auth/use-auth.js";
 import { Dialog } from "../../components/Dialog.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import {
   Button,
   FormAlert,
@@ -83,7 +84,8 @@ export function ChangeRoleDialog({
 
         {roles.loading ? (
           <p className="field__hint">
-            <Spinner label={t("employees.changeRole.loadingRoles")} /> {t("employees.changeRole.loadingRoles")}
+            <Spinner label={t("employees.changeRole.loadingRoles")} /> {t("employees.changeRole.loadingRoles")}{" "}
+            <SpeakButton labelKey="employees.changeRole.loadingRoles" />
           </p>
         ) : (
           <SelectField

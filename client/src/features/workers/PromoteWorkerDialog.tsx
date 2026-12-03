@@ -230,7 +230,8 @@ export function PromoteWorkerDialog({
             {t(
               "workers.promoteDialog.loginNotice",
               "Promotion creates a standard employee record. Login credentials and system roles can be created afterwards directly from their new employee profile.",
-            )}
+            )}{" "}
+            <SpeakButton labelKey="workers.promoteDialog.loginNotice" />
           </span>
         </div>
 

@@ -12,6 +12,7 @@ import {
   Spinner,
   TextField,
 } from "../../components/ui.js";
+import { SpeakButton } from "../../components/SpeakButton.js";
 import { useResource } from "../../hooks/useResource.js";
 
 interface ProvisionUserDialogProps {
@@ -71,12 +72,12 @@ export function ProvisionUserDialog({
 
         <TextField
           id="user-email"
-          label={t("employees.provision.workEmail")}
+          label={<>{t("employees.provision.workEmail")} <SpeakButton labelKey="employees.provision.workEmail" /></>}
           type="email"
           autoComplete="off"
           required
           value={email}
-          hint={t("employees.provision.emailHint")}
+          hint={<>{t("employees.provision.emailHint")} <SpeakButton labelKey="employees.provision.emailHint" /></>}
           errors={error?.fieldErrors.email}
           onChange={(event) => {
             setEmail(event.target.value);
@@ -85,15 +86,15 @@ export function ProvisionUserDialog({
 
         {roles.loading ? (
           <p className="field__hint">
-            <Spinner label={t("employees.provision.loadingRoles")} /> {t("employees.provision.loadingRoles")}
+            <Spinner label={t("employees.provision.loadingRoles")} /> {t("employees.provision.loadingRoles")} <SpeakButton labelKey="employees.provision.loadingRoles" />
           </p>
         ) : (
           <SelectField
             id="user-role"
-            label={t("employees.provision.role")}
+            label={<>{t("employees.provision.role")} <SpeakButton labelKey="employees.provision.role" /></>}
             required
             value={roleId}
-            hint={t("employees.provision.roleHint")}
+            hint={<>{t("employees.provision.roleHint")} <SpeakButton labelKey="employees.provision.roleHint" /></>}
             errors={error?.fieldErrors.roleId}
             onChange={(event) => {
               setRoleId(event.target.value);
@@ -112,11 +113,11 @@ export function ProvisionUserDialog({
         <div style={{ position: "relative" }}>
           <TextField
             id="user-password"
-            label={t("employees.provision.passwordOptional")}
+            label={<>{t("employees.provision.passwordOptional")} <SpeakButton labelKey="employees.provision.passwordOptional" /></>}
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             value={password}
-            hint={t("employees.provision.passwordHint")}
+            hint={<>{t("employees.provision.passwordHint")} <SpeakButton labelKey="employees.provision.passwordHint" /></>}
             errors={error?.fieldErrors.password}
             onChange={(event) => {
               setPassword(event.target.value);

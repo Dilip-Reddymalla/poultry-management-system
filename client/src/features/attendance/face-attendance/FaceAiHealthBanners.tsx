@@ -61,7 +61,7 @@ export function FaceAiHealthBanners({
             <div style={{ color: "#bfdbfe", fontSize: 13, lineHeight: 1.5 }}>
               {t("attendance.face.health.warmingUpIntro")}
               <SpeakButton labelKey="attendance.face.health.warmingUpIntro" />{" "}
-              <strong style={{ color: "#fff" }}>{t("attendance.face.health.warmingUpDuration")}</strong>.{" "}
+              <strong style={{ color: "#fff" }}>{t("attendance.face.health.warmingUpDuration")}</strong>{" "}<SpeakButton labelKey="attendance.face.health.warmingUpDuration" />.{" "}
               {t("attendance.face.health.warmingUpChecking")}
               <SpeakButton labelKey="attendance.face.health.warmingUpChecking" />{" "}
               <strong style={{ color: "#fbbf24" }}>{warmingUpCountdown}s</strong>…{" "}

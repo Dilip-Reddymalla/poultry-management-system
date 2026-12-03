@@ -200,10 +200,10 @@ export function StatusTag({ status }: { status: string }): React.ReactElement {
 
 interface FieldShellProps {
   id: string;
-  label: string;
+  label: React.ReactNode;
   // `| undefined` spelled out because callers pass straight through from an
   // optional API error, and exactOptionalPropertyTypes is on.
-  hint?: string | undefined;
+  hint?: React.ReactNode;
   errors?: string[] | undefined;
   required?: boolean | undefined;
   children: React.ReactNode;
@@ -238,8 +238,8 @@ function FieldShell({
 
 interface TextFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   id: string;
-  label: string;
-  hint?: string | undefined;
+  label: React.ReactNode;
+  hint?: React.ReactNode;
   errors?: string[] | undefined;
   endAdornment?: React.ReactNode | undefined;
 }
@@ -299,8 +299,8 @@ export function TextField({
 interface SelectFieldProps
   extends React.SelectHTMLAttributes<HTMLSelectElement> {
   id: string;
-  label: string;
-  hint?: string | undefined;
+  label: React.ReactNode;
+  hint?: React.ReactNode;
   errors?: string[] | undefined;
   children: React.ReactNode;
 }
@@ -455,12 +455,12 @@ export function ErrorState({
 export function DetailList({
   items,
 }: {
-  items: { label: string; value: React.ReactNode }[];
+  items: { label: React.ReactNode; value: React.ReactNode }[];
 }): React.ReactElement {
   return (
     <dl className="detail-list">
-      {items.map((item) => (
-        <div className="detail-list__row" key={item.label}>
+      {items.map((item, index) => (
+        <div className="detail-list__row" key={index}>
           <dt className="detail-list__label">{item.label}</dt>
           <dd className="detail-list__value">{item.value}</dd>
         </div>

@@ -292,7 +292,7 @@ export function AttendanceApprovalsInspectionModal({
                 {record.latitude.toFixed(6)}, {record.longitude.toFixed(6)}
               </span>
             ) : (
-              <span className="muted">{t("common.notRecorded")}</span>
+              <><span className="muted">{t("common.notRecorded")}</span> <SpeakButton labelKey="common.notRecorded" /></>
             )}
           </div>
           {record.latitude != null && record.longitude != null && (

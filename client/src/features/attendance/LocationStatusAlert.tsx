@@ -96,7 +96,7 @@ export function LocationStatusAlert({
           <span>
             <Globe size={14} style={{ verticalAlign: "middle", marginRight: 4 }} />{" "}
             <strong>{t("attendance.location.simpleFallback")}</strong>{" "}
-            {t("attendance.location.simpleFallbackNote")}
+            {t("attendance.location.simpleFallbackNote")} <SpeakButton labelKey="attendance.location.simpleFallbackNote" />
           </span>
           <SpeakButton labelKey="attendance.location.simpleFallback" />
           {onRetry && (
@@ -230,7 +230,7 @@ export function LocationStatusAlert({
       >
         <div style={{ flex: 1, minWidth: 220 }}>
           <span>
-            <Globe size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <strong>{t("attendance.location.ipFallbackActive")}</strong> {t("attendance.location.inferredFromNetworkIp")}{" "}
+            <Globe size={14} style={{ verticalAlign: "middle", marginRight: 4 }} /> <strong>{t("attendance.location.ipFallbackActive")}</strong> {t("attendance.location.inferredFromNetworkIp")} <SpeakButton labelKey="attendance.location.inferredFromNetworkIp" />{" "}
             {ipAddress ? `(${ipAddress})` : ""}
             {accuracy ? ` (±${Math.round(accuracy > 1000 ? accuracy / 1000 : accuracy)}${accuracy > 1000 ? t("attendance.roster.km") : t("attendance.roster.m")})` : ""}.
           </span>

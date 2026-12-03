@@ -140,13 +140,14 @@ export function GpsGuidanceBanners({
                 {t("attendance.face.gps.iphoneOffIntro")}
                 <SpeakButton labelKey="attendance.face.gps.iphoneOffIntro" />{" "}
                 <br />
-                <strong>{t("attendance.face.gps.howToIphone")}</strong>
+                <strong>{t("attendance.face.gps.howToIphone")}</strong>{" "}
+                <SpeakButton labelKey="attendance.face.gps.howToIphone" />
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>{t("attendance.face.gps.iphoneStep1")}</li>
-                  <li>{t("attendance.face.gps.iphoneStep2")}</li>
-                  <li>{t("attendance.face.gps.iphoneStep3")}</li>
-                  <li>{t("attendance.face.gps.iphoneStep4")}</li>
-                  <li>{t("attendance.face.gps.iphoneStep5")}</li>
+                  <li>{t("attendance.face.gps.iphoneStep1")}{" "}<SpeakButton labelKey="attendance.face.gps.iphoneStep1" /></li>
+                  <li>{t("attendance.face.gps.iphoneStep2")}{" "}<SpeakButton labelKey="attendance.face.gps.iphoneStep2" /></li>
+                  <li>{t("attendance.face.gps.iphoneStep3")}{" "}<SpeakButton labelKey="attendance.face.gps.iphoneStep3" /></li>
+                  <li>{t("attendance.face.gps.iphoneStep4")}{" "}<SpeakButton labelKey="attendance.face.gps.iphoneStep4" /></li>
+                  <li>{t("attendance.face.gps.iphoneStep5")}{" "}<SpeakButton labelKey="attendance.face.gps.iphoneStep5" /></li>
                 </ol>
               </div>
             ) : (
@@ -154,11 +155,12 @@ export function GpsGuidanceBanners({
                 {t("attendance.face.gps.androidLocationOffIntro")}
                 <SpeakButton labelKey="attendance.face.gps.androidLocationOffIntro" />{" "}
                 <br />
-                <strong>{t("attendance.face.gps.howToAndroid")}</strong>
+                <strong>{t("attendance.face.gps.howToAndroid")}</strong>{" "}
+                <SpeakButton labelKey="attendance.face.gps.howToAndroid" />
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>{t("attendance.face.gps.androidStep1")}</li>
-                  <li>{t("attendance.face.gps.androidStep2")}</li>
-                  <li>{t("attendance.face.gps.androidStep3")}</li>
+                  <li>{t("attendance.face.gps.androidStep1")}{" "}<SpeakButton labelKey="attendance.face.gps.androidStep1" /></li>
+                  <li>{t("attendance.face.gps.androidStep2")}{" "}<SpeakButton labelKey="attendance.face.gps.androidStep2" /></li>
+                  <li>{t("attendance.face.gps.androidStep3")}{" "}<SpeakButton labelKey="attendance.face.gps.androidStep3" /></li>
                 </ol>
               </div>
             )}
@@ -208,25 +210,29 @@ export function GpsGuidanceBanners({
             </strong>
             {isIOS ? (
               <div style={{ fontSize: 13, color: "#7f1d1d", lineHeight: 1.6 }}>
-                {t("attendance.face.gps.permissionBlockedIosIntro")}
+                {t("attendance.face.gps.permissionBlockedIosIntro")}{" "}
+                <SpeakButton labelKey="attendance.face.gps.permissionBlockedIosIntro" />
                 <br />
-                <strong>{t("attendance.face.gps.howToUnblockIphone")}</strong>
+                <strong>{t("attendance.face.gps.howToUnblockIphone")}</strong>{" "}
+                <SpeakButton labelKey="attendance.face.gps.howToUnblockIphone" />
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>{t("attendance.face.gps.unblockIosStep1")}</li>
-                  <li>{t("attendance.face.gps.unblockIosStep2")}</li>
-                  <li>{t("attendance.face.gps.unblockIosStep3")}</li>
-                  <li>{t("attendance.face.gps.unblockIosStep4")}</li>
+                  <li>{t("attendance.face.gps.unblockIosStep1")}{" "}<SpeakButton labelKey="attendance.face.gps.unblockIosStep1" /></li>
+                  <li>{t("attendance.face.gps.unblockIosStep2")}{" "}<SpeakButton labelKey="attendance.face.gps.unblockIosStep2" /></li>
+                  <li>{t("attendance.face.gps.unblockIosStep3")}{" "}<SpeakButton labelKey="attendance.face.gps.unblockIosStep3" /></li>
+                  <li>{t("attendance.face.gps.unblockIosStep4")}{" "}<SpeakButton labelKey="attendance.face.gps.unblockIosStep4" /></li>
                 </ol>
               </div>
             ) : (
               <div style={{ fontSize: 13, color: "#7f1d1d", lineHeight: 1.6 }}>
-                {t("attendance.face.gps.permissionBlockedAndroidIntro")}
+                {t("attendance.face.gps.permissionBlockedAndroidIntro")}{" "}
+                <SpeakButton labelKey="attendance.face.gps.permissionBlockedAndroidIntro" />
                 <br />
-                <strong>{t("attendance.face.gps.howToUnblockAndroid")}</strong>
+                <strong>{t("attendance.face.gps.howToUnblockAndroid")}</strong>{" "}
+                <SpeakButton labelKey="attendance.face.gps.howToUnblockAndroid" />
                 <ol style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                  <li>{t("attendance.face.gps.unblockAndroidStep1")}</li>
-                  <li>{t("attendance.face.gps.unblockAndroidStep2")}</li>
-                  <li>{t("attendance.face.gps.unblockAndroidStep3")}</li>
+                  <li>{t("attendance.face.gps.unblockAndroidStep1")}{" "}<SpeakButton labelKey="attendance.face.gps.unblockAndroidStep1" /></li>
+                  <li>{t("attendance.face.gps.unblockAndroidStep2")}{" "}<SpeakButton labelKey="attendance.face.gps.unblockAndroidStep2" /></li>
+                  <li>{t("attendance.face.gps.unblockAndroidStep3")}{" "}<SpeakButton labelKey="attendance.face.gps.unblockAndroidStep3" /></li>
                 </ol>
               </div>
             )}
@@ -275,13 +281,15 @@ export function GpsGuidanceBanners({
               <SpeakButton labelKey="attendance.face.gps.timeoutTitle" />
             </strong>
             <div style={{ fontSize: 13, color: "#1e3a8a", lineHeight: 1.6 }}>
-              {t("attendance.face.gps.timeoutIntro")}
+              {t("attendance.face.gps.timeoutIntro")}{" "}
+              <SpeakButton labelKey="attendance.face.gps.timeoutIntro" />
               <br />
-              <strong>{t("attendance.face.gps.timeoutTipsHeading")}</strong>
+              <strong>{t("attendance.face.gps.timeoutTipsHeading")}</strong>{" "}
+              <SpeakButton labelKey="attendance.face.gps.timeoutTipsHeading" />
               <ul style={{ margin: "6px 0 8px 18px", padding: 0 }}>
-                <li>{t("attendance.face.gps.timeoutTip1")}</li>
-                <li>{t("attendance.face.gps.timeoutTip2")}</li>
-                <li>{t("attendance.face.gps.timeoutTip3")}</li>
+                <li>{t("attendance.face.gps.timeoutTip1")}{" "}<SpeakButton labelKey="attendance.face.gps.timeoutTip1" /></li>
+                <li>{t("attendance.face.gps.timeoutTip2")}{" "}<SpeakButton labelKey="attendance.face.gps.timeoutTip2" /></li>
+                <li>{t("attendance.face.gps.timeoutTip3")}{" "}<SpeakButton labelKey="attendance.face.gps.timeoutTip3" /></li>
               </ul>
             </div>
             <div style={{ marginTop: 10, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
@@ -304,7 +312,8 @@ export function GpsGuidanceBanners({
               </button>
               {fallbackButton}
               <span style={{ fontSize: 12, fontWeight: 700, color: "#1d4ed8" }}>
-                {t("attendance.face.gps.keepScreenOpen")}
+                {t("attendance.face.gps.keepScreenOpen")}{" "}
+                <SpeakButton labelKey="attendance.face.gps.keepScreenOpen" />
               </span>
             </div>
           </div>

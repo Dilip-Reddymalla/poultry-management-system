@@ -387,7 +387,11 @@ export function EmployeesPage(): React.ReactElement {
                     <th scope="col">
                       {t("employees.designation")} <SpeakButton labelKey="employees.designation" />
                     </th>
-                    {showFarm ? <th scope="col">{t("common.farm")}</th> : null}
+                    {showFarm ? (
+                      <th scope="col">
+                        {t("common.farm")} <SpeakButton labelKey="common.farm" />
+                      </th>
+                    ) : null}
                     <th scope="col">
                       {t("employees.joined")} <SpeakButton labelKey="employees.joined" />
                     </th>
@@ -417,7 +421,11 @@ export function EmployeesPage(): React.ReactElement {
                         </span>
                       </button>
                     </th>
-                    {can("employee:delete") ? <th scope="col">{t("common.actions")}</th> : null}
+                    {can("employee:delete") ? (
+                      <th scope="col">
+                        {t("common.actions")} <SpeakButton labelKey="common.actions" />
+                      </th>
+                    ) : null}
                   </tr>
                 </thead>
                 <tbody>

@@ -275,7 +275,7 @@ export function AttendanceEntryDialog({
         {pickFarm && !soleFarmId ? (
           farms.loading ? (
             <p className="field__hint">
-              <Spinner label={t("attendance.entry.loadingFarms")} /> {t("attendance.entry.loadingFarms")}
+              <Spinner label={t("attendance.entry.loadingFarms")} /> {t("attendance.entry.loadingFarms")} <SpeakButton labelKey="attendance.entry.loadingFarms" />
             </p>
           ) : (
             <SelectField

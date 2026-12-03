@@ -10,7 +10,6 @@ import { ConfirmDialog } from "../../components/Dialog.js";
 import {
   Button,
   CardSkeleton,
-  DetailList,
   ErrorState,
   Panel,
   StatusTag,
@@ -134,12 +133,23 @@ export function AttendanceDetailPage(): React.ReactElement {
       />
 
       <div className="split">
-        <Panel title={t("attendance.detail.panelRecord")}>
-          <DetailList
-            items={[
-              {
-                label: t("attendance.person"),
-                value: (
+        <section className="panel">
+          <header className="panel__head">
+            <div>
+              <h2 className="panel__title">
+                {t("attendance.detail.panelRecord")}
+                <SpeakButton labelKey="attendance.detail.panelRecord" />
+              </h2>
+            </div>
+          </header>
+          <div className="panel__body">
+            <dl className="detail-list">
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.person")}
+                  <SpeakButton labelKey="attendance.person" />
+                </dt>
+                <dd className="detail-list__value">
                   <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
                     <AttendanceAvatar
                       photoUrl={record.person.photoUrl}
@@ -152,45 +162,79 @@ export function AttendanceDetailPage(): React.ReactElement {
                       <span className="table__sub numeric">{record.person.code}</span>
                     </div>
                   </div>
-                ),
-              },
-              {
-                label: t("attendance.detail.type"),
-                value: record.person.type === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker"),
-              },
-              {
-                label: t("common.farm"),
-                value: `${record.farm.code} — ${record.farm.name}`,
-              },
-              {
-                label: t("attendance.detail.shedLocation"),
-                value: record.shed?.number ? (
-                  <span className="numeric">
-                    {record.shed.number.toLowerCase().includes("ac room")
-                      ? t("attendance.acRoom")
-                      : record.shed.number.toLowerCase().startsWith("shed")
-                      ? record.shed.number.replace("-", " ")
-                      : t("attendance.shedNumber", { number: record.shed.number })}
-                  </span>
-                ) : (
-                  <span className="muted">{t("attendance.generalStaff")}</span>
-                ),
-              },
-              {
-                label: t("attendance.date"),
-                value: <span className="numeric">{formatDate(record.date)}</span>,
-              },
-              { label: t("common.status"), value: <StatusTag status={record.status} /> },
-              {
-                label: t("attendance.shift.label"),
-                value: (
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.detail.type")}
+                  <SpeakButton labelKey="attendance.detail.type" />
+                </dt>
+                <dd className="detail-list__value">
+                  {record.person.type === "EMPLOYEE" ? t("attendance.employee") : t("attendance.worker")}
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("common.farm")}
+                  <SpeakButton labelKey="common.farm" />
+                </dt>
+                <dd className="detail-list__value">
+                  {`${record.farm.code} — ${record.farm.name}`}
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.detail.shedLocation")}
+                  <SpeakButton labelKey="attendance.detail.shedLocation" />
+                </dt>
+                <dd className="detail-list__value">
+                  {record.shed?.number ? (
+                    <span className="numeric">
+                      {record.shed.number.toLowerCase().includes("ac room")
+                        ? t("attendance.acRoom")
+                        : record.shed.number.toLowerCase().startsWith("shed")
+                        ? record.shed.number.replace("-", " ")
+                        : t("attendance.shedNumber", { number: record.shed.number })}
+                    </span>
+                  ) : (
+                    <span className="muted">{t("attendance.generalStaff")}</span>
+                  )}
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.date")}
+                  <SpeakButton labelKey="attendance.date" />
+                </dt>
+                <dd className="detail-list__value">
+                  <span className="numeric">{formatDate(record.date)}</span>
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("common.status")}
+                  <SpeakButton labelKey="common.status" />
+                </dt>
+                <dd className="detail-list__value">
+                  <StatusTag status={record.status} />
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.shift.label")}
+                  <SpeakButton labelKey="attendance.shift.label" />
+                </dt>
+                <dd className="detail-list__value">
                   <span className="numeric">{statusLabel(record.shift)}</span>
-                ),
-              },
-              {
-                label: t("attendance.detail.location"),
-                value:
-                  record.latitude != null && record.longitude != null ? (
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.detail.location")}
+                  <SpeakButton labelKey="attendance.detail.location" />
+                </dt>
+                <dd className="detail-list__value">
+                  {record.latitude != null && record.longitude != null ? (
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                         <span className="numeric">
@@ -217,8 +261,8 @@ export function AttendanceDetailPage(): React.ReactElement {
                           }}
                         >
                           {record.locationSource === "IP_FALLBACK"
-                            ? <><Globe size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />{t("attendance.detail.ipFallback")} {record.ipAddress ? `(${record.ipAddress})` : ""}</>
-                            : t("attendance.detail.gpsVerified")}
+                            ? <><Globe size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />{t("attendance.detail.ipFallback")} {record.ipAddress ? `(${record.ipAddress})` : ""} <SpeakButton labelKey="attendance.detail.ipFallback" /></>
+                            : <>{t("attendance.detail.gpsVerified")} <SpeakButton labelKey="attendance.detail.gpsVerified" /></>}
                         </span>
                         {record.accuracy && (
                           <span className="table__sub" style={{ fontSize: "0.75rem" }}>
@@ -231,100 +275,138 @@ export function AttendanceDetailPage(): React.ReactElement {
                       </div>
                     </div>
                   ) : (
-                    <span className="muted">{t("common.notRecorded")}</span>
-                  ),
-              },
-              ...(record.verificationMode
-                ? [
-                    {
-                      label: t("attendance.detail.verification"),
-                      value: (
-                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" as const }}>
-                          <span
-                            className="tag"
-                            style={{
-                              background: record.verificationMode === "FACE_AI" ? "#e8f0fe" : "var(--surface-sunk)",
-                              color: record.verificationMode === "FACE_AI" ? "#1f4d8f" : "inherit",
-                              fontWeight: 600,
-                            }}
-                          >
-                            {record.verificationMode === "FACE_AI"
-                              ? <><Camera size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />{t("attendance.detail.faceAi")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}</>
-                              : record.verificationMode}
-                          </span>
-                          {record.snapshotUrl && (
-                            <a
-                              href={record.snapshotUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="button button--ghost"
-                              style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "22px" }}
-                            >
-                              {t("attendance.detail.viewSnapshot")}
-                            </a>
-                          )}
-                        </div>
-                      ),
-                    },
-                  ]
-                : []),
-              {
-                label: t("attendance.detail.notes"),
-                value: record.notes ? (
-                  record.notes
-                ) : (
-                  <span className="muted">{t("attendance.detail.none")}</span>
-                ),
-              },
-            ]}
-          />
-        </Panel>
+                    <span className="muted">{t("common.notRecorded")} <SpeakButton labelKey="common.notRecorded" /></span>
+                  )}
+                </dd>
+              </div>
+              {record.verificationMode ? (
+                <div className="detail-list__row">
+                  <dt className="detail-list__label">
+                    {t("attendance.detail.verification")}
+                    <SpeakButton labelKey="attendance.detail.verification" />
+                  </dt>
+                  <dd className="detail-list__value">
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" as const }}>
+                      <span
+                        className="tag"
+                        style={{
+                          background: record.verificationMode === "FACE_AI" ? "#e8f0fe" : "var(--surface-sunk)",
+                          color: record.verificationMode === "FACE_AI" ? "#1f4d8f" : "inherit",
+                          fontWeight: 600,
+                        }}
+                      >
+                        {record.verificationMode === "FACE_AI"
+                          ? <><Camera size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />{t("attendance.detail.faceAi")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""} <SpeakButton labelKey="attendance.detail.faceAi" /></>
+                          : record.verificationMode}
+                      </span>
+                      {record.snapshotUrl && (
+                        <a
+                          href={record.snapshotUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="button button--ghost"
+                          style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "22px" }}
+                        >
+                          {t("attendance.detail.viewSnapshot")}
+                        </a>
+                      )}
+                    </div>
+                  </dd>
+                </div>
+              ) : null}
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.detail.notes")}
+                  <SpeakButton labelKey="attendance.detail.notes" />
+                </dt>
+                <dd className="detail-list__value">
+                  {record.notes ? (
+                    record.notes
+                  ) : (
+                    <span className="muted">{t("attendance.detail.none")}</span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
 
-        <Panel title={t("attendance.detail.panelReview")}>
-          <DetailList
-            items={[
-              {
-                label: t("attendance.detail.recordedBy"),
-                value: record.recordedBy ? (
-                  record.recordedBy.name
-                ) : (
-                  <span className="muted">{t("attendance.detail.systemAdmin")}</span>
-                ),
-              },
-              {
-                label: t("attendance.approval"),
-                value: approved ? (
-                  t("attendance.detail.approved")
-                ) : (
-                  <span className="muted">{t("common.pending")}</span>
-                ),
-              },
-              {
-                label: t("attendance.detail.approvedBy"),
-                value: record.approvedBy ? (
-                  record.approvedBy.name
-                ) : (
-                  <span className="muted">—</span>
-                ),
-              },
-              {
-                label: t("attendance.detail.approvedAt"),
-                value: record.approvedAt ? (
-                  <span className="numeric">{formatDate(record.approvedAt)}</span>
-                ) : (
-                  <span className="muted">—</span>
-                ),
-              },
-            ]}
-          />
-          <p className="panel__text" style={{ marginTop: "var(--space-4)" }}>
-            {approved ? (
-              <>{t("attendance.detail.approvedInfo")} <SpeakButton labelKey="attendance.detail.approvedInfo" /></>
-            ) : (
-              <>{t("attendance.detail.pendingInfo")} <SpeakButton labelKey="attendance.detail.pendingInfo" /></>
-            )}
-          </p>
-        </Panel>
+        <section className="panel">
+          <header className="panel__head">
+            <div>
+              <h2 className="panel__title">
+                {t("attendance.detail.panelReview")}
+                <SpeakButton labelKey="attendance.detail.panelReview" />
+              </h2>
+            </div>
+          </header>
+          <div className="panel__body">
+            <dl className="detail-list">
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.detail.recordedBy")}
+                  <SpeakButton labelKey="attendance.detail.recordedBy" />
+                </dt>
+                <dd className="detail-list__value">
+                  {record.recordedBy ? (
+                    record.recordedBy.name
+                  ) : (
+                    <span className="muted">{t("attendance.detail.systemAdmin")}</span>
+                  )}
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.approval")}
+                  <SpeakButton labelKey="attendance.approval" />
+                </dt>
+                <dd className="detail-list__value">
+                  {approved ? (
+                    <>
+                      {t("attendance.detail.approved")}{" "}
+                      <SpeakButton labelKey="attendance.detail.approved" />
+                    </>
+                  ) : (
+                    <span className="muted">{t("common.pending")}</span>
+                  )}
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.detail.approvedBy")}
+                  <SpeakButton labelKey="attendance.detail.approvedBy" />
+                </dt>
+                <dd className="detail-list__value">
+                  {record.approvedBy ? (
+                    record.approvedBy.name
+                  ) : (
+                    <span className="muted">—</span>
+                  )}
+                </dd>
+              </div>
+              <div className="detail-list__row">
+                <dt className="detail-list__label">
+                  {t("attendance.detail.approvedAt")}
+                  <SpeakButton labelKey="attendance.detail.approvedAt" />
+                </dt>
+                <dd className="detail-list__value">
+                  {record.approvedAt ? (
+                    <span className="numeric">{formatDate(record.approvedAt)}</span>
+                  ) : (
+                    <span className="muted">—</span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+            <p className="panel__text" style={{ marginTop: "var(--space-4)" }}>
+              {approved ? (
+                <>{t("attendance.detail.approvedInfo")} <SpeakButton labelKey="attendance.detail.approvedInfo" /></>
+              ) : (
+                <>{t("attendance.detail.pendingInfo")} <SpeakButton labelKey="attendance.detail.pendingInfo" /></>
+              )}
+            </p>
+          </div>
+        </section>
       </div>
 
       {correcting ? (

@@ -189,7 +189,7 @@ export function ProfileAttendanceStats({ employeeId }: Props): React.ReactElemen
         <div className="ph-chart-panel">
           <p className="ph-chart-panel__title">{t("profile.attendanceStats.shiftBreakdown")} <SpeakButton labelKey="profile.attendanceStats.shiftBreakdown" /></p>
           {shiftCounts.length === 0 ? (
-            <p className="ph-chart-panel__empty">{t("profile.attendanceStats.noData")}</p>
+            <p className="ph-chart-panel__empty">{t("profile.attendanceStats.noData")} <SpeakButton labelKey="profile.attendanceStats.noData" /></p>
           ) : (
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={shiftCounts} layout="vertical" margin={{ left: 8, right: 16, top: 4, bottom: 4 }}>

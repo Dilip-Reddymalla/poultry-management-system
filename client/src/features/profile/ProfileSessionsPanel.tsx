@@ -76,7 +76,7 @@ export function ProfileSessionsPanel(): React.ReactElement {
 
       <div className="stack" style={{ gap: "0.75rem" }}>
         {loading ? (
-          <p className="muted">{t("profile.sessions.loading")}</p>
+          <p className="muted">{t("profile.sessions.loading")} <SpeakButton labelKey="profile.sessions.loading" /></p>
         ) : sessions.length === 0 ? (
           <p className="muted">{t("profile.sessions.none")} <SpeakButton labelKey="profile.sessions.none" /></p>
         ) : (

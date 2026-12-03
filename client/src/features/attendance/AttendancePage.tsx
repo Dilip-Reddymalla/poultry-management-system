@@ -680,7 +680,7 @@ export function AttendancePage({
                   <tr>
                     <th scope="col">{t("attendance.date")} <SpeakButton labelKey="attendance.date" /></th>
                     <th scope="col">{t("attendance.person")} <SpeakButton labelKey="attendance.person" /></th>
-                    {showFarm ? <th scope="col">{t("common.farm")}</th> : null}
+                    {showFarm ? <th scope="col">{t("common.farm")} <SpeakButton labelKey="common.farm" /></th> : null}
                     <th scope="col">{t("attendance.shed")} <SpeakButton labelKey="attendance.shed" /></th>
                     <th scope="col">{t("attendance.shift.label")} <SpeakButton labelKey="attendance.shift.label" /></th>
                     <th scope="col">{t("common.status")} <SpeakButton labelKey="common.status" /></th>
@@ -718,8 +718,8 @@ export function AttendancePage({
                             </div>
                             <span className="table__sub numeric">
                               {record.person.type === "EMPLOYEE"
-                                ? t("attendance.employee")
-                                : t("attendance.worker")}{" "}
+                                ? <>{t("attendance.employee")} <SpeakButton labelKey="attendance.employee" /></>
+                                : <>{t("attendance.worker")} <SpeakButton labelKey="attendance.worker" /></>}{" "}
                               · {record.person.code}
                             </span>
                           </div>
@@ -742,9 +742,9 @@ export function AttendancePage({
                       </td>
                       <td data-label={t("attendance.approval")}>
                         {record.approvedAt ? (
-                          t("common.approved")
+                          <>{t("common.approved")} <SpeakButton labelKey="common.approved" /></>
                         ) : (
-                          <span className="muted">{t("common.pending")}</span>
+                          <span className="muted">{t("common.pending")} <SpeakButton labelKey="common.pending" /></span>
                         )}
                       </td>
                     </tr>

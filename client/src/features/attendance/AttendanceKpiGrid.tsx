@@ -204,7 +204,7 @@ export function AttendanceKpiGrid({
               {metrics.faceAiCount}
             </div>
             <span className="muted" style={{ fontSize: "0.68rem" }}>
-              {metrics.avgConfidence ? t("attendance.kpi.avgMatch", { value: metrics.avgConfidence }) : t("attendance.kpi.manualGps")}
+              {metrics.avgConfidence ? t("attendance.kpi.avgMatch", { value: metrics.avgConfidence }) : <>{t("attendance.kpi.manualGps")} <SpeakButton labelKey="attendance.kpi.manualGps" /></>}
             </span>
           </div>
 
@@ -243,7 +243,7 @@ export function AttendanceKpiGrid({
               )}
             </div>
             <span className="muted" style={{ fontSize: "0.68rem" }}>
-              {metrics.pendingApprovalCount === 0 ? t("attendance.kpi.allSignedOff") : t("attendance.kpi.awaitingReview")}
+              {metrics.pendingApprovalCount === 0 ? <>{t("attendance.kpi.allSignedOff")} <SpeakButton labelKey="attendance.kpi.allSignedOff" /></> : <>{t("attendance.kpi.awaitingReview")} <SpeakButton labelKey="attendance.kpi.awaitingReview" /></>}
             </span>
           </div>
 
@@ -283,7 +283,7 @@ export function AttendanceKpiGrid({
                 )}
               </div>
               <span className="muted" style={{ fontSize: "0.68rem" }}>
-                {metrics.pendingIpFallbackCount === 0 ? t("attendance.kpi.allIpApproved") : t("attendance.kpi.pendingReview", { count: metrics.pendingIpFallbackCount })}
+                {metrics.pendingIpFallbackCount === 0 ? <>{t("attendance.kpi.allIpApproved")} <SpeakButton labelKey="attendance.kpi.allIpApproved" /></> : t("attendance.kpi.pendingReview", { count: metrics.pendingIpFallbackCount })}
               </span>
             </div>
           )}
@@ -361,7 +361,7 @@ export function AttendanceKpiGrid({
               {metrics.attendanceRate}%
             </span>
             <span className="muted" style={{ fontSize: "0.8rem" }}>
-              {dashboardShift ? t("attendance.kpi.shiftTurnout") : t("attendance.kpi.ofActiveWorkforce")}
+              {dashboardShift ? <>{t("attendance.kpi.shiftTurnout")} <SpeakButton labelKey="attendance.kpi.shiftTurnout" /></> : <>{t("attendance.kpi.ofActiveWorkforce")} <SpeakButton labelKey="attendance.kpi.ofActiveWorkforce" /></>}
             </span>
           </div>
           {/* Progress bar */}
@@ -480,7 +480,7 @@ export function AttendanceKpiGrid({
             {metrics.avgConfidence ? (
               <span>{t("attendance.kpi.avgConfidence", { value: metrics.avgConfidence })}</span>
             ) : (
-              <span>{t("attendance.kpi.manualGpsFallback")}</span>
+              <span>{t("attendance.kpi.manualGpsFallback")} <SpeakButton labelKey="attendance.kpi.manualGpsFallback" /></span>
             )}
           </div>
         </div>
@@ -522,7 +522,7 @@ export function AttendanceKpiGrid({
             )}
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
-            {metrics.pendingApprovalCount === 0 ? t("attendance.kpi.allRecordsApproved") : t("attendance.kpi.awaitingSignoff")}
+            {metrics.pendingApprovalCount === 0 ? <>{t("attendance.kpi.allRecordsApproved")} <SpeakButton labelKey="attendance.kpi.allRecordsApproved" /></> : <>{t("attendance.kpi.awaitingSignoff")} <SpeakButton labelKey="attendance.kpi.awaitingSignoff" /></>}
           </div>
         </div>
 
@@ -566,10 +566,10 @@ export function AttendanceKpiGrid({
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--ink-soft)" }}>
             {metrics.ipFallbackCount === 0
-              ? t("attendance.kpi.allVerifiedSatellite")
+              ? <>{t("attendance.kpi.allVerifiedSatellite")} <SpeakButton labelKey="attendance.kpi.allVerifiedSatellite" /></>
               : metrics.pendingIpFallbackCount === 0
-                ? t("attendance.kpi.allIpVerified")
-                : t("attendance.kpi.ipFallbackActive")}
+                ? <>{t("attendance.kpi.allIpVerified")} <SpeakButton labelKey="attendance.kpi.allIpVerified" /></>
+                : <>{t("attendance.kpi.ipFallbackActive")} <SpeakButton labelKey="attendance.kpi.ipFallbackActive" /></>}
           </div>
         </div>
         </>

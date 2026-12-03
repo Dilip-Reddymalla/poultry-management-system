@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { Shed } from "../api/types.js";
 import { formatNumber, statusLabel, statusTone } from "../lib/display.js";
+import { SpeakButton } from "./SpeakButton.js";
 
 /**
  * The signature view: a farm is a numbered row of sheds, so draw it that way.
@@ -65,10 +66,10 @@ export function ShedStrip({
 export function ShedLegend(): React.ReactElement {
   const { t } = useTranslation();
   const entries = [
-    { tone: "running", label: t("sheds.available") },
-    { tone: "busy", label: t("sheds.occupied") },
-    { tone: "attention", label: t("sheds.maintenance") },
-    { tone: "idle", label: t("common.inactive") },
+    { tone: "running", label: t("sheds.available"), labelKey: "sheds.available" },
+    { tone: "busy", label: t("sheds.occupied"), labelKey: "sheds.occupied" },
+    { tone: "attention", label: t("sheds.maintenance"), labelKey: "sheds.maintenance" },
+    { tone: "idle", label: t("common.inactive"), labelKey: "common.inactive" },
   ];
 
   return (
@@ -77,6 +78,7 @@ export function ShedLegend(): React.ReactElement {
         <li className="legend__item" key={entry.tone}>
           <span className={`legend__swatch legend__swatch--${entry.tone}`} />
           {entry.label}
+          <SpeakButton labelKey={entry.labelKey} />
         </li>
       ))}
     </ul>

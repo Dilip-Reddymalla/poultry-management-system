@@ -185,9 +185,9 @@ export function EmployeeFormDialog({
         {editing ? null : (
           <TextField
             id="employeeId"
-            label={t("employees.employeeID")}
+            label={<>{t("employees.employeeID")} <SpeakButton labelKey="employees.employeeID" /></>}
             value={form.employeeId}
-            hint={t("employees.form.employeeIdHint")}
+            hint={<>{t("employees.form.employeeIdHint")} <SpeakButton labelKey="employees.form.employeeIdHint" /></>}
             errors={error?.fieldErrors.employeeId}
             onChange={field("employeeId")}
           />
@@ -195,19 +195,19 @@ export function EmployeeFormDialog({
 
         {editing ? null : farms.loading ? (
           <p className="field__hint">
-            <Spinner label={t("employees.form.loadingFarms")} /> {t("employees.form.loadingFarms")}
+            <Spinner label={t("employees.form.loadingFarms")} /> {t("employees.form.loadingFarms")} <SpeakButton labelKey="employees.form.loadingFarms" />
           </p>
         ) : (
           <SelectField
             id="farmId"
-            label={t("common.farm")}
+            label={<>{t("common.farm")} <SpeakButton labelKey="common.farm" /></>}
             required
             disabled={soleFarmId !== ""}
             value={effectiveFarmId}
             hint={
               soleFarmId
-                ? t("employees.form.soleFarmHint")
-                : t("employees.form.farmHint")
+                ? <>{t("employees.form.soleFarmHint")} <SpeakButton labelKey="employees.form.soleFarmHint" /></>
+                : <>{t("employees.form.farmHint")} <SpeakButton labelKey="employees.form.farmHint" /></>
             }
             errors={error?.fieldErrors.farmId}
             onChange={handleFarmChange}
@@ -223,7 +223,7 @@ export function EmployeeFormDialog({
 
         <TextField
           id="name"
-          label={t("employees.form.fullName")}
+          label={<>{t("employees.form.fullName")} <SpeakButton labelKey="employees.form.fullName" /></>}
           required
           value={form.name}
           errors={error?.fieldErrors.name}
@@ -232,16 +232,16 @@ export function EmployeeFormDialog({
 
         <SelectField
           id="designationId"
-          label={t("employees.designation")}
+          label={<>{t("employees.designation")} <SpeakButton labelKey="employees.designation" /></>}
           required
           disabled={!effectiveFarmId || farmDesignations.loading}
           value={form.designationId}
           hint={
             !effectiveFarmId
-              ? t("employees.form.designationFarmFirst")
+              ? <>{t("employees.form.designationFarmFirst")} <SpeakButton labelKey="employees.form.designationFarmFirst" /></>
               : farmDesignations.loading
-                ? t("employees.form.designationLoading")
-                : t("employees.form.designationHint")
+                ? <>{t("employees.form.designationLoading")} <SpeakButton labelKey="employees.form.designationLoading" /></>
+                : <>{t("employees.form.designationHint")} <SpeakButton labelKey="employees.form.designationHint" /></>
           }
           errors={error?.fieldErrors.designationId}
           onChange={field("designationId")}
@@ -262,16 +262,16 @@ export function EmployeeFormDialog({
 
         <PhoneField
           id="phone"
-          label={t("common.phone")}
+          label={<>{t("common.phone")} <SpeakButton labelKey="common.phone" /></>}
           value={form.phone}
-          hint={t("employees.form.phoneHint")}
+          hint={<>{t("employees.form.phoneHint")} <SpeakButton labelKey="employees.form.phoneHint" /></>}
           errors={error?.fieldErrors.phone}
           onChange={(val) => setForm((curr) => ({ ...curr, phone: val }))}
         />
 
         <TextField
           id="joiningDate"
-          label={t("employees.joiningDate")}
+          label={<>{t("employees.joiningDate")} <SpeakButton labelKey="employees.joiningDate" /></>}
           type="date"
           value={form.joiningDate}
           errors={error?.fieldErrors.joiningDate}
@@ -279,7 +279,7 @@ export function EmployeeFormDialog({
         />
 
         <CameraPhotoInput
-          label={t("employees.form.photoLabel")}
+          label={<>{t("employees.form.photoLabel")} <SpeakButton labelKey="employees.form.photoLabel" /></>}
           currentPhotoUrl={form.photoUrl || null}
           onChange={(file) => setPhotoFile(file)}
         />

@@ -86,14 +86,14 @@ export function ShiftShedMatrixTable({
           title={t("attendance.matrix.clickToExpandTitle")}
         >
           <div>
-            <strong>{isMobile ? t("attendance.matrix.tapToExpand") : t("attendance.matrix.clickToExpand")}</strong>
+            <strong>{isMobile ? <>{t("attendance.matrix.tapToExpand")} <SpeakButton labelKey="attendance.matrix.tapToExpand" /></> : <>{t("attendance.matrix.clickToExpand")} <SpeakButton labelKey="attendance.matrix.clickToExpand" /></>}</strong>
             <div className="muted" style={{ fontSize: "0.74rem", marginTop: "2px" }}>
               {t("attendance.matrix.shedsSummary", { count: shiftShedMatrix.length, present: metrics.totalPresent + metrics.halfDayCount, total: metrics.totalMarked })}
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <span className="tag" style={{ fontSize: "0.75rem", padding: "2px 8px", background: "var(--surface)", border: "1px solid var(--line)" }}>
-              {t("attendance.matrix.show2d")}
+              {t("attendance.matrix.show2d")} <SpeakButton labelKey="attendance.matrix.show2d" />
             </span>
             <span style={{ fontSize: "1.1rem", color: "var(--moss)", fontWeight: 700 }}>+</span>
           </div>
@@ -182,7 +182,7 @@ export function ShiftShedMatrixTable({
                               borderRadius: "8px",
                             }}
                           >
-                            {t("attendance.matrix.filtered")}
+                            {t("attendance.matrix.filtered")} <SpeakButton labelKey="attendance.matrix.filtered" />
                           </span>
                         )}
                       </div>

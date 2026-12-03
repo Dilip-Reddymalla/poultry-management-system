@@ -60,12 +60,12 @@ function parsePhone(rawPhone: string): { countryCode: string; nationalNumber: st
 
 export interface PhoneFieldProps {
   id?: string | undefined;
-  label?: string | undefined;
+  label?: React.ReactNode;
   value: string;
   onChange: (value: string) => void;
   required?: boolean | undefined;
   disabled?: boolean | undefined;
-  hint?: string | undefined;
+  hint?: React.ReactNode;
   errors?: string[] | undefined;
   placeholder?: string | undefined;
   autoComplete?: string | undefined;

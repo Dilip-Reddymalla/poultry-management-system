@@ -90,10 +90,10 @@ export function ChangeRoleDialog({
         ) : (
           <SelectField
             id="update-user-role"
-            label={t("employees.changeRole.selectRole")}
+            label={<>{t("employees.changeRole.selectRole")} <SpeakButton labelKey="employees.changeRole.selectRole" /></>}
             required
             value={roleId}
-            hint={t("employees.changeRole.hint")}
+            hint={<>{t("employees.changeRole.hint")} <SpeakButton labelKey="employees.changeRole.hint" /></>}
             errors={error?.fieldErrors.roleId}
             onChange={(event) => {
               setRoleId(event.target.value);

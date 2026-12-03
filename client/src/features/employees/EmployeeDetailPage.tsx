@@ -267,16 +267,19 @@ export function EmployeeDetailPage(): React.ReactElement {
           <DetailList
             items={[
               {
-                label: t("employees.employeeID"),
+                label: <>{t("employees.employeeID")} <SpeakButton labelKey="employees.employeeID" /></>,
                 value: <span className="numeric">{record.employeeId}</span>,
               },
-              { label: t("employees.designation"), value: record.designation.name },
               {
-                label: t("common.farm"),
+                label: <>{t("employees.designation")} <SpeakButton labelKey="employees.designation" /></>,
+                value: record.designation.name,
+              },
+              {
+                label: <>{t("common.farm")} <SpeakButton labelKey="common.farm" /></>,
                 value: `${record.farm.code} — ${record.farm.name}`,
               },
               {
-                label: t("common.phone"),
+                label: <>{t("common.phone")} <SpeakButton labelKey="common.phone" /></>,
                 value: record.phone ? (
                   <span className="numeric">{record.phone}</span>
                 ) : (
@@ -284,7 +287,7 @@ export function EmployeeDetailPage(): React.ReactElement {
                 ),
               },
               {
-                label: t("employees.joined"),
+                label: <>{t("employees.joined")} <SpeakButton labelKey="employees.joined" /></>,
                 value: (
                   <span className="numeric">
                     {formatDate(record.joiningDate)}
@@ -294,7 +297,12 @@ export function EmployeeDetailPage(): React.ReactElement {
               ...(record.promotedFromWorker
                 ? [
                     {
-                      label: t("employees.detail.careerOrigin", "Origin"),
+                      label: (
+                        <>
+                          {t("employees.detail.careerOrigin", "Origin")}{" "}
+                          <SpeakButton labelKey="employees.detail.promotedFrom" />
+                        </>
+                      ),
                       value: (
                         <Link to={`/workers/${record.promotedFromWorker.id}`}>
                           {t("employees.detail.promotedFrom", "Promoted from")} {record.promotedFromWorker.workerId}
@@ -303,7 +311,10 @@ export function EmployeeDetailPage(): React.ReactElement {
                     },
                   ]
                 : []),
-              { label: t("common.status"), value: <StatusTag status={record.status} /> },
+              {
+                label: <>{t("common.status")} <SpeakButton labelKey="common.status" /></>,
+                value: <StatusTag status={record.status} />,
+              },
             ]}
           />
         </Panel>

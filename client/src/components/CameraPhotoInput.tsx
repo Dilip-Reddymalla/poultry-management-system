@@ -4,7 +4,7 @@ import { RefreshCw, User } from "lucide-react";
 import { Button } from "./ui.js";
 
 interface CameraPhotoInputProps {
-  label?: string;
+  label?: React.ReactNode;
   currentPhotoUrl?: string | null;
   onChange: (file: File | null) => void;
 }

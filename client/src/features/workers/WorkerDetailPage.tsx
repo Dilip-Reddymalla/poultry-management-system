@@ -249,24 +249,27 @@ export function WorkerDetailPage(): React.ReactElement {
           <DetailList
             items={[
               {
-                label: t("workers.workerID"),
+                label: <>{t("workers.workerID")} <SpeakButton labelKey="workers.workerID" /></>,
                 value: <span className="numeric">{record.workerId}</span>,
               },
               {
-                label: t("common.farm"),
+                label: <>{t("common.farm")} <SpeakButton labelKey="common.farm" /></>,
                 value: `${record.farm.code} — ${record.farm.name}`,
               },
               {
-                label: t("common.phone"),
+                label: <>{t("common.phone")} <SpeakButton labelKey="common.phone" /></>,
                 value: record.phone ? (
                   <span className="numeric">{record.phone}</span>
                 ) : (
                   <span className="muted">{t("common.notRecorded")}</span>
                 ),
               },
-              { label: t("common.status"), value: <StatusTag status={record.status} /> },
               {
-                label: t("workers.detail.appAccessPanel"),
+                label: <>{t("common.status")} <SpeakButton labelKey="common.status" /></>,
+                value: <StatusTag status={record.status} />,
+              },
+              {
+                label: <>{t("workers.detail.appAccessPanel")} <SpeakButton labelKey="workers.detail.appAccessPanel" /></>,
                 value: isPromoted && record.promotedToEmployee ? (
                   <Link className="table__link" to={`/employees/${record.promotedToEmployee.id}`}>
                     {record.promotedToEmployee.employeeId} →

@@ -29,7 +29,12 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
           </div>
           <div className="ph-doc-card__info">
             <p className="ph-doc-card__title">{t("profile.documents.profilePhoto")} <SpeakButton labelKey="profile.documents.profilePhoto" /></p>
-            <p className="ph-doc-card__sub">{photoUrl ? t("profile.documents.uploaded") : t("profile.documents.notUploaded")}</p>
+            <p className="ph-doc-card__sub">
+              {photoUrl ? t("profile.documents.uploaded") : t("profile.documents.notUploaded")}
+              {photoUrl
+                ? <SpeakButton labelKey="profile.documents.uploaded" />
+                : <SpeakButton labelKey="profile.documents.notUploaded" />}
+            </p>
           </div>
         </div>
 
@@ -40,7 +45,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
           </div>
           <div className="ph-doc-card__info">
             <p className="ph-doc-card__title">{t("profile.documents.backupLetter")} <SpeakButton labelKey="profile.documents.backupLetter" /></p>
-            <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")}</p>
+            <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")} <SpeakButton labelKey="profile.documents.comingSoon" /></p>
           </div>
         </div>
 
@@ -51,7 +56,7 @@ export function ProfileDocumentsPanel({ photoUrl, employeeName }: Props): React.
           </div>
           <div className="ph-doc-card__info">
             <p className="ph-doc-card__title">{t("profile.documents.idCard")} <SpeakButton labelKey="profile.documents.idCard" /></p>
-            <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")}</p>
+            <p className="ph-doc-card__sub ph-doc-card__sub--muted">{t("profile.documents.comingSoon")} <SpeakButton labelKey="profile.documents.comingSoon" /></p>
           </div>
         </div>
       </div>

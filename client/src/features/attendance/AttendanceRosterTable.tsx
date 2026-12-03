@@ -187,10 +187,10 @@ export function AttendanceRosterTable({
         {/* Active Context Filter Indicators */}
         {(selectedShedId || dashboardShift) && (
           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginTop: "0.5rem", fontSize: "0.8rem", flexWrap: "wrap" }}>
-            <span className="muted">{t("attendance.roster.filteredBy")}</span>
+            <span className="muted">{t("attendance.roster.filteredBy")} <SpeakButton labelKey="attendance.roster.filteredBy" /></span>
             {selectedShedId && (
               <span className="tag" style={{ background: "var(--paper)", fontSize: "0.75rem" }}>
-                {t("attendance.roster.shedFilter")} {selectedShedId === "unassigned"
+                {t("attendance.roster.shedFilter")} <SpeakButton labelKey="attendance.roster.shedFilter" /> {selectedShedId === "unassigned"
                   ? t("attendance.generalStaff")
                   : (() => {
                       const num = shedList.find((s) => s.id === selectedShedId)?.number;
@@ -209,7 +209,7 @@ export function AttendanceRosterTable({
             )}
             {dashboardShift && (
               <span className="tag" style={{ background: "var(--paper)", fontSize: "0.75rem", borderColor: SHIFT_CONFIG[dashboardShift].color }}>
-                {t("attendance.roster.shiftFilter")} {SHIFT_CONFIG[dashboardShift].icon} {statusLabel(dashboardShift)}
+                {t("attendance.roster.shiftFilter")} <SpeakButton labelKey="attendance.roster.shiftFilter" /> {SHIFT_CONFIG[dashboardShift].icon} {statusLabel(dashboardShift)}
                 <button
                   type="button"
                   onClick={() => onShiftChange("")}
@@ -233,7 +233,7 @@ export function AttendanceRosterTable({
       {/* Table Content */}
       {loading ? (
         <div style={{ textAlign: "center", padding: "4rem", color: "var(--ink-soft)" }}>
-          {t("attendance.roster.loadingRecords")}
+          <span>{t("attendance.roster.loadingRecords")} <SpeakButton labelKey="attendance.roster.loadingRecords" /></span>
         </div>
       ) : records.length === 0 ? (
         <div className="panel__pad">
@@ -306,7 +306,7 @@ export function AttendanceRosterTable({
                         {record.person.name}
                       </Link>
                       <div className="table__sub numeric" style={{ fontSize: "0.7rem" }}>
-                        {record.person.type === "EMPLOYEE" ? t("attendance.roster.employeeIcon") : t("attendance.roster.workerIcon")} · {record.person.code}
+                        {record.person.type === "EMPLOYEE" ? (<>{t("attendance.roster.employeeIcon")} <SpeakButton labelKey="attendance.roster.employeeIcon" /></>) : (<>{t("attendance.roster.workerIcon")} <SpeakButton labelKey="attendance.roster.workerIcon" /></>)} · {record.person.code}
                       </div>
                     </div>
                   </div>
@@ -369,7 +369,7 @@ export function AttendanceRosterTable({
                             padding: "1px 4px",
                           }}
                         >
-                          <ScanFace size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {record.confidenceScore ? `${Math.round(record.confidenceScore)}%` : t("attendance.roster.faceAi")}
+                          <ScanFace size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {record.confidenceScore ? `${Math.round(record.confidenceScore)}%` : <>{t("attendance.roster.faceAi")} <SpeakButton labelKey="attendance.roster.faceAi" /></>}
                         </span>
                         {record.snapshotUrl && (
                           <button
@@ -436,7 +436,7 @@ export function AttendanceRosterTable({
                         {t("attendance.roster.gpsLink")}
                       </a>
                     ) : (
-                      <span className="muted" style={{ fontSize: "0.68rem" }}>{t("attendance.roster.manual")}</span>
+                      <span className="muted" style={{ fontSize: "0.68rem" }}>{t("attendance.roster.manual")} <SpeakButton labelKey="attendance.roster.manual" /></span>
                     )}
                   </div>
 
@@ -460,12 +460,12 @@ export function AttendanceRosterTable({
                         </button>
                       ) : (
                         <span className="tag" style={{ background: "var(--clay-soft)", color: "var(--clay)", fontSize: "0.68rem", padding: "1px 4px" }}>
-                          {t("common.pending")}
+                          {t("common.pending")} <SpeakButton labelKey="common.pending" />
                         </span>
                       )
                     ) : (
                       <span className="tag" style={{ background: "var(--moss-soft)", color: "var(--moss)", fontSize: "0.68rem", padding: "1px 4px" }}>
-                        {t("attendance.roster.approved")}
+                        {t("attendance.roster.approved")} <SpeakButton labelKey="attendance.roster.approved" />
                       </span>
                     )}
 
@@ -530,7 +530,7 @@ export function AttendanceRosterTable({
                             {record.person.name}
                           </Link>
                           <span className="table__sub numeric">
-                            {record.person.type === "EMPLOYEE" ? t("attendance.roster.employeeIcon") : t("attendance.roster.workerIcon")} · {record.person.code}
+                            {record.person.type === "EMPLOYEE" ? (<>{t("attendance.roster.employeeIcon")} <SpeakButton labelKey="attendance.roster.employeeIcon" /></>) : (<>{t("attendance.roster.workerIcon")} <SpeakButton labelKey="attendance.roster.workerIcon" /></>)} · {record.person.code}
                           </span>
                         </div>
                       </div>
@@ -577,7 +577,7 @@ export function AttendanceRosterTable({
                               fontWeight: 600,
                             }}
                           >
-                            <ScanFace size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("attendance.roster.faceAi")} {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
+                            <ScanFace size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> {t("attendance.roster.faceAi")} <SpeakButton labelKey="attendance.roster.faceAi" /> {record.confidenceScore ? `(${Math.round(record.confidenceScore)}%)` : ""}
                           </span>
                           {record.snapshotUrl && (
                             <button
@@ -648,7 +648,7 @@ export function AttendanceRosterTable({
                           {t("attendance.roster.gpsLocationLink")}
                         </a>
                       ) : (
-                        <span className="muted" style={{ fontSize: "0.8rem" }}>{t("attendance.roster.manualEntry")}</span>
+                        <span className="muted" style={{ fontSize: "0.8rem" }}>{t("attendance.roster.manualEntry")} <SpeakButton labelKey="attendance.roster.manualEntry" /></span>
                       )}
                     </td>
 
@@ -685,7 +685,7 @@ export function AttendanceRosterTable({
                           </button>
                         ) : (
                           <span className="tag" style={{ background: "var(--clay-soft)", color: "var(--clay)" }}>
-                            {t("common.pending")}
+                            {t("common.pending")} <SpeakButton labelKey="common.pending" />
                           </span>
                         )
                       ) : (
@@ -694,7 +694,7 @@ export function AttendanceRosterTable({
                           style={{ background: "var(--moss-soft)", color: "var(--moss)" }}
                           title={record.approvedBy?.name ? t("attendance.roster.approvedBy", { name: record.approvedBy.name }) : undefined}
                         >
-                          {t("attendance.roster.approved")}
+                          {t("attendance.roster.approved")} <SpeakButton labelKey="attendance.roster.approved" />
                         </span>
                       )}
                     </td>

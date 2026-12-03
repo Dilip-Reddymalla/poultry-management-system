@@ -23,6 +23,127 @@ export interface SpeechSentence {
 
 export const SPEECH_SENTENCES: SpeechSentence[] = [
   {
+    id: "common.appName",
+    en: "PoultryOps",
+    hi: "पोल्ट्री ऑप्स",
+    te: "పోల్ట్రీ ఆప్స్",
+    clips: {
+      en: "/audio/en/common.appName.mp3",
+      hi: "/audio/hi/common.appName.mp3",
+      te: "/audio/te/common.appName.mp3",
+    },
+  },
+  {
+    id: "common.brandPoultry",
+    en: "Poultry",
+    hi: "पोल्ट्री",
+    te: "పోల్ట్రీ",
+    clips: {
+      en: "/audio/en/common.brandPoultry.mp3",
+      hi: "/audio/hi/common.brandPoultry.mp3",
+      te: "/audio/te/common.brandPoultry.mp3",
+    },
+  },
+  {
+    id: "common.brandOps",
+    en: "Ops",
+    hi: "ऑप्स",
+    te: "ఆప్స్",
+    clips: {
+      en: "/audio/en/common.brandOps.mp3",
+      hi: "/audio/hi/common.brandOps.mp3",
+      te: "/audio/te/common.brandOps.mp3",
+    },
+  },
+  {
+    id: "common.cancel",
+    en: "Cancel",
+    hi: "रद्द करें",
+    te: "రద్దు చేయండి",
+    clips: {
+      en: "/audio/en/common.cancel.mp3",
+      hi: "/audio/hi/common.cancel.mp3",
+      te: "/audio/te/common.cancel.mp3",
+    },
+  },
+  {
+    id: "common.delete",
+    en: "Delete",
+    hi: "डिलीट करें",
+    te: "తొలగించండి",
+    clips: {
+      en: "/audio/en/common.delete.mp3",
+      hi: "/audio/hi/common.delete.mp3",
+      te: "/audio/te/common.delete.mp3",
+    },
+  },
+  {
+    id: "common.edit",
+    en: "Edit",
+    hi: "एडिट करें",
+    te: "ఎడిట్ చేయండి",
+    clips: {
+      en: "/audio/en/common.edit.mp3",
+      hi: "/audio/hi/common.edit.mp3",
+      te: "/audio/te/common.edit.mp3",
+    },
+  },
+  {
+    id: "common.languageSaved",
+    en: "Language changed to English",
+    hi: "भाषा बदलकर हिंदी कर दी गई",
+    te: "భాష తెలుగుకి మార్చబడింది",
+    clips: {
+      en: "/audio/en/common.languageSaved.mp3",
+      hi: "/audio/hi/common.languageSaved.mp3",
+      te: "/audio/te/common.languageSaved.mp3",
+    },
+  },
+  {
+    id: "common.loading",
+    en: "Loading",
+    hi: "लोड हो रहा है",
+    te: "లోడ్ అవుతోంది",
+    clips: {
+      en: "/audio/en/common.loading.mp3",
+      hi: "/audio/hi/common.loading.mp3",
+      te: "/audio/te/common.loading.mp3",
+    },
+  },
+  {
+    id: "common.readAloud",
+    en: "Read aloud",
+    hi: "ज़ोर से पढ़ें",
+    te: "బిగ్గరగా చదవండి",
+    clips: {
+      en: "/audio/en/common.readAloud.mp3",
+      hi: "/audio/hi/common.readAloud.mp3",
+      te: "/audio/te/common.readAloud.mp3",
+    },
+  },
+  {
+    id: "common.save",
+    en: "Save",
+    hi: "सेव करें",
+    te: "సేవ్ చేయండి",
+    clips: {
+      en: "/audio/en/common.save.mp3",
+      hi: "/audio/hi/common.save.mp3",
+      te: "/audio/te/common.save.mp3",
+    },
+  },
+  {
+    id: "common.tryAgain",
+    en: "Try again",
+    hi: "पुनः प्रयास करें",
+    te: "మళ్లీ ప్రయత్నించండి",
+    clips: {
+      en: "/audio/en/common.tryAgain.mp3",
+      hi: "/audio/hi/common.tryAgain.mp3",
+      te: "/audio/te/common.tryAgain.mp3",
+    },
+  },
+  {
     id: "dashboard.greeting",
     en: "Welcome. Here is what is happening at your farm today.",
     hi: "स्वागत है। आज आपके फार्म पर क्या हो रहा है, यह रहा।",

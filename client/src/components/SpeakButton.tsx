@@ -15,10 +15,13 @@ interface SpeakButtonProps {
 /**
  * Shared singleton audio controller. A single Audio element is reused so that
  * playing one sentence automatically stops whichever was playing before — we
- * never have two recordings overlapping.
+ * never have two recordings overlapping. If a clip is not mapped, we fall back
+ * to the browser's speechSynthesis in the current language so the read-aloud
+ * still works everywhere.
  */
 const sharedAudio = typeof Audio !== "undefined" ? new Audio() : null;
 let currentClipUrl: string | null = null;
+let currentSpeech: SpeechSynthesisUtterance | null = null;
 
 function stopCurrent(): void {
   if (sharedAudio && currentClipUrl) {
@@ -26,6 +29,10 @@ function stopCurrent(): void {
     sharedAudio.currentTime = 0;
   }
   currentClipUrl = null;
+  if (currentSpeech && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  currentSpeech = null;
 }
 
 function playClip(url: string): void {
@@ -38,14 +45,21 @@ function playClip(url: string): void {
   });
 }
 
+function speakText(text: string, lang: SpeechLang): void {
+  if (!("speechSynthesis" in window)) return;
+  stopCurrent();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === "hi" ? "hi-IN" : lang === "te" ? "te-IN" : "en-IN";
+  u.rate = 0.95;
+  currentSpeech = u;
+  window.speechSynthesis.speak(u);
+}
+
 /**
  * Small read-aloud button. Renders a speaker icon next to a sentence and plays
- * the matching clip for the current language on click. Only one sentence plays
- * at a time: starting a new one stops the previous.
- *
- * Clips are supplied per language in `lib/speech-registry.ts`. Until a clip is
- * mapped the button is quiet (no-op) so the UI is stable; the button still
- * renders so it can be wired up once recordings are provided.
+ * it on click in the current language — using the mapped audio clip if one
+ * exists, otherwise the browser's text-to-speech. Only one thing plays at a
+ * time: starting a new one stops the previous.
  */
 export function SpeakButton({
   sentenceId,
@@ -61,10 +75,14 @@ export function SpeakButton({
 
   const clipUrl = sentence.clips[current];
   const ariaLabel = label ?? sentence[current];
+  const sentenceText = sentence[current];
 
   function handleClick(): void {
-    if (!clipUrl) return; // quiet until a clip is mapped
-    playClip(clipUrl);
+    if (clipUrl) {
+      playClip(clipUrl);
+    } else {
+      speakText(sentenceText, current);
+    }
   }
 
   return (
@@ -79,8 +97,7 @@ export function SpeakButton({
         .join(" ")}
       onClick={handleClick}
       aria-label={ariaLabel}
-      title={clipUrl ? ariaLabel : undefined}
-      data-clip-ready={clipUrl ? "true" : "false"}
+      title={ariaLabel}
     >
       <Volume2 aria-hidden="true" />
       <span className="visually-hidden">{ariaLabel}</span>

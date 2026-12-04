@@ -92,6 +92,14 @@ const envSchema = z
     VAPID_PRIVATE_KEY: z.string().trim().optional(),
     VAPID_SUBJECT: z.string().trim().optional().default("mailto:admin@poultryops.com"),
 
+    // FCM HTTP v1 (recommended push transport). When all three are present the
+    // server sends via the FCM v1 API (service-account OAuth2) instead of the
+    // legacy VAPID endpoint. The VAPID public key is still served to clients so
+    // they can create subscriptions.
+    FCM_PROJECT_ID: z.string().trim().optional(),
+    FCM_CLIENT_EMAIL: z.string().trim().optional(),
+    FCM_PRIVATE_KEY: z.string().trim().optional(),
+
     // Neon Database Backups (automated branching API)
     // NEON_API_KEY: z.string().trim().min(1).optional(),
     // NEON_PROJECT_ID: z.string().trim().min(1).optional(),

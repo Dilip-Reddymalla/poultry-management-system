@@ -2,6 +2,11 @@ import { prisma } from "../../config/database.js";
 import { logger } from "../../config/logger.js";
 import { env } from "../../config/env.js";
 import { webpush, isPushAvailable } from "./webpush.config.js";
+import {
+  isFcmV1Configured,
+  extractFcmToken,
+  sendFcmV1,
+} from "./fcm-v1.js";
 import type { PushSubscriptionInput, NotificationQueryInput } from "./notification.schema.js";
 import type { NotificationCategory, NotificationPriority } from "@prisma/client";
 
@@ -121,9 +126,27 @@ export async function createAndSendNotification(options: SendPushOptions): Promi
   });
 
   // 3. Dispatch to all devices concurrently (phone, laptop, tablet)
+  const useFcmV1 = isFcmV1Configured();
   await Promise.allSettled(
     subscriptions.map(async (sub) => {
       try {
+        // Preferred transport: FCM HTTP v1 (service-account OAuth2).
+        if (useFcmV1) {
+          const token = extractFcmToken(sub.endpoint);
+          if (token) {
+            await sendFcmV1({
+              token,
+              title: options.title,
+              body: options.body,
+              ...(options.linkUrl ? { linkUrl: options.linkUrl } : {}),
+              ...(options.tag ? { tag: options.tag } : {}),
+            });
+            return;
+          }
+          // Endpoint isn't an FCM token (e.g. Chrome on another relay). Fall
+          // through to the legacy VAPID send for this subscription.
+        }
+
         await webpush.sendNotification(
           {
             endpoint: sub.endpoint,
@@ -139,7 +162,8 @@ export async function createAndSendNotification(options: SendPushOptions): Promi
         );
       } catch (err: unknown) {
         const error = err as { statusCode?: number };
-        // Clean dead subscriptions independently (410 Gone / 404 Not Found)
+        // Clean dead subscriptions independently (410 Gone / 404 Not Found,
+        // and FCM v1 404 = unregistered token).
         if (error?.statusCode === 410 || error?.statusCode === 404) {
           logger.info({ endpoint: sub.endpoint }, "Purging expired/unregistered push subscription");
           await prisma.pushSubscription.delete({ where: { id: sub.id } }).catch(() => {});

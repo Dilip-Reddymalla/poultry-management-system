@@ -99,6 +99,10 @@ const envSchema = z
     FCM_PROJECT_ID: z.string().trim().optional(),
     FCM_CLIENT_EMAIL: z.string().trim().optional(),
     FCM_PRIVATE_KEY: z.string().trim().optional(),
+    // Some hosting platforms (e.g. Railway) strip newlines from env values, which
+    // breaks a multi-line PEM. Use this single-line base64 form of the PEM
+    // private key instead when that's the case (decoded at runtime).
+    FCM_PRIVATE_KEY_BASE64: z.string().trim().optional(),
 
     // Neon Database Backups (automated branching API)
     // NEON_API_KEY: z.string().trim().min(1).optional(),

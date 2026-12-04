@@ -17,7 +17,26 @@ function base64UrlEncode(buf: Buffer): string {
 }
 
 export function isFcmV1Configured(): boolean {
-  return Boolean(env.FCM_PROJECT_ID && env.FCM_CLIENT_EMAIL && env.FCM_PRIVATE_KEY);
+  return Boolean(env.FCM_PROJECT_ID && env.FCM_CLIENT_EMAIL && resolvePrivateKey());
+}
+
+/**
+ * Resolve the service-account private key from either the raw PEM
+ * (FCM_PRIVATE_KEY) or a single-line base64-encoded PEM
+ * (FCM_PRIVATE_KEY_BASE64), which some hosting platforms require because they
+ * strip newlines from env values.
+ */
+function resolvePrivateKey(): string | null {
+  if (env.FCM_PRIVATE_KEY) return env.FCM_PRIVATE_KEY;
+  if (env.FCM_PRIVATE_KEY_BASE64) {
+    try {
+      const decoded = Buffer.from(env.FCM_PRIVATE_KEY_BASE64, "base64").toString("utf8");
+      return decoded.includes("BEGIN") ? decoded : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 /**
@@ -39,7 +58,7 @@ async function getAccessToken(): Promise<string> {
   }
 
   const clientEmail = env.FCM_CLIENT_EMAIL;
-  const privateKey = env.FCM_PRIVATE_KEY;
+  const privateKey = resolvePrivateKey();
   if (!clientEmail || !privateKey) {
     throw new Error("FCM service account not configured");
   }

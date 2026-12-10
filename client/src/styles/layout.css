@@ -429,6 +429,8 @@
 
   .shell__main {
     margin-left: 0;
+    min-width: 0;
+    overflow-x: hidden;
   }
 
   .topbar__menu {

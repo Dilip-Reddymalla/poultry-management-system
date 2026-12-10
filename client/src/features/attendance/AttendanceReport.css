@@ -1298,5 +1298,43 @@
   opacity: 0.85;
 }
 
+/* Mobile: make the cross-farm comparison & turnout sections horizontally
+ * scrollable so their cards/labels never overflow the phone width. */
+@media (max-width: 479px) {
+  .att-report__diff-kpi-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding-bottom: var(--space-2);
+  }
+  .att-report__diff-kpi-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .att-report__diff-kpi-strip .att-report__diff-kpi-card {
+    flex: 0 0 46%;
+    min-width: 150px;
+    scroll-snap-align: start;
+  }
+
+  .att-report__chart-stage {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .att-report__chart-stage::-webkit-scrollbar {
+    display: none;
+  }
+  .att-report__chart-bars {
+    width: max-content;
+    min-width: 100%;
+  }
+  .att-report__chart-bar-col {
+    min-width: 52px;
+  }
+}
+
 
 

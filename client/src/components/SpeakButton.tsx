@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Volume2 } from "lucide-react";
 import type { SpeechLang } from "../lib/speech-registry.js";
+import { getAudioUrl, invalidateAudioUrl } from "../lib/audio-cache.js";
 import audioManifest from "../../public/audio/manifest.json";
 
 interface SpeakButtonProps {
@@ -32,21 +33,26 @@ function stopCurrent(): void {
   currentClipUrl = null;
 }
 
-function playClip(url: string): void {
-  if (!sharedAudio) return;
+function playClip(url: string): Promise<boolean> {
+  if (!sharedAudio) return Promise.resolve(false);
   stopCurrent();
   currentClipUrl = url;
   sharedAudio.src = url;
-  void sharedAudio.play().catch(() => {
-    currentClipUrl = null;
-  });
+  return sharedAudio.play().then(
+    () => true,
+    () => {
+      currentClipUrl = null;
+      return false;
+    },
+  );
 }
 
 /**
  * Small read-aloud button. Only renders when a real audio clip exists for the
  * current language (from the generated audio manifest). Clicking plays the
- * clip; starting a new one stops the previous. No button is shown when a clip
- * is missing — we only speak what we have recordings for.
+ * clip (offline-cached, re-downloaded if the cached copy is gone); starting a
+ * new one stops the previous. No button is shown when a clip is missing — we
+ * only speak what we have recordings for.
  */
 export function SpeakButton({
   labelKey,
@@ -62,8 +68,27 @@ export function SpeakButton({
   const clipUrl = `/audio/${current}/${labelKey}.mp3`;
   const ariaLabel = label ?? t(labelKey);
 
-  function handleClick(): void {
-    playClip(clipUrl);
+  async function handleClick(): Promise<void> {
+    // Resolve a playable blob URL (from cache or network). If a cached entry
+    // was cleared, this re-downloads and re-stores it.
+    let playUrl: string;
+    try {
+      playUrl = await getAudioUrl(clipUrl);
+    } catch {
+      return;
+    }
+    const ok = await playClip(playUrl);
+    // If playback failed (e.g. a stale/corrupt cached entry), invalidate and
+    // fetch once more before giving up.
+    if (!ok) {
+      try {
+        await invalidateAudioUrl(clipUrl);
+        playUrl = await getAudioUrl(clipUrl);
+      } catch {
+        return;
+      }
+      void playClip(playUrl);
+    }
   }
 
   return (

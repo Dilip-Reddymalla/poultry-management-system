@@ -149,6 +149,29 @@
   width: 100%;
 }
 
+/* On phones, show the KPI cards as a horizontally scrollable strip rather than
+ * forcing a tall stacked column when all cards cannot fit the width. */
+@media (max-width: 479px) {
+  .att-report__kpi-overview {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: var(--space-3);
+    padding-bottom: var(--space-2);
+    scroll-snap-type: x proximity;
+  }
+  .att-report__kpi-overview::-webkit-scrollbar {
+    display: none;
+  }
+  .att-report__kpi-overview .att-report__kpi-card {
+    flex: 0 0 82%;
+    min-width: 190px;
+    scroll-snap-align: start;
+  }
+}
+
 @media (min-width: 480px) {
   .att-report__kpi-overview {
     grid-template-columns: repeat(2, 1fr);

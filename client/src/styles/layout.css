@@ -527,6 +527,13 @@
     min-height: 48px;
   }
 
+  /* Keep scrollable content clear of the fixed bottom tab bar so the last
+   * card/button is never hidden behind it on small screens. */
+  .content {
+    padding-bottom: calc(var(--space-6) + 64px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: 80px;
+  }
+
   /* The install action is non-essential on phones; the sidebar still offers it. */
   .topbar .install-button {
     display: none;

@@ -95,7 +95,8 @@
       "WORKER_NOT_FOUND": "This worker is not on record. Check the name and try again.",
       "SHED_NOT_FOUND": "This shed is not on record. Check the number and try again.",
       "ATTENDANCE_NOT_FOUND": "This attendance record no longer exists.",
-      "RECORD_FOR_INACTIVE_PERSON": "Cannot record attendance for an inactive person. Contact a manager."
+      "RECORD_FOR_INACTIVE_PERSON": "Cannot record attendance for an inactive person. Contact a manager.",
+      "EMPLOYEE_PHONE_REQUIRED": "This employee has no phone number. Add a phone number on their profile before creating a login."
     }
   },
   "offline": {

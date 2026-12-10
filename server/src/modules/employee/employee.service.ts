@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/database.js";
 import { deleteImageByUrl } from "../../services/cloudinary.service.js";
 import { AppError } from "../../utils/app-error.js";
+import { ErrorCodes } from "../../utils/error-codes.js";
 import { recordAuditLog, RecordAuditParams } from "../audit/audit.service.js";
 import { normalizePhone } from "../../utils/phone.js";
 import type { AuthScope } from "../auth/scope.js";
@@ -733,6 +734,8 @@ export async function provisionEmployeeUser(
     throw new AppError(
       "Employee needs a phone number before a login can be provisioned",
       409,
+      undefined,
+      ErrorCodes.EMPLOYEE_PHONE_REQUIRED,
     );
   }
 

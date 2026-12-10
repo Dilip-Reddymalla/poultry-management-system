@@ -20,6 +20,7 @@ export const ErrorCodes = {
   SHED_NOT_FOUND: "SHED_NOT_FOUND",
   ATTENDANCE_NOT_FOUND: "ATTENDANCE_NOT_FOUND",
   RECORD_FOR_INACTIVE_PERSON: "RECORD_FOR_INACTIVE_PERSON",
+  EMPLOYEE_PHONE_REQUIRED: "EMPLOYEE_PHONE_REQUIRED",
 
   // Generic fallbacks (derived from status when a service omits a code)
   BAD_REQUEST: "BAD_REQUEST",

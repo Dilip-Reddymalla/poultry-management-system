@@ -208,6 +208,21 @@ export function AttendanceDashboardPage(): React.ReactElement {
 
   const records: Attendance[] = attendanceResource.data?.attendance ?? [];
 
+  // Surface the attendance the current user recorded first, in every view
+  // (All-shifts, shift-wise, and per-status tabs). When several people mark at
+  // the same time, the user's own records sort to the top; everyone else keeps
+  // the server's newest-first order.
+  const pinnedRecords = useMemo(() => {
+    if (!user?.id) return records;
+    return [...records].sort((a, b) => {
+      const aMine = a.recordedById === user.id;
+      const bMine = b.recordedById === user.id;
+      if (aMine && !bMine) return -1;
+      if (!aMine && bMine) return 1;
+      return 0;
+    });
+  }, [records, user?.id]);
+
   // Date Navigation Helpers
   const shiftDate = useCallback((offsetDays: number) => {
     const current = new Date(date);
@@ -221,9 +236,9 @@ export function AttendanceDashboardPage(): React.ReactElement {
 
   // Records Scoped to Selected Shift
   const scopedRecords = useMemo(() => {
-    if (!dashboardShift) return records;
-    return records.filter((r) => r.shift === dashboardShift);
-  }, [records, dashboardShift]);
+    if (!dashboardShift) return pinnedRecords;
+    return pinnedRecords.filter((r) => r.shift === dashboardShift);
+  }, [pinnedRecords, dashboardShift]);
 
   // Overall KPI Metrics: when viewing All Shifts, take the max of Morning and Afternoon
   // so metrics represent peak shift deployment rather than double-counting staff across both shifts.
@@ -543,7 +558,7 @@ export function AttendanceDashboardPage(): React.ReactElement {
 
   // Filtered Records for Roster Table
   const filteredRecords = useMemo(() => {
-    return records.filter((r) => {
+    return pinnedRecords.filter((r) => {
       // Shed Filter
       if (selectedShedId === "unassigned") {
         if (r.shedId) return false;

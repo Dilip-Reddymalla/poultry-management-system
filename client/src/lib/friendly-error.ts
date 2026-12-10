@@ -25,6 +25,8 @@ function codeKey(code: string): string | null {
       return "error.code.ATTENDANCE_NOT_FOUND";
     case "RECORD_FOR_INACTIVE_PERSON":
       return "error.code.RECORD_FOR_INACTIVE_PERSON";
+    case "EMPLOYEE_PHONE_REQUIRED":
+      return "error.code.EMPLOYEE_PHONE_REQUIRED";
     default:
       return null;
   }

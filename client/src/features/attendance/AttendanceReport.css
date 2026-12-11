@@ -1110,11 +1110,14 @@
 .att-report__graph-tabs {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-1);
   background-color: var(--surface-sunk);
   padding: 3px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .att-report__graph-tab-btn {

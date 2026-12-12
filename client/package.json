@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:safe": "node scripts/dev-safe.mjs",
     "build": "tsc -b && vite build",
     "icons:generate": "node scripts/generate-pwa-icons.mjs",
     "lint": "eslint .",

@@ -3,12 +3,15 @@
 .toast-stack {
   position: fixed;
   right: var(--space-5);
-  bottom: var(--space-5);
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
   z-index: 60;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  width: min(360px, calc(100vw - 2rem));
+  width: min(360px, calc(100dvw - (var(--space-5) * 2)));
+  max-width: calc(100dvw - (var(--space-5) * 2));
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .toast {
@@ -22,6 +25,14 @@
   border-radius: var(--radius);
   background-color: var(--surface);
   box-shadow: var(--shadow-md);
+  max-width: 100%;
+}
+
+.toast > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .toast--success {
@@ -44,5 +55,20 @@
   font-size: var(--step-1);
   line-height: 1;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .toast-stack {
+    left: max(var(--space-3), env(safe-area-inset-left));
+    right: max(var(--space-3), env(safe-area-inset-right));
+    bottom: calc(64px + var(--space-3) + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+  }
+
+  .toast {
+    padding: var(--space-3);
+  }
 }
 

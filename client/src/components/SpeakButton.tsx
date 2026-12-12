@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Volume2 } from "lucide-react";
 import type { SpeechLang } from "../lib/speech-registry.js";
 import { getAudioUrl, invalidateAudioUrl } from "../lib/audio-cache.js";
-import audioManifest from "../../public/audio/manifest.json";
+import audioManifest from "../assets/audio/manifest.json";
 
 interface SpeakButtonProps {
   /** Locale key whose text this button reads aloud (e.g. "common.save"). */
